@@ -1,0 +1,190 @@
+/**
+ * Content layer: everything a visitor reads, edited as plain files.
+ *
+ *   src/content/profile.yaml        who you are (one file; see the comments in it)
+ *   src/content/publications/*.md    papers: published, accepted, preprints, in preparation
+ *   src/content/research/*.md        ongoing and past research lines
+ *   src/content/projects/*.md        software, code and tools
+ *   src/content/media/               portrait, figures and project images (referenced by file name)
+ *   public/papers/, public/cv.pdf    PDFs, linked as /papers/name.pdf and /cv.pdf
+ *
+ * Files whose name starts with "_" are templates and are never published.
+ * `draft: true` keeps an entry out of the production build (it still shows,
+ * marked "Draft", in `npm run dev`).
+ *
+ * Every field except `title` is optional and only rendered when present, so
+ * no empty heading, fake button or dead link can reach the site.
+ */
+import { defineCollection } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { parse as parseYaml } from 'yaml';
+
+/** https URL, or a site-relative path such as /papers/x.pdf. */
+const link = z
+  .string()
+  .trim()
+  .refine((v) => /^https:\/\/\S+$/.test(v) || /^\/[^\s]*$/.test(v) || /^mailto:\S+@\S+$/.test(v), {
+    message: 'Use an https:// URL or a site path starting with "/".',
+  });
+
+/** A year (2025), a month (2025-06) or a full date (2025-06-14). */
+const date = z
+  .union([z.number().int(), z.string(), z.date()])
+  .transform((v, ctx) => {
+    const text = v instanceof Date ? v.toISOString().slice(0, 10) : String(v).trim();
+    const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(text);
+    if (!m) {
+      ctx.addIssue({ code: 'custom', message: 'Use YYYY, YYYY-MM or YYYY-MM-DD.' });
+      return z.NEVER;
+    }
+    return { year: Number(m[1]), month: m[2] ? Number(m[2]) : undefined, iso: text };
+  });
+
+/** An image from src/content/media, by file name, with its alternative text. */
+const image = z.object({
+  src: z.string().trim().min(1),
+  alt: z.string().trim().min(1, 'Describe the image for screen readers (alt).'),
+  caption: z.string().optional(),
+});
+
+const graphId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Graph ids are lowercase kebab-case.');
+
+/** Fields shared by publications, research and projects. */
+const entryFields = {
+  title: z.string().trim().min(1),
+  authors: z.array(z.string().trim().min(1)).optional(),
+  date: date.optional(),
+  /** Where it appeared or is under review (e.g. "NeurIPS 2025", "arXiv"). */
+  venue: z.string().trim().optional(),
+  /** One or two sentences for lists. The Markdown body is the detailed description. */
+  summary: z.string().trim().optional(),
+  image: image.optional(),
+  links: z
+    .object({
+      paper: link.optional(),
+      pdf: link.optional(),
+      repository: link.optional(),
+      source: link.optional(),
+      demo: link.optional(),
+      slides: link.optional(),
+      video: link.optional(),
+      /** Any other real link: [{ label: "Dataset", url: "https://…" }]. */
+      other: z.array(z.object({ label: z.string().trim().min(1), url: link })).optional(),
+    })
+    .default({}),
+  bibtex: z.string().trim().optional(),
+  /** Topics, used as tags and as concept nodes in the knowledge network. */
+  topics: z.array(z.string().trim().min(1)).default([]),
+  /** This entry's own node id in the knowledge network (defaults to one derived from the file name). */
+  graphNode: graphId.optional(),
+  /** Ids of related knowledge-network nodes (approved notes, other entries). */
+  related: z.array(graphId).default([]),
+  /** Show on the homepage. */
+  featured: z.boolean().default(false),
+  /** Manual ordering within the same date (higher first). */
+  order: z.number().default(0),
+  /** Unfinished: excluded from the production build. */
+  draft: z.boolean().default(false),
+};
+
+const markdown = (dir: string) => glob({ pattern: ['**/*.md', '!**/_*.md'], base: `./src/content/${dir}` });
+
+const publications = defineCollection({
+  loader: markdown('publications'),
+  schema: z.object({
+    ...entryFields,
+    status: z.enum(['published', 'accepted', 'under-review', 'preprint', 'in-preparation']),
+  }),
+});
+
+const research = defineCollection({
+  loader: markdown('research'),
+  schema: z.object({
+    ...entryFields,
+    status: z.enum(['ongoing', 'planned', 'complete']).default('ongoing'),
+  }),
+});
+
+const projects = defineCollection({
+  loader: markdown('projects'),
+  schema: z.object({
+    ...entryFields,
+    /** prototype: hackathon or exploratory build; coursework: course assignment (shown in a compact archive). */
+    status: z.enum(['active', 'maintained', 'prototype', 'complete', 'coursework', 'archived']).optional(),
+  }),
+});
+
+const dated = z.object({
+  /** e.g. "MSc in Computer Science" or "Research intern". */
+  title: z.string().trim().min(1),
+  organisation: z.string().trim().optional(),
+  url: link.optional(),
+  location: z.string().trim().optional(),
+  /** Free text, e.g. "2021", "Sep 2023", "present". */
+  start: z.union([z.string(), z.number()]).transform(String).optional(),
+  end: z.union([z.string(), z.number()]).transform(String).optional(),
+  details: z.string().trim().optional(),
+});
+
+const profile = defineCollection({
+  // A single YAML document; wrapped so it becomes the entry "profile".
+  loader: file('src/content/profile.yaml', { parser: (text) => ({ profile: parseYaml(text) ?? {} }) }),
+  schema: z.object({
+    name: z.string().trim().min(1),
+    /** Other spellings used in author lists, emphasised in citations. */
+    authorNames: z.array(z.string()).default([]),
+    pronouns: z.string().trim().optional(),
+    /** e.g. "PhD student" or "Research engineer". */
+    role: z.string().trim().optional(),
+    affiliations: z.array(z.object({ name: z.string().trim().min(1), url: link.optional() })).default([]),
+    location: z.string().trim().optional(),
+    portrait: image.optional(),
+    /** One-line description used in search results and link previews. */
+    tagline: z.string().trim().optional(),
+    /** Biography paragraphs (Markdown links allowed: [text](https://…)). */
+    bio: z.array(z.string().trim().min(1)).default([]),
+    interests: z.array(z.string().trim().min(1)).default([]),
+    /** What you are working on now; each item may link somewhere. */
+    currentWork: z.array(z.object({ text: z.string().trim().min(1), url: link.optional() })).default([]),
+    news: z.array(z.object({ date: date, text: z.string().trim().min(1) })).default([]),
+    education: z.array(dated).default([]),
+    experience: z.array(dated).default([]),
+    /** Teaching roles and educational resources. */
+    teaching: z
+      .array(
+        dated.extend({
+          links: z.array(z.object({ label: z.string().trim().min(1), url: link })).default([]),
+        }),
+      )
+      .default([]),
+    /** Academic service and other activities (reviewing, representation…). */
+    service: z.array(dated).default([]),
+    personal: z
+      .object({
+        text: z.array(z.string().trim().min(1)).default([]),
+        interests: z.array(z.string().trim().min(1)).default([]),
+      })
+      .default({ text: [], interests: [] }),
+    links: z
+      .object({
+        email: z.email().optional(),
+        cv: link.optional(),
+        github: link.optional(),
+        huggingface: link.optional(),
+        aclAnthology: link.optional(),
+        youtube: link.optional(),
+        scholar: link.optional(),
+        orcid: link.optional(),
+        semanticScholar: link.optional(),
+        dblp: link.optional(),
+        linkedin: link.optional(),
+        bluesky: link.optional(),
+        mastodon: link.optional(),
+        x: link.optional(),
+      })
+      .default({}),
+  }),
+});
+
+export const collections = { profile, publications, research, projects };

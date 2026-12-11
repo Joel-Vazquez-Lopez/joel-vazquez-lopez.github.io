@@ -1,0 +1,110 @@
+{
+  "$comment": "Public node categories and their colours. A node may have several categories (the first is primary and sets its colour); choose them in the review studio (npm run obsidian:review), with `site-category` in a note, or `categories` in curated.json. `kind` controls shape and semantics. Colours: dark/light theme variants. Safe to commit: contains no vault data.",
+  "default": "concept",
+  "categories": {
+    "project": {
+      "label": "Project",
+      "kind": "project",
+      "color": {
+        "dark": "#a99cf0",
+        "light": "#6550c8"
+      }
+    },
+    "publication": {
+      "label": "Publication",
+      "kind": "publication",
+      "color": {
+        "dark": "#ddb36c",
+        "light": "#a66d12"
+      }
+    },
+    "concept": {
+      "label": "Concept",
+      "kind": "concept",
+      "color": {
+        "dark": "#cfc7b9",
+        "light": "#4a453e"
+      }
+    },
+    "method": {
+      "label": "Method",
+      "kind": "method",
+      "color": {
+        "dark": "#74c2b4",
+        "light": "#23796c"
+      }
+    },
+    "repository": {
+      "label": "Repository",
+      "kind": "repository",
+      "color": {
+        "dark": "#86a8dc",
+        "light": "#3a64a8"
+      }
+    },
+    "direction": {
+      "label": "Future direction",
+      "kind": "direction",
+      "color": {
+        "dark": "#a99cf0",
+        "light": "#6550c8"
+      }
+    },
+    "note": {
+      "label": "Note",
+      "kind": "note",
+      "color": {
+        "dark": "#7b766d",
+        "light": "#9b9488"
+      }
+    },
+    "education": {
+      "label": "Education",
+      "kind": "note",
+      "color": {
+        "dark": "#b9a98c",
+        "light": "#7a6440"
+      }
+    },
+    "creative": {
+      "label": "Creative interest",
+      "kind": "concept",
+      "color": {
+        "dark": "#c79bb8",
+        "light": "#94527d"
+      }
+    },
+    "technology": {
+      "label": "Technology",
+      "kind": "method",
+      "color": {
+        "dark": "#a5b49a",
+        "light": "#56693f"
+      }
+    },
+    "dataset": {
+      "label": "Dataset",
+      "kind": "repository",
+      "color": {
+        "dark": "#7fb6c4",
+        "light": "#2c6e80"
+      }
+    },
+    "event": {
+      "label": "Event and venue",
+      "kind": "note",
+      "color": {
+        "dark": "#cf9a82",
+        "light": "#9a5338"
+      }
+    },
+    "interest": {
+      "label": "Personal interest",
+      "kind": "concept",
+      "color": {
+        "dark": "#c79bb8",
+        "light": "#94527d"
+      }
+    }
+  }
+}

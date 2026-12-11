@@ -1,0 +1,104 @@
+---
+import { getProfile } from '../lib/content';
+import { navigation } from '../lib/navigation';
+import ProfileLinks from './ProfileLinks.astro';
+
+const profile = await getProfile();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="identity">
+      <p class="name">{profile.name}</p>
+      {profile.affiliations.length > 0 && <p class="note">{profile.affiliations.map((a) => a.name).join(' · ')}</p>}
+    </div>
+
+    {
+      navigation.length > 0 && (
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="/">Home</a></li>
+            {navigation.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <div class="meta">
+      <p class="label">© {year} {profile.name}</p>
+      <ProfileLinks links={profile.links} compact />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-2xl);
+    border-top: var(--hairline) solid var(--color-rule);
+    position: relative;
+    z-index: 1;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-s) var(--space-xl);
+    padding-block: var(--space-m);
+  }
+
+  .name {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+
+  .note {
+    margin-top: var(--space-3xs);
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    list-style: none;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  ul a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  ul a:hover {
+    color: var(--color-text);
+  }
+
+  .meta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    padding-top: var(--space-s);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+
+  .meta .label {
+    color: var(--color-text-faint);
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

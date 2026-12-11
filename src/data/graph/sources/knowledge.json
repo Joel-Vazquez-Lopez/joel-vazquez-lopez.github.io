@@ -1,0 +1,2878 @@
+{
+ "$comment": "Curated public knowledge for the network, in reviewable groups. Every node and relationship must be grounded in a public source listed in the group's basis. Nothing here is published until included with `npm run network:review` (src/data/graph/sources/decisions.json).",
+ "groups": [
+  {
+   "id": "research-programme",
+   "title": "Research programme and methods",
+   "description": "The Model Linguistics programme that frames the two ongoing research lines, and the methods named in their public descriptions. No unpublished titles, results or datasets.",
+   "basis": [
+    "https://github.com/Joel-Vazquez-Lopez/llm-relational-mechanisms",
+    "Approved CV (December 2026): research lines"
+   ],
+   "nodes": [
+    {
+     "id": "programme-model-linguistics",
+     "label": "Model Linguistics",
+     "kind": "project",
+     "categories": [
+      "project"
+     ],
+     "summary": "Research programme on how Transformers learn, represent and use linguistic relationships (who did what to whom, and how participants are bound to events), studied through controlled training and mechanistic analysis of pretrained models.",
+     "sections": [
+      "research"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/Joel-Vazquez-Lopez/llm-relational-mechanisms"
+      }
+     ],
+     "status": "active",
+     "statusLabel": "Ongoing",
+     "prominence": 2,
+     "sameAs": [
+      "repo-llm-relational-mechanisms"
+     ]
+    },
+    {
+     "id": "concept-participant-binding",
+     "label": "Binding participants to events",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "How a model links the participants of a sentence to the event and to the roles they play in it.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-controlled-training",
+     "label": "Controlled training from scratch",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Training small Transformers under controlled configurations and random seeds to observe how abilities emerge.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-activation-interventions",
+     "label": "Activation interventions",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Testing mechanistic hypotheses by intervening on a model's internal activations and measuring the effect on its behaviour.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-counterfactual-experiments",
+     "label": "Counterfactual experiments",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Minimal changes to inputs that isolate one factor at a time, to test what a model's behaviour depends on.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-representation-analysis",
+     "label": "Representation analysis",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Analysing hidden representations across layers, model families and scales.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "tech-qwen",
+     "label": "Qwen",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Family of open-weight large language models.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://huggingface.co/Qwen",
+       "label": "Qwen on Hugging Face"
+      }
+     ]
+    },
+    {
+     "id": "tech-llama",
+     "label": "Llama",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Family of open-weight large language models.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.llama.com/"
+      }
+     ]
+    },
+    {
+     "id": "direction-linguistic-abilities",
+     "label": "How Transformers acquire linguistic abilities",
+     "kind": "direction",
+     "categories": [
+      "direction"
+     ],
+     "summary": "A long-term research question that connects the relational-learning and thematic-role work.",
+     "sections": [
+      "research"
+     ],
+     "prominence": 1
+    }
+   ],
+   "edges": [
+    {
+     "source": "research-relational-learning-transformers",
+     "target": "programme-model-linguistics",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "research-thematic-role-representations",
+     "target": "programme-model-linguistics",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "programme-model-linguistics",
+     "target": "concept-participant-binding",
+     "relation": "explores"
+    },
+    {
+     "source": "programme-model-linguistics",
+     "target": "topic-mechanistic-interpretability",
+     "relation": "explores"
+    },
+    {
+     "source": "concept-participant-binding",
+     "target": "topic-thematic-roles",
+     "relation": "related-to"
+    },
+    {
+     "source": "research-relational-learning-transformers",
+     "target": "method-controlled-training",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-relational-learning-transformers",
+     "target": "method-activation-interventions",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-relational-learning-transformers",
+     "target": "method-counterfactual-experiments",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-thematic-role-representations",
+     "target": "method-representation-analysis",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-thematic-role-representations",
+     "target": "tech-qwen",
+     "relation": "uses-method",
+     "label": "studies"
+    },
+    {
+     "source": "research-thematic-role-representations",
+     "target": "tech-llama",
+     "relation": "uses-method",
+     "label": "studies"
+    },
+    {
+     "source": "method-activation-interventions",
+     "target": "topic-mechanistic-interpretability",
+     "relation": "related-to"
+    },
+    {
+     "source": "method-representation-analysis",
+     "target": "topic-mechanistic-interpretability",
+     "relation": "related-to"
+    },
+    {
+     "source": "method-controlled-training",
+     "target": "topic-learning-dynamics",
+     "relation": "related-to"
+    },
+    {
+     "source": "research-relational-learning-transformers",
+     "target": "direction-linguistic-abilities",
+     "relation": "leads-to"
+    },
+    {
+     "source": "research-thematic-role-representations",
+     "target": "direction-linguistic-abilities",
+     "relation": "leads-to"
+    }
+   ]
+  },
+  {
+   "id": "fields",
+   "title": "Research fields",
+   "description": "Broad fields from the profile's interests and bio, connecting the specific topics of papers and projects.",
+   "basis": [
+    "Profile: interests and biography"
+   ],
+   "nodes": [
+    {
+     "id": "concept-nlp",
+     "label": "Natural language processing",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Computational methods for understanding and generating human language.",
+     "sections": [
+      "knowledge",
+      "research"
+     ],
+     "prominence": 2
+    },
+    {
+     "id": "concept-machine-learning",
+     "label": "Machine learning",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Learning models from data; the foundation of the research and of the teaching material.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-linguistics",
+     "label": "Linguistics",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "The scientific study of language; Joel's academic background before Language Technology.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-information-retrieval",
+     "label": "Information retrieval",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Finding the documents or passages that are relevant to a query or task.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "topic-machine-translation",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-text-classification",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-speech-translation",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-retrieval-augmented-generation",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-sequence-labelling",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-language-modelling",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-multilingual-nlp",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-claim-verification",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-large-language-models",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "concept-nlp",
+     "target": "concept-linguistics",
+     "relation": "builds-on"
+    },
+    {
+     "source": "concept-nlp",
+     "target": "concept-machine-learning",
+     "relation": "builds-on"
+    },
+    {
+     "source": "topic-mechanistic-interpretability",
+     "target": "concept-machine-learning",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-transformers",
+     "target": "concept-machine-learning",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-agents",
+     "target": "topic-large-language-models",
+     "relation": "related-to"
+    },
+    {
+     "source": "topic-retrieval-augmented-generation",
+     "target": "concept-information-retrieval",
+     "relation": "builds-on"
+    },
+    {
+     "source": "topic-semantic-search",
+     "target": "concept-information-retrieval",
+     "relation": "related-to",
+     "label": "area of"
+    }
+   ]
+  },
+  {
+   "id": "retrieval-grounding",
+   "title": "Retrieval, verification and grounding",
+   "description": "Methods, models and benchmarks used by the TACER paper and AuditGate, as stated in their public repositories.",
+   "basis": [
+    "https://github.com/Joel-Vazquez-Lopez/TACER-Adaptive-RAG",
+    "https://github.com/Joel-Vazquez-Lopez/auditgate"
+   ],
+   "nodes": [
+    {
+     "id": "method-bm25",
+     "label": "BM25",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Lexical ranking function for retrieval.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-dense-retrieval",
+     "label": "Dense retrieval",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Retrieval with learned vector representations of queries and passages.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-cross-encoder-reranking",
+     "label": "Cross-encoder reranking",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Re-scoring retrieved passages jointly with the query; a variant studied in the TACER repository.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-nli",
+     "label": "Natural language inference",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Deciding whether evidence entails, contradicts or is neutral towards a claim.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-abstention",
+     "label": "Uncertainty-aware abstention",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Deciding when a system should answer, route to human review or abstain.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-human-annotation",
+     "label": "Human annotation study",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Manual evaluation of system outputs, with agreement and error analysis.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "tech-deberta",
+     "label": "DeBERTa",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Transformer encoder; AuditGate's verifier uses a DeBERTa-v3 NLI model.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ]
+    },
+    {
+     "id": "tech-rust",
+     "label": "Rust",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Systems programming language; AuditGate's command-line engine is written in Rust.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.rust-lang.org/"
+      }
+     ]
+    },
+    {
+     "id": "tech-ollama",
+     "label": "Ollama",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Tool for running language models locally.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://ollama.com/"
+      }
+     ]
+    },
+    {
+     "id": "bench-hotpotqa",
+     "label": "HotpotQA",
+     "kind": "repository",
+     "categories": [
+      "dataset"
+     ],
+     "summary": "Multi-hop question-answering benchmark.",
+     "sections": [
+      "knowledge",
+      "research"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://hotpotqa.github.io/"
+      }
+     ]
+    },
+    {
+     "id": "bench-scifact",
+     "label": "SciFact",
+     "kind": "repository",
+     "categories": [
+      "dataset"
+     ],
+     "summary": "Scientific claim-verification benchmark.",
+     "sections": [
+      "knowledge",
+      "research"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/allenai/scifact"
+      }
+     ]
+    },
+    {
+     "id": "bench-bioasq",
+     "label": "BioASQ",
+     "kind": "repository",
+     "categories": [
+      "dataset"
+     ],
+     "summary": "Biomedical question-answering benchmark.",
+     "sections": [
+      "knowledge",
+      "research"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.bioasq.org/"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "method-cross-encoder-reranking",
+     "relation": "uses-method",
+     "label": "variant"
+    },
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "method-human-annotation",
+     "relation": "uses-method"
+    },
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "bench-hotpotqa",
+     "relation": "builds-on",
+     "label": "evaluated on"
+    },
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "bench-scifact",
+     "relation": "builds-on",
+     "label": "evaluated on"
+    },
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "bench-bioasq",
+     "relation": "builds-on",
+     "label": "evaluated on"
+    },
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "tech-llama",
+     "relation": "uses-method",
+     "label": "evaluated with"
+    },
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "tech-ollama",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-auditgate",
+     "target": "method-bm25",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-auditgate",
+     "target": "method-dense-retrieval",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-auditgate",
+     "target": "concept-nli",
+     "relation": "explores"
+    },
+    {
+     "source": "software-auditgate",
+     "target": "concept-abstention",
+     "relation": "explores"
+    },
+    {
+     "source": "software-auditgate",
+     "target": "tech-deberta",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-auditgate",
+     "target": "tech-rust",
+     "relation": "uses-method"
+    },
+    {
+     "source": "concept-nli",
+     "target": "topic-claim-verification",
+     "relation": "related-to"
+    },
+    {
+     "source": "tech-deberta",
+     "target": "concept-nli",
+     "relation": "related-to"
+    },
+    {
+     "source": "method-bm25",
+     "target": "concept-information-retrieval",
+     "relation": "related-to"
+    },
+    {
+     "source": "method-dense-retrieval",
+     "target": "concept-information-retrieval",
+     "relation": "related-to"
+    },
+    {
+     "source": "method-cross-encoder-reranking",
+     "target": "concept-information-retrieval",
+     "relation": "related-to"
+    },
+    {
+     "source": "bench-scifact",
+     "target": "topic-claim-verification",
+     "relation": "related-to"
+    }
+   ]
+  },
+  {
+   "id": "agents-systems",
+   "title": "Agents and applied systems",
+   "description": "Concepts and technologies of the agent prototypes, ProofGraph and the recommender projects, from their READMEs.",
+   "basis": [
+    "https://github.com/Joel-Vazquez-Lopez/adaptive-context-comparison",
+    "https://github.com/Joel-Vazquez-Lopez/Constrain-agent-chain",
+    "https://github.com/Joel-Vazquez-Lopez/snow-harness-agent",
+    "https://github.com/Joel-Vazquez-Lopez/proofgraph",
+    "https://github.com/Joel-Vazquez-Lopez/aineas",
+    "https://github.com/Joel-Vazquez-Lopez/identity-mapper"
+   ],
+   "nodes": [
+    {
+     "id": "concept-conversation-memory",
+     "label": "Conversation memory selection",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Choosing which parts of a long conversation to send to a language model.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-multi-agent-systems",
+     "label": "Multi-agent systems",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Several agents with different roles and partial information solving a task together.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-visual-reasoning",
+     "label": "Visual reasoning",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Solving problems that depend on what an image shows.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-agent-harness",
+     "label": "Agent harnesses",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Bounded, logged tool use around an agent: it may investigate and explain, but not change data.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-anomaly-detection",
+     "label": "Anomaly detection",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Finding observations that deviate from expected behaviour.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-time-series",
+     "label": "Time series",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Data indexed by time, such as weather forecasts.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-recommender-systems",
+     "label": "Recommender systems",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Suggesting items from similarity to what a user likes.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-provenance",
+     "label": "Evidence provenance",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Recording where each piece of evidence comes from and how claims depend on it.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "tech-streamlit",
+     "label": "Streamlit",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Python framework for interactive data apps.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://streamlit.io/"
+      }
+     ]
+    },
+    {
+     "id": "tech-gradio",
+     "label": "Gradio",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Python library for machine-learning demos.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.gradio.app/"
+      }
+     ]
+    },
+    {
+     "id": "tech-openai-api",
+     "label": "OpenAI API",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Hosted language-model API used by several agent prototypes.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ]
+    },
+    {
+     "id": "tech-nextjs",
+     "label": "Next.js",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "React framework for web applications.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://nextjs.org/"
+      }
+     ]
+    },
+    {
+     "id": "tech-fastapi",
+     "label": "FastAPI",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Python web framework for APIs.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://fastapi.tiangolo.com/"
+      }
+     ]
+    },
+    {
+     "id": "tech-sqlite",
+     "label": "SQLite",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Embedded SQL database.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.sqlite.org/"
+      }
+     ]
+    },
+    {
+     "id": "tech-docker",
+     "label": "Docker",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Containers for reproducible deployment.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.docker.com/"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "software-adaptive-context-comparison",
+     "target": "concept-conversation-memory",
+     "relation": "explores"
+    },
+    {
+     "source": "software-adaptive-context-comparison",
+     "target": "concept-information-retrieval",
+     "relation": "explores"
+    },
+    {
+     "source": "software-adaptive-context-comparison",
+     "target": "tech-streamlit",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-adaptive-context-comparison",
+     "target": "tech-openai-api",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-adaptive-context-comparison",
+     "target": "publication-tacer-groundlm-2026",
+     "relation": "related-to",
+     "label": "same fallback idea applied to memory"
+    },
+    {
+     "source": "software-constrained-agent-chain",
+     "target": "concept-multi-agent-systems",
+     "relation": "explores"
+    },
+    {
+     "source": "software-constrained-agent-chain",
+     "target": "concept-visual-reasoning",
+     "relation": "explores"
+    },
+    {
+     "source": "software-constrained-agent-chain",
+     "target": "tech-openai-api",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-snow-harness-agent",
+     "target": "concept-agent-harness",
+     "relation": "explores"
+    },
+    {
+     "source": "software-snow-harness-agent",
+     "target": "concept-anomaly-detection",
+     "relation": "explores"
+    },
+    {
+     "source": "software-snow-harness-agent",
+     "target": "concept-time-series",
+     "relation": "explores"
+    },
+    {
+     "source": "software-snow-harness-agent",
+     "target": "tech-openai-api",
+     "relation": "uses-method"
+    },
+    {
+     "source": "concept-multi-agent-systems",
+     "target": "topic-agents",
+     "relation": "related-to"
+    },
+    {
+     "source": "concept-agent-harness",
+     "target": "topic-agents",
+     "relation": "related-to"
+    },
+    {
+     "source": "concept-conversation-memory",
+     "target": "topic-agents",
+     "relation": "related-to"
+    },
+    {
+     "source": "software-aineas",
+     "target": "concept-recommender-systems",
+     "relation": "explores"
+    },
+    {
+     "source": "software-identity-mapper",
+     "target": "concept-recommender-systems",
+     "relation": "explores"
+    },
+    {
+     "source": "software-proofgraph",
+     "target": "concept-provenance",
+     "relation": "explores"
+    },
+    {
+     "source": "software-proofgraph",
+     "target": "tech-nextjs",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-proofgraph",
+     "target": "tech-fastapi",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-proofgraph",
+     "target": "tech-sqlite",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-proofgraph",
+     "target": "tech-docker",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-auditgate",
+     "target": "tech-docker",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-ai-fingerprint",
+     "target": "tech-gradio",
+     "relation": "uses-method"
+    },
+    {
+     "source": "concept-provenance",
+     "target": "topic-evidence-grounding",
+     "relation": "related-to"
+    }
+   ]
+  },
+  {
+   "id": "speech-translation",
+   "title": "Speech and machine translation",
+   "description": "Methods and tools of the Live Interview Translator and of the collaborative Ukrainian–English NMT project (Moses and pretrained systems belong to the wider study).",
+   "basis": [
+    "https://github.com/Joel-Vazquez-Lopez/live-interview-translator",
+    "https://github.com/Joel-Vazquez-Lopez/ukr-en-neural-machine-translation"
+   ],
+   "nodes": [
+    {
+     "id": "concept-speech-recognition",
+     "label": "Speech recognition",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Transcribing spoken language into text.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-domain-terminology",
+     "label": "Domain terminology",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Preserving established domain terms, here esports vocabulary, in translation.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "tech-faster-whisper",
+     "label": "Faster Whisper",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Efficient implementation of the Whisper speech-recognition model.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/SYSTRAN/faster-whisper"
+      }
+     ]
+    },
+    {
+     "id": "method-bpe",
+     "label": "Byte-pair encoding",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Subword segmentation; the NMT work compares 5k, 10k and 30k vocabularies.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "tech-fairseq",
+     "label": "Fairseq",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Sequence-modelling toolkit used for the Transformer translation experiments.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/facebookresearch/fairseq"
+      }
+     ]
+    },
+    {
+     "id": "method-seq2seq-attention",
+     "label": "Sequence-to-sequence with attention",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Encoder–decoder models with attention; custom baselines in the NMT work.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-beam-search",
+     "label": "Beam search",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Decoding that keeps several partial translations at each step.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-phrase-based-smt",
+     "label": "Phrase-based statistical MT",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Moses phrase-based translation, compared in the wider study.",
+     "sections": [
+      "knowledge",
+      "research"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.statmt.org/moses/"
+      }
+     ]
+    },
+    {
+     "id": "tech-pretrained-mt",
+     "label": "Pretrained multilingual MT",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "OPUS-MT and NLLB-200 systems, compared in the wider study.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "software-live-interview-translator",
+     "target": "concept-speech-recognition",
+     "relation": "explores"
+    },
+    {
+     "source": "software-live-interview-translator",
+     "target": "concept-domain-terminology",
+     "relation": "explores"
+    },
+    {
+     "source": "software-live-interview-translator",
+     "target": "tech-faster-whisper",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-live-interview-translator",
+     "target": "topic-machine-translation",
+     "relation": "explores"
+    },
+    {
+     "source": "concept-speech-recognition",
+     "target": "topic-speech-translation",
+     "relation": "related-to"
+    },
+    {
+     "source": "concept-domain-terminology",
+     "target": "topic-machine-translation",
+     "relation": "related-to"
+    },
+    {
+     "source": "research-ukrainian-english-nmt",
+     "target": "method-bpe",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-ukrainian-english-nmt",
+     "target": "tech-fairseq",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-ukrainian-english-nmt",
+     "target": "method-seq2seq-attention",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-ukrainian-english-nmt",
+     "target": "method-beam-search",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-ukrainian-english-nmt",
+     "target": "method-phrase-based-smt",
+     "relation": "related-to",
+     "label": "compared with"
+    },
+    {
+     "source": "research-ukrainian-english-nmt",
+     "target": "tech-pretrained-mt",
+     "relation": "related-to",
+     "label": "compared with"
+    },
+    {
+     "source": "tech-fairseq",
+     "target": "topic-transformers",
+     "relation": "related-to"
+    }
+   ]
+  },
+  {
+   "id": "language-models-classification",
+   "title": "Classification, tagging and language models",
+   "description": "Models and methods of the classification, tagging and generation projects, from their READMEs.",
+   "basis": [
+    "https://github.com/Joel-Vazquez-Lopez/ai-fingerprint",
+    "https://github.com/Joel-Vazquez-Lopez/bert-variants-nlp-classification",
+    "https://github.com/Joel-Vazquez-Lopez/movie-review-classifier",
+    "https://github.com/Joel-Vazquez-Lopez/pos-tagger-rnn",
+    "https://github.com/Joel-Vazquez-Lopez/bigram-text-generator",
+    "https://github.com/Joel-Vazquez-Lopez/aineas"
+   ],
+   "nodes": [
+    {
+     "id": "concept-sentiment-analysis",
+     "label": "Sentiment analysis",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Classifying the opinion expressed in a text.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-domain-transfer",
+     "label": "Domain transfer",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Evaluating a model outside the domain it was trained on, e.g. from IMDB to Amazon reviews.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "concept-pos-tagging",
+     "label": "Part-of-speech tagging",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Labelling each word with its grammatical category.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-text-embeddings",
+     "label": "Text embeddings",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Dense vector representations of text, used for classification, search and recommendation.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-tf-idf",
+     "label": "Bag-of-words and TF-IDF",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Sparse word-count features for text classification.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-gradient-descent",
+     "label": "Gradient descent",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Optimisation compared as full-batch gradient descent, SGD and momentum.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-rnn",
+     "label": "Recurrent networks (LSTM, GRU)",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Sequence models with recurrent state.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "method-n-gram",
+     "label": "N-gram language models",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Predicting the next word from the previous words' frequencies.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    },
+    {
+     "id": "tech-bert",
+     "label": "BERT",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Pretrained Transformer encoder, compared with DistilBERT and multilingual BERT.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "paper",
+       "url": "https://aclanthology.org/N19-1423/"
+      }
+     ]
+    },
+    {
+     "id": "tech-pytorch",
+     "label": "PyTorch",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Deep-learning framework.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://pytorch.org/"
+      }
+     ]
+    },
+    {
+     "id": "tech-scikit-learn",
+     "label": "scikit-learn",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Python machine-learning library.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://scikit-learn.org/"
+      }
+     ]
+    },
+    {
+     "id": "bench-universal-dependencies",
+     "label": "Universal Dependencies",
+     "kind": "repository",
+     "categories": [
+      "dataset"
+     ],
+     "summary": "Multilingual treebanks with part-of-speech annotation.",
+     "sections": [
+      "knowledge",
+      "research"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://universaldependencies.org/"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "software-ai-fingerprint",
+     "target": "method-text-embeddings",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-aineas",
+     "target": "method-text-embeddings",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-bert-variants-nlp-classification",
+     "target": "tech-bert",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-bert-variants-nlp-classification",
+     "target": "tech-pytorch",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-bert-variants-nlp-classification",
+     "target": "concept-sentiment-analysis",
+     "relation": "explores"
+    },
+    {
+     "source": "software-bert-variants-nlp-classification",
+     "target": "concept-domain-transfer",
+     "relation": "explores"
+    },
+    {
+     "source": "software-movie-review-classifier",
+     "target": "concept-sentiment-analysis",
+     "relation": "explores"
+    },
+    {
+     "source": "software-movie-review-classifier",
+     "target": "method-tf-idf",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-movie-review-classifier",
+     "target": "method-gradient-descent",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-movie-review-classifier",
+     "target": "tech-scikit-learn",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-pos-tagger-rnn",
+     "target": "concept-pos-tagging",
+     "relation": "explores"
+    },
+    {
+     "source": "software-pos-tagger-rnn",
+     "target": "method-rnn",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-pos-tagger-rnn",
+     "target": "bench-universal-dependencies",
+     "relation": "builds-on"
+    },
+    {
+     "source": "software-pos-tagger-rnn",
+     "target": "tech-scikit-learn",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-bigram-text-generator",
+     "target": "method-n-gram",
+     "relation": "uses-method"
+    },
+    {
+     "source": "research-ukrainian-english-nmt",
+     "target": "tech-pytorch",
+     "relation": "uses-method"
+    },
+    {
+     "source": "concept-pos-tagging",
+     "target": "topic-sequence-labelling",
+     "relation": "related-to"
+    },
+    {
+     "source": "concept-sentiment-analysis",
+     "target": "topic-text-classification",
+     "relation": "related-to"
+    },
+    {
+     "source": "method-n-gram",
+     "target": "topic-language-modelling",
+     "relation": "related-to"
+    },
+    {
+     "source": "tech-bert",
+     "target": "topic-transformers",
+     "relation": "related-to"
+    },
+    {
+     "source": "method-dense-retrieval",
+     "target": "method-text-embeddings",
+     "relation": "related-to"
+    },
+    {
+     "source": "tech-fairseq",
+     "target": "tech-pytorch",
+     "relation": "builds-on"
+    }
+   ]
+  },
+  {
+   "id": "datasets",
+   "title": "Published datasets",
+   "description": "Public Hugging Face datasets of the projects already on the site, with readable titles and their project links.",
+   "basis": [
+    "https://huggingface.co/datasets/Jovaz/ai-fingerprinting-dataset",
+    "https://huggingface.co/datasets/Jovaz/identity-mapper-dataset"
+   ],
+   "nodes": [
+    {
+     "id": "dataset-ai-fingerprinting-dataset",
+     "label": "AI Fingerprinting Dataset",
+     "kind": "repository",
+     "categories": [
+      "dataset"
+     ],
+     "summary": "Responses from several AI systems, human-written answers and human answers polished with AI, for writing-style attribution.",
+     "sections": [
+      "projects",
+      "research"
+     ],
+     "links": [
+      {
+       "type": "dataset",
+       "url": "https://huggingface.co/datasets/Jovaz/ai-fingerprinting-dataset"
+      }
+     ]
+    },
+    {
+     "id": "dataset-identity-mapper-dataset",
+     "label": "Music Listener Archetype Dataset",
+     "kind": "repository",
+     "categories": [
+      "dataset"
+     ],
+     "summary": "Supports the music module of Identity Mapper: 6,259 songs mapped into 21 listener archetypes with custom weak-supervision labels.",
+     "sections": [
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "dataset",
+       "url": "https://huggingface.co/datasets/Jovaz/identity-mapper-dataset"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "software-identity-mapper",
+     "target": "dataset-identity-mapper-dataset",
+     "relation": "builds-on",
+     "label": "uses dataset"
+    },
+    {
+     "source": "dataset-ai-fingerprinting-dataset",
+     "target": "topic-authorship-attribution",
+     "relation": "related-to"
+    }
+   ]
+  },
+  {
+   "id": "algorithms",
+   "title": "Algorithms coursework",
+   "description": "Topics of the algorithms coursework repositories.",
+   "basis": [
+    "https://github.com/Joel-Vazquez-Lopez/algorithms-datastructures",
+    "https://github.com/Joel-Vazquez-Lopez/r-algorithms"
+   ],
+   "nodes": [
+    {
+     "id": "concept-search-algorithms",
+     "label": "Search algorithms",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Uninformed and heuristic search, including A*.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "concept-sorting",
+     "label": "Sorting algorithms",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Sorting implementations with runtime experiments.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "tech-r",
+     "label": "R",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Programming language for statistics and data analysis.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.r-project.org/"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "software-r-algorithms",
+     "target": "concept-search-algorithms",
+     "relation": "explores"
+    },
+    {
+     "source": "software-r-algorithms",
+     "target": "tech-r",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-algorithms-datastructures",
+     "target": "concept-sorting",
+     "relation": "explores"
+    }
+   ]
+  },
+  {
+   "id": "teaching",
+   "title": "Teaching and educational resources",
+   "description": "The Teaching Assistant role and the ML for Language Technology course material (scripts, notebooks, git playground). Videos join the network when they are published on the channel.",
+   "basis": [
+    "Profile: teaching",
+    "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology"
+   ],
+   "nodes": [
+    {
+     "id": "resource-ml-for-language-technology",
+     "label": "ML for Language Technology",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Short, visual explanations of machine learning for Language Technology and Computational Linguistics students, with a notebook for every idea.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology"
+      },
+      {
+       "type": "youtube",
+       "url": "https://www.youtube.com/@joelvazquez-AI",
+       "label": "YouTube channel"
+      },
+      {
+       "type": "demo",
+       "url": "https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/",
+       "label": "Git playground"
+      }
+     ],
+     "status": "active",
+     "statusLabel": "Ongoing",
+     "prominence": 2,
+     "sameAs": [
+      "repo-ml-for-language-technology"
+     ]
+    },
+    {
+     "id": "role-teaching-assistant-nlp",
+     "label": "Teaching Assistant, NLP",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Uppsala University: supporting MSc labs, explaining NLP models and assignments, and coordinating exam preparation with course staff.",
+     "sections": [
+      "education"
+     ],
+     "statusLabel": "2026–present"
+    },
+    {
+     "id": "lesson-git-and-github",
+     "label": "Git and GitHub, explained visually",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episodes 0 and 0.5: what version control is, everyday git commands and the ones that can hurt, with an in-browser git playground.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/00_getting_started/episode_0_git_and_github.md",
+       "label": "Script (episode 0)"
+      },
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/00_getting_started/episode_0_5_everyday_git_commands.md",
+       "label": "Script (episode 0.5)"
+      },
+      {
+       "type": "demo",
+       "url": "https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/",
+       "label": "Git playground"
+      }
+     ],
+     "statusLabel": "Script"
+    },
+    {
+     "id": "lesson-jupyter-notebooks",
+     "label": "Jupyter notebooks: run your first cell",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episode 0.9: a first notebook, runnable in Colab with nothing to install.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/00_getting_started/episode_0_9_jupyter_notebooks.md",
+       "label": "Script"
+      },
+      {
+       "type": "notebook",
+       "url": "https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb",
+       "label": "Notebook (Colab)"
+      }
+     ],
+     "statusLabel": "Script and notebook"
+    },
+    {
+     "id": "lesson-what-is-ml",
+     "label": "What is machine learning?",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episode 1: a simple map of what machine learning is and what kinds of problems it solves.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/01_what_is_machine_learning/video_1_what_is_machine_learning.md",
+       "label": "Script"
+      }
+     ],
+     "statusLabel": "Script"
+    },
+    {
+     "id": "lesson-classification",
+     "label": "Classification: which category?",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episode 2.1, with a notebook.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_1_classification.md",
+       "label": "Script"
+      },
+      {
+       "type": "notebook",
+       "url": "https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/01_classification/notebook_1_classification.ipynb",
+       "label": "Notebook (Colab)"
+      }
+     ],
+     "statusLabel": "Script and notebook"
+    },
+    {
+     "id": "lesson-regression",
+     "label": "Regression: what number?",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episode 2.2, with a notebook.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_2_regression.md",
+       "label": "Script"
+      },
+      {
+       "type": "notebook",
+       "url": "https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/02_regression/notebook_2_regression.ipynb",
+       "label": "Notebook (Colab)"
+      }
+     ],
+     "statusLabel": "Script and notebook"
+    },
+    {
+     "id": "lesson-similarity-clustering",
+     "label": "Similarity and clustering: which are alike?",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episode 2.3, with a notebook.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_3_similarity_and_clustering.md",
+       "label": "Script"
+      },
+      {
+       "type": "notebook",
+       "url": "https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/03_similarity_or_clustering/notebook_3_similarity_and_clustering.ipynb",
+       "label": "Notebook (Colab)"
+      }
+     ],
+     "statusLabel": "Script and notebook"
+    },
+    {
+     "id": "lesson-decision-trees",
+     "label": "Decision trees: which questions to ask?",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episode 2.4, with a notebook.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_4_decision_trees.md",
+       "label": "Script"
+      },
+      {
+       "type": "notebook",
+       "url": "https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/04_decision_trees/notebook_4_decision_trees.ipynb",
+       "label": "Notebook (Colab)"
+      }
+     ],
+     "statusLabel": "Script and notebook"
+    },
+    {
+     "id": "lesson-generation",
+     "label": "Generation: what comes next?",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episode 2.5, with a notebook.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_5_generation.md",
+       "label": "Script"
+      },
+      {
+       "type": "notebook",
+       "url": "https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/05_generation_or_sequence_prediction/notebook_5_generation_sequence_prediction.ipynb",
+       "label": "Notebook (Colab)"
+      }
+     ],
+     "statusLabel": "Script and notebook"
+    },
+    {
+     "id": "lesson-pieces-together",
+     "label": "Putting the pieces together",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episode 2.6: how the five kinds of ML task relate.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_6_putting_the_pieces_together.md",
+       "label": "Script"
+      }
+     ],
+     "statusLabel": "Script"
+    },
+    {
+     "id": "lesson-first-ml-pipeline",
+     "label": "A first ML pipeline: from data to decisions",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Episodes 3.1–3.3: the problem and the data, a baseline and a model, and whether the model is good.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/03_full_pipeline/video_3_1_problem_and_data.md",
+       "label": "Script (episode 3.1)"
+      },
+      {
+       "type": "notebook",
+       "url": "https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/03_full_pipeline/from_data_to_decisions_first_ml_pipeline.ipynb",
+       "label": "Notebook (Colab)"
+      }
+     ],
+     "statusLabel": "Script and notebook"
+    },
+    {
+     "id": "concept-classification",
+     "label": "Classification",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Predicting a category for each input.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "concept-regression",
+     "label": "Regression",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Predicting a number for each input.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "concept-clustering",
+     "label": "Similarity and clustering",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Grouping inputs by how alike they are.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "method-decision-trees",
+     "label": "Decision trees",
+     "kind": "method",
+     "categories": [
+      "method"
+     ],
+     "summary": "Models that predict by asking a sequence of questions about the input.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "concept-sequence-generation",
+     "label": "Generation and sequence prediction",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Predicting what comes next in a sequence.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "concept-ml-workflow",
+     "label": "ML workflow and evaluation",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "From problem and data to a baseline, a model and an honest evaluation.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "concept-version-control",
+     "label": "Version control",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Tracking and sharing changes to code and documents with git.",
+     "sections": [
+      "knowledge",
+      "education"
+     ]
+    },
+    {
+     "id": "tech-jupyter",
+     "label": "Jupyter notebooks",
+     "kind": "method",
+     "categories": [
+      "technology"
+     ],
+     "summary": "Interactive documents that mix code, results and explanation.",
+     "sections": [
+      "knowledge",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://jupyter.org/"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-git-and-github",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-git-and-github",
+     "target": "concept-version-control",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-git-and-github",
+     "target": "lesson-jupyter-notebooks",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-jupyter-notebooks",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-jupyter-notebooks",
+     "target": "tech-jupyter",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-jupyter-notebooks",
+     "target": "lesson-what-is-ml",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-what-is-ml",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-what-is-ml",
+     "target": "concept-machine-learning",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-what-is-ml",
+     "target": "lesson-classification",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-classification",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-classification",
+     "target": "concept-classification",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-classification",
+     "target": "lesson-regression",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-regression",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-regression",
+     "target": "concept-regression",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-regression",
+     "target": "lesson-similarity-clustering",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-similarity-clustering",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-similarity-clustering",
+     "target": "concept-clustering",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-similarity-clustering",
+     "target": "lesson-decision-trees",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-decision-trees",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-decision-trees",
+     "target": "method-decision-trees",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-decision-trees",
+     "target": "lesson-generation",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-generation",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-generation",
+     "target": "concept-sequence-generation",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-generation",
+     "target": "lesson-pieces-together",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-pieces-together",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-pieces-together",
+     "target": "concept-machine-learning",
+     "relation": "explores"
+    },
+    {
+     "source": "lesson-pieces-together",
+     "target": "lesson-first-ml-pipeline",
+     "relation": "leads-to",
+     "label": "next"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "lesson-first-ml-pipeline",
+     "relation": "related-to",
+     "label": "includes"
+    },
+    {
+     "source": "lesson-first-ml-pipeline",
+     "target": "concept-ml-workflow",
+     "relation": "explores"
+    },
+    {
+     "source": "role-teaching-assistant-nlp",
+     "target": "concept-nlp",
+     "relation": "related-to",
+     "label": "teaches"
+    },
+    {
+     "source": "resource-ml-for-language-technology",
+     "target": "concept-machine-learning",
+     "relation": "explores"
+    },
+    {
+     "source": "concept-classification",
+     "target": "concept-machine-learning",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "concept-regression",
+     "target": "concept-machine-learning",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "concept-clustering",
+     "target": "concept-machine-learning",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "method-decision-trees",
+     "target": "concept-machine-learning",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "concept-sequence-generation",
+     "target": "concept-machine-learning",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "concept-ml-workflow",
+     "target": "concept-machine-learning",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "topic-text-classification",
+     "target": "concept-classification",
+     "relation": "related-to",
+     "label": "instance of"
+    },
+    {
+     "source": "concept-sequence-generation",
+     "target": "topic-language-modelling",
+     "relation": "related-to"
+    }
+   ]
+  },
+  {
+   "id": "background",
+   "title": "Education, events and interests",
+   "description": "Degrees, the thesis context, hackathons, the publication venue and personal interests from the profile and approved CV.",
+   "basis": [
+    "Profile: education, service, personal",
+    "Approved CV (December 2026)"
+   ],
+   "nodes": [
+    {
+     "id": "edu-msc-language-technology",
+     "label": "MSc Language Technology",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "Uppsala University, 2025–2027 (expected June 2027).",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.uu.se/en",
+       "label": "Uppsala University"
+      }
+     ],
+     "statusLabel": "2025–2027"
+    },
+    {
+     "id": "edu-ba-foreign-languages",
+     "label": "BA Foreign Languages",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "summary": "University of Vigo, 2021–2025, with an Erasmus exchange at the University of Potsdam.",
+     "sections": [
+      "education"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://www.uvigo.gal/en",
+       "label": "University of Vigo"
+      }
+     ],
+     "statusLabel": "2021–2025"
+    },
+    {
+     "id": "event-paypal-ai-hackathon",
+     "label": "PayPal AI Hackathon",
+     "kind": "note",
+     "categories": [
+      "event"
+     ],
+     "summary": "Hackathon where ProofGraph was built as an independent prototype.",
+     "sections": [
+      "projects"
+     ]
+    },
+    {
+     "id": "event-edge-case-hackathon",
+     "label": "EDGE CASE Hackathon 2026",
+     "kind": "note",
+     "categories": [
+      "event"
+     ],
+     "summary": "Hackathon where OuterNet was developed and deployed in a four-person team.",
+     "sections": [
+      "projects"
+     ]
+    },
+    {
+     "id": "venue-groundlm",
+     "label": "GroundLM 2026",
+     "kind": "note",
+     "categories": [
+      "event"
+     ],
+     "summary": "1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently, at EMNLP 2026 in Budapest. Joel published TACER there and served as a reviewer.",
+     "sections": [
+      "publications"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://aclanthology.org/volumes/2026.groundlm-1/",
+       "label": "Proceedings"
+      }
+     ]
+    },
+    {
+     "id": "interest-literature",
+     "label": "Literature",
+     "kind": "concept",
+     "categories": [
+      "interest"
+     ],
+     "summary": "A personal interest, also behind AIneas, a recommender for discovering literature across cultures.",
+     "sections": [
+      "personal"
+     ]
+    },
+    {
+     "id": "interest-languages",
+     "label": "Languages",
+     "kind": "concept",
+     "categories": [
+      "interest"
+     ],
+     "summary": "Spanish and Galician (native), English, German and French.",
+     "sections": [
+      "personal"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "edu-msc-language-technology",
+     "target": "concept-nlp",
+     "relation": "explores"
+    },
+    {
+     "source": "edu-ba-foreign-languages",
+     "target": "concept-linguistics",
+     "relation": "explores"
+    },
+    {
+     "source": "edu-ba-foreign-languages",
+     "target": "interest-languages",
+     "relation": "related-to"
+    },
+    {
+     "source": "research-llm-post-training-thesis",
+     "target": "edu-msc-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "software-proofgraph",
+     "target": "event-paypal-ai-hackathon",
+     "relation": "related-to",
+     "label": "built at"
+    },
+    {
+     "source": "software-outernet",
+     "target": "event-edge-case-hackathon",
+     "relation": "related-to",
+     "label": "built at"
+    },
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "venue-groundlm",
+     "relation": "related-to",
+     "label": "published at"
+    },
+    {
+     "source": "software-aineas",
+     "target": "interest-literature",
+     "relation": "related-to"
+    }
+   ]
+  },
+  {
+   "id": "independent-projects",
+   "title": "Further public projects",
+   "description": "Public repositories not described elsewhere on the site, with connections taken from their READMEs.",
+   "basis": [
+    "https://github.com/Joel-Vazquez-Lopez/Name-Watch",
+    "https://github.com/Joel-Vazquez-Lopez/talking-flies",
+    "https://github.com/Joel-Vazquez-Lopez/capability-gap-discovery"
+   ],
+   "nodes": [
+    {
+     "id": "project-namewatch",
+     "label": "NameWatch Live",
+     "kind": "repository",
+     "categories": [
+      "repository"
+     ],
+     "summary": "A desktop overlay that listens to a meeting, lecture or video, transcribes it locally with faster-whisper and shows short notes and alerts. An educational prototype.",
+     "sections": [
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/Joel-Vazquez-Lopez/Name-Watch"
+      }
+     ],
+     "sameAs": [
+      "repo-name-watch"
+     ],
+     "statusLabel": "Prototype"
+    },
+    {
+     "id": "project-protofly",
+     "label": "ProtoFly",
+     "kind": "repository",
+     "categories": [
+      "repository"
+     ],
+     "summary": "Asks whether simulated fruit flies, wired after the real fly connectome, can develop a way to communicate without being given any words, symbols or grammar.",
+     "sections": [
+      "projects",
+      "research"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/Joel-Vazquez-Lopez/talking-flies"
+      }
+     ],
+     "sameAs": [
+      "repo-talking-flies"
+     ],
+     "statusLabel": "Exploratory"
+    },
+    {
+     "id": "project-capability-gaps",
+     "label": "Capability gaps beyond training error",
+     "kind": "repository",
+     "categories": [
+      "repository"
+     ],
+     "summary": "Independent experiments on whether low training error is enough for a Transformer to learn every ability that matters, or whether some gaps stay invisible.",
+     "sections": [
+      "projects",
+      "research"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/Joel-Vazquez-Lopez/capability-gap-discovery"
+      }
+     ],
+     "sameAs": [
+      "repo-capability-gap-discovery"
+     ],
+     "statusLabel": "In development"
+    },
+    {
+     "id": "concept-emergent-communication",
+     "label": "Emergent communication",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "How shared signals can arise between agents that interact, without a language being given to them.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "project-namewatch",
+     "target": "tech-faster-whisper",
+     "relation": "uses-method"
+    },
+    {
+     "source": "project-namewatch",
+     "target": "concept-speech-recognition",
+     "relation": "explores"
+    },
+    {
+     "source": "project-namewatch",
+     "target": "topic-agents",
+     "relation": "explores"
+    },
+    {
+     "source": "project-namewatch",
+     "target": "concept-conversation-memory",
+     "relation": "explores",
+     "label": "live context selection"
+    },
+    {
+     "source": "project-protofly",
+     "target": "concept-emergent-communication",
+     "relation": "explores"
+    },
+    {
+     "source": "project-protofly",
+     "target": "concept-multi-agent-systems",
+     "relation": "explores",
+     "label": "populations of agents"
+    },
+    {
+     "source": "concept-emergent-communication",
+     "target": "concept-linguistics",
+     "relation": "related-to"
+    },
+    {
+     "source": "project-capability-gaps",
+     "target": "topic-transformers",
+     "relation": "explores"
+    },
+    {
+     "source": "project-capability-gaps",
+     "target": "topic-learning-dynamics",
+     "relation": "explores"
+    },
+    {
+     "source": "project-capability-gaps",
+     "target": "method-controlled-training",
+     "relation": "uses-method"
+    }
+   ]
+  },
+  {
+   "id": "topic-descriptions",
+   "title": "Descriptions of site topics",
+   "description": "Short, general definitions for the topic nodes derived from the site's own entries, so concepts without links remain informative. Adds no nodes.",
+   "basis": [
+    "General definitions"
+   ],
+   "enrichOnly": true,
+   "nodes": [
+    {
+     "id": "topic-retrieval-augmented-generation",
+     "label": "Retrieval augmented generation",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Answering with a language model that is given retrieved documents as evidence."
+    },
+    {
+     "id": "topic-efficient-nlp",
+     "label": "Efficient nlp",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Reducing the computation, tokens or cost an NLP system needs while keeping its quality."
+    },
+    {
+     "id": "topic-evidence-grounding",
+     "label": "Evidence grounding",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Tying a system's answers and decisions to the evidence that supports them."
+    },
+    {
+     "id": "topic-large-language-models",
+     "label": "Large language models",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Large pretrained Transformer language models and their behaviour."
+    },
+    {
+     "id": "topic-llm-post-training",
+     "label": "Llm post training",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Adapting a pretrained language model after pretraining, for example by fine-tuning or preference optimisation."
+    },
+    {
+     "id": "topic-relational-learning",
+     "label": "Relational learning",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "How models learn relations between entities, such as who did what to whom."
+    },
+    {
+     "id": "topic-learning-dynamics",
+     "label": "Learning dynamics",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "How a model's abilities and internal computations change during training."
+    },
+    {
+     "id": "topic-mechanistic-interpretability",
+     "label": "Mechanistic interpretability",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Explaining a model's behaviour through the internal computations that produce it."
+    },
+    {
+     "id": "topic-transformers",
+     "label": "Transformers",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "The attention-based neural architecture behind modern language models."
+    },
+    {
+     "id": "topic-thematic-roles",
+     "label": "Thematic roles",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "The roles participants play in an event, such as agent and patient."
+    },
+    {
+     "id": "topic-machine-translation",
+     "label": "Machine translation",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Automatically translating text from one language into another."
+    },
+    {
+     "id": "topic-knowledge-graphs",
+     "label": "Knowledge graphs",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Representing entities and their relationships as a graph."
+    },
+    {
+     "id": "topic-claim-verification",
+     "label": "Claim verification",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Checking whether a claim is supported or refuted by evidence."
+    },
+    {
+     "id": "topic-speech-translation",
+     "label": "Speech translation",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Translating spoken language, typically by combining speech recognition and machine translation."
+    },
+    {
+     "id": "topic-text-classification",
+     "label": "Text classification",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Assigning a label, such as a topic, sentiment or source, to a text."
+    },
+    {
+     "id": "topic-authorship-attribution",
+     "label": "Authorship attribution",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Estimating who or what produced a text from its style."
+    },
+    {
+     "id": "topic-agents",
+     "label": "Agents",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Language-model systems that plan and call tools to carry out tasks."
+    },
+    {
+     "id": "topic-semantic-search",
+     "label": "Semantic search",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Finding content by meaning rather than exact words."
+    },
+    {
+     "id": "topic-sequence-labelling",
+     "label": "Sequence labelling",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Assigning a label to every token of a sequence."
+    },
+    {
+     "id": "topic-multilingual-nlp",
+     "label": "Multilingual nlp",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Methods and models that work across several languages."
+    },
+    {
+     "id": "topic-language-modelling",
+     "label": "Language modelling",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Modelling the probability of the next word given the previous words."
+    }
+   ],
+   "edges": []
+  }
+ ]
+}

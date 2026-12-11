@@ -1,0 +1,374 @@
+---
+/**
+ * Homepage: biography first, then the work, then the knowledge network.
+ * Every section is driven by src/content and disappears when it has nothing
+ * to show.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import Timeline from '../components/Timeline.astro';
+import EntryItem from '../components/entries/EntryItem.astro';
+import HomeSection from '../components/home/HomeSection.astro';
+import NetworkPreview from '../components/home/NetworkPreview.astro';
+import DevChecklist from '../components/home/DevChecklist.astro';
+import { formatDate, getEntries, getProfile, inline, resolveMedia, selected } from '../lib/content';
+import { isAvailable } from '../lib/navigation';
+import { graphAvailable } from '../data/graph';
+
+const profile = await getProfile();
+const [publications, research, projects] = await Promise.all([
+  getEntries('publications'),
+  getEntries('research'),
+  getEntries('projects'),
+]);
+
+const portrait = profile.portrait ? { ...profile.portrait, meta: resolveMedia(profile.portrait.src) } : undefined;
+const ongoing = research.filter((r) => r.data.status === 'ongoing');
+const selectedPublications = selected(publications, 4);
+const selectedProjects = selected(projects, 3);
+const background = [...profile.experience, ...profile.education];
+const hasPersonal = profile.personal.text.length > 0 || profile.personal.interests.length > 0;
+
+// Sections in order; numbering follows what is actually shown.
+const shown = {
+  interests: profile.interests.length > 0,
+  current: profile.currentWork.length > 0 || ongoing.length > 0,
+  news: profile.news.length > 0,
+  publications: selectedPublications.length > 0,
+  projects: selectedProjects.length > 0,
+  teaching: profile.teaching.length > 0,
+  network: graphAvailable,
+  background: background.length > 0,
+  personal: hasPersonal,
+};
+const order = Object.entries(shown)
+  .filter(([, on]) => on)
+  .map(([key]) => key);
+const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
+---
+
+<BaseLayout backdrop={false} ogType="profile">
+  <div class="container page home">
+    <section class="intro" class:list={{ 'has-portrait': portrait }} aria-labelledby="name">
+      {
+        portrait && (
+          <div class="portrait">
+            <Image src={portrait.meta} alt={portrait.alt} widths={[180, 360, 540]} sizes="10rem" loading="eager" />
+          </div>
+        )
+      }
+      <div class="who">
+        <h1 id="name">{profile.name}</h1>
+        {
+          (profile.role || profile.affiliations.length > 0) && (
+            <p class="affiliation">
+              {profile.role}
+              {profile.role && profile.affiliations.length > 0 && ', '}
+              {profile.affiliations.map((a, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  {a.url ? <a href={a.url} rel="noopener">{a.name}</a> : a.name}
+                </>
+              ))}
+            </p>
+          )
+        }
+        {
+          (profile.pronouns || profile.location) && (
+            <p class="facts">{[profile.pronouns, profile.location].filter(Boolean).join(' · ')}</p>
+          )
+        }
+        <div class="links">
+          <ProfileLinks links={profile.links} />
+        </div>
+      </div>
+    </section>
+
+    {
+      profile.bio.length > 0 && (
+        <div class="bio">
+          {profile.bio.map((p) => (
+            <p set:html={inline(p)} />
+          ))}
+        </div>
+      )
+    }
+
+    <DevChecklist profile={profile} counts={{ publications: publications.length, research: research.length, projects: projects.length }} />
+
+    {
+      shown.interests && (
+        <HomeSection id="interests" index={n('interests')} title="Research interests">
+          <ul class="interests">
+            {profile.interests.map((i) => (
+              <li set:html={inline(i)} />
+            ))}
+          </ul>
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.current && (
+        <HomeSection
+          id="current"
+          index={n('current')}
+          title="Current research"
+          more={isAvailable('research') && research.length > ongoing.length ? { href: '/research', label: 'All research' } : undefined}
+        >
+          {profile.currentWork.length > 0 && (
+            <ul class="current">
+              {profile.currentWork.map((item) => (
+                <li>{item.url ? <a href={item.url} set:html={inline(item.text)} /> : <span set:html={inline(item.text)} />}</li>
+              ))}
+            </ul>
+          )}
+          {ongoing.length > 0 && (
+            <ol class="entries">
+              {ongoing.slice(0, 3).map((entry) => (
+                <li>
+                  <EntryItem entry={entry} compact />
+                </li>
+              ))}
+            </ol>
+          )}
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.news && (
+        <HomeSection id="news" index={n('news')} title="News">
+          <ul class="news">
+            {profile.news.slice(0, 6).map((item) => (
+              <li>
+                <time class="label" datetime={item.date.iso}>
+                  {formatDate(item.date, true)}
+                </time>
+                <span set:html={inline(item.text)} />
+              </li>
+            ))}
+          </ul>
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.publications && (
+        <HomeSection
+          id="publications"
+          index={n('publications')}
+          title="Selected publications"
+          more={{ href: '/publications', label: `All publications (${publications.length})` }}
+        >
+          <ol class="entries">
+            {selectedPublications.map((entry) => (
+              <li>
+                <EntryItem entry={entry} compact />
+              </li>
+            ))}
+          </ol>
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.projects && (
+        <HomeSection
+          id="projects"
+          index={n('projects')}
+          title="Selected projects"
+          more={{ href: '/projects', label: `All projects (${projects.length})` }}
+        >
+          <ol class="entries">
+            {selectedProjects.map((entry) => (
+              <li>
+                <EntryItem entry={entry} compact />
+              </li>
+            ))}
+          </ol>
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.teaching && (
+        <HomeSection id="teaching" index={n('teaching')} title="Teaching and educational resources">
+          <Timeline items={profile.teaching} />
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.network && (
+        <HomeSection id="network" index={n('network')} title="Knowledge network">
+          <NetworkPreview />
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.background && (
+        <HomeSection
+          id="background"
+          index={n('background')}
+          title="Academic background"
+          more={isAvailable('cv') ? { href: '/cv', label: 'Full CV' } : undefined}
+        >
+          <Timeline items={background.slice(0, 5)} />
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.personal && (
+        <HomeSection id="personal" index={n('personal')} title="Beyond research">
+          {profile.personal.text.map((p) => (
+            <p class="personal" set:html={inline(p)} />
+          ))}
+          {profile.personal.interests.length > 0 && (
+            <ul class="interests small">
+              {profile.personal.interests.map((i) => (
+                <li set:html={inline(i)} />
+              ))}
+            </ul>
+          )}
+        </HomeSection>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .home {
+    padding-top: var(--space-l);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-m);
+    align-items: center;
+  }
+
+  .intro.has-portrait {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .affiliation {
+    margin-top: var(--space-3xs);
+    font-size: var(--step-1);
+    color: var(--color-text);
+  }
+
+  .facts {
+    margin-top: var(--space-3xs);
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  .links {
+    margin-top: var(--space-s);
+  }
+
+  .portrait :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-s);
+  }
+
+  .bio {
+    display: grid;
+    gap: var(--space-xs);
+    margin-top: var(--space-m);
+  }
+
+  .bio :global(a),
+  .current :global(a),
+  .news :global(a),
+  .personal :global(a),
+  .interests :global(a) {
+    text-decoration-color: var(--color-link);
+  }
+
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xs);
+    list-style: none;
+    padding: 0;
+  }
+
+  .interests li:not(:last-child)::after {
+    content: '·';
+    margin-left: var(--space-xs);
+    color: var(--color-text-faint);
+  }
+
+  .interests.small {
+    margin-top: var(--space-2xs);
+  }
+
+  .current {
+    display: grid;
+    gap: var(--space-3xs);
+    padding-left: 1.1em;
+    margin-bottom: var(--space-xs);
+  }
+
+  .current li::marker {
+    color: var(--accent-violet);
+  }
+
+  .entries {
+    list-style: none;
+    padding: 0;
+  }
+
+  .news {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .news li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-s);
+  }
+
+  .news time {
+    padding-top: 0.25rem;
+    font-size: 0.66rem;
+  }
+
+  .personal + .personal {
+    margin-top: var(--space-xs);
+  }
+
+  @media (max-width: 40rem) {
+    .intro.has-portrait {
+      grid-template-columns: 1fr;
+      gap: var(--space-s);
+    }
+
+    .portrait {
+      width: 7.5rem;
+    }
+
+    .news li {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

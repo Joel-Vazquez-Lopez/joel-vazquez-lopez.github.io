@@ -1,0 +1,92 @@
+---
+/** Professional links from profile.yaml. Only links that exist are rendered. */
+import type { Profile } from '../lib/content';
+
+interface Props {
+  links: Profile['links'];
+  compact?: boolean;
+}
+
+const { links, compact = false } = Astro.props;
+
+const ORDER: Array<[keyof Profile['links'], string]> = [
+  ['email', 'Email'],
+  ['cv', 'CV (PDF)'],
+  ['scholar', 'Google Scholar'],
+  ['semanticScholar', 'Semantic Scholar'],
+  ['orcid', 'ORCID'],
+  ['dblp', 'DBLP'],
+  ['aclAnthology', 'ACL Anthology'],
+  ['github', 'GitHub'],
+  ['huggingface', 'Hugging Face'],
+  ['linkedin', 'LinkedIn'],
+  ['youtube', 'YouTube'],
+  ['bluesky', 'Bluesky'],
+  ['mastodon', 'Mastodon'],
+  ['x', 'X'],
+];
+
+const items = ORDER.filter(([key]) => links[key]).map(([key, label]) => {
+  const value = links[key]!;
+  const href = key === 'email' ? `mailto:${value}` : value;
+  return { key, label, href, external: href.startsWith('https://') };
+});
+---
+
+{
+  items.length > 0 && (
+    <ul class:list={['profile-links', { compact }]} aria-label="Links">
+      {items.map((item) => (
+        <li>
+          <a href={item.href} rel={item.external ? 'me noopener' : undefined} data-link={item.key}>
+            {item.label}
+            {item.key === 'email' && <span class="value">{links.email}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-s);
+    list-style: none;
+    padding: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    font-size: 0.92rem;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule-strong);
+    padding-block: 0.15rem;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  a:hover {
+    color: var(--color-text);
+    text-decoration-color: currentColor;
+  }
+
+  .value {
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .compact a {
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .compact .value {
+    display: none;
+  }
+</style>

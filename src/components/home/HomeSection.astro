@@ -1,0 +1,65 @@
+---
+/** A homepage section: a small heading and its content. */
+interface Props {
+  id: string;
+  /** Position on the page (kept for callers; not displayed). */
+  index?: number;
+  title: string;
+  more?: { href: string; label: string };
+}
+
+const { id, title, more } = Astro.props;
+---
+
+<section class="home-section" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <div class="main">
+    <slot />
+    {
+      more && (
+        <p class="more">
+          <a href={more.href}>
+            {more.label} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .home-section {
+    margin-top: var(--space-l);
+  }
+
+  h2 {
+    padding-bottom: var(--space-2xs);
+    margin-bottom: var(--space-s);
+    border-bottom: var(--hairline) solid var(--color-rule);
+    font-size: var(--step-2);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .main {
+    min-width: 0;
+  }
+
+  .main > :global(ol:first-child > li:first-child > .entry) {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .more {
+    margin-top: var(--space-xs);
+  }
+
+  .more a {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  .more a:hover {
+    color: var(--color-text);
+  }
+</style>

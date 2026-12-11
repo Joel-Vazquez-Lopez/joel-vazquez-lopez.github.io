@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Curation studio · private</title>
+    <style>/*__CSS__*/</style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <p class="eyebrow">Private · local only</p>
+        <h1>Curation studio</h1>
+      </div>
+      <p class="summary" id="summary">Loading…</p>
+      <div class="top-actions">
+        <span class="dirty" id="dirty" hidden>Unsaved changes</span>
+        <button id="reload" class="ghost" title="Re-read the vault (after editing notes)">Re-scan vault</button>
+        <button id="save" class="primary" disabled title="Save decisions to the manifest (⌘S)">Save decisions</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="list-pane" aria-label="Items to review">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="notes">Notes <span id="countNotes"></span></button>
+          <button role="tab" aria-selected="false" data-tab="unresolved">Unresolved links <span id="countUnresolved"></span></button>
+        </div>
+        <input id="query" type="search" placeholder="Search titles, folders, tags…" autocomplete="off" />
+        <div class="filters" role="group" aria-label="Filter by decision">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="undecided" aria-pressed="false">Undecided</button>
+          <button data-filter="approved" aria-pressed="false">Approved</button>
+          <button data-filter="draft" aria-pressed="false">Draft</button>
+          <button data-filter="private" aria-pressed="false">Private</button>
+        </div>
+        <p class="hint small">Sorted by centrality in your vault (PageRank). Hubs first.</p>
+        <ol id="list" class="items"></ol>
+      </aside>
+
+      <section class="graph-pane" aria-label="Graph">
+        <div class="graph-bar">
+          <div class="seg" role="group" aria-label="Graph view">
+            <button data-view="vault" aria-pressed="true">Whole vault</button>
+            <button data-view="public" aria-pressed="false">Public result</button>
+          </div>
+          <label class="check"><input type="checkbox" id="showUnresolved" /> Unresolved</label>
+          <button id="fit" class="ghost small-btn">Fit</button>
+        </div>
+        <canvas id="canvas"></canvas>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <aside class="editor-pane" aria-label="Decision">
+        <div id="empty" class="empty">
+          <h2>Choose something to review</h2>
+          <p>Select a note or an unresolved link on the left, or a node in the graph. Nothing is published until you approve it, save, and run the export.</p>
+          <div id="report"></div>
+        </div>
+        <form id="editor" hidden autocomplete="off"></form>
+      </aside>
+    </main>
+
+    <script>/*__TOKEN__*/</script>
+    <script>/*__D3__*/</script>
+    <script>/*__SHARED__*/</script>
+    <script>/*__APP__*/</script>
+  </body>
+</html>

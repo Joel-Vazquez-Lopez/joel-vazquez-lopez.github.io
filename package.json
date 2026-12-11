@@ -1,0 +1,42 @@
+{
+  "name": "joel-vazquez-lopez.github.io",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "test": "node --test tools/obsidian/test/*.test.ts tools/network/test/*.test.ts tools/release/test/*.test.ts",
+    "test:obsidian": "node --test tools/obsidian/test/*.test.ts",
+    "test:site": "node --test tools/release/test/*.test.ts",
+    "check:links": "node tools/release/check-links.ts",
+    "check:links:external": "node tools/release/check-links.ts --external",
+    "check:privacy": "node tools/release/check-privacy.ts",
+    "release:build": "astro check && npm test && astro build && npm run check:links && npm run check:privacy && npm run check:network",
+    "obsidian:inventory": "node tools/obsidian/inventory.ts",
+    "obsidian:preview": "node tools/obsidian/preview.ts",
+    "obsidian:review": "node tools/obsidian/review.ts",
+    "obsidian:export": "node tools/obsidian/export.ts",
+    "network:collect": "node tools/network/collect.ts",
+    "network:review": "node tools/network/review.ts",
+    "network:layout": "astro build && node tools/network/layout.ts",
+    "check:network": "node tools/release/check-network.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.0",
+    "d3": "^7.9.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  }
+}

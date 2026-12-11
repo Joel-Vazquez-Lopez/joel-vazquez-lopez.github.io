@@ -1,0 +1,5 @@
+{
+  "$comment": "Hand-curated public nodes that do not come from Obsidian: research papers, GitHub repositories, academic projects and future research directions, plus edges linking them to approved Obsidian notes (by public id). Only add real, verified items. See docs/obsidian-integration.md for the format. Merged by `npm run obsidian:export`.",
+  "nodes": [],
+  "edges": []
+}

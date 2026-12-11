@@ -1,0 +1,139 @@
+---
+/**
+ * Approved knowledge-network items (from the Obsidian export or curated.json)
+ * that belong to a section, grouped by primary category. Renders nothing when
+ * there are none — never a placeholder.
+ */
+import { graph, networkNodes } from '../data/graph';
+import { legendItems } from '../lib/graph/prepare';
+import type { SectionKey } from '../lib/graph/types';
+import LocateInGraph from './graph/LocateInGraph.astro';
+
+interface Props {
+  section: SectionKey;
+  title?: string;
+}
+
+const { section, title = 'From the knowledge network' } = Astro.props;
+const members = networkNodes(section);
+const groups = legendItems(graph)
+  .map((cat) => ({
+    ...cat,
+    nodes: members
+      .filter((n) => n.categories?.[0] === cat.key)
+      .sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0) || a.label.localeCompare(b.label)),
+  }))
+  .filter((g) => g.nodes.length > 0);
+const headingId = `network-${section}`;
+---
+
+{
+  groups.length > 0 && (
+    <section class="network-index" aria-labelledby={headingId}>
+      <div class="head">
+        <h2 id={headingId} class="label">
+          {title}
+        </h2>
+        <LocateInGraph section={section} />
+      </div>
+      {groups.map((group) => (
+        <div class="group" style={`--c-dark: ${group.color.dark}; --c-light: ${group.color.light}`}>
+          <h3 class="group-title">
+            <span class="dot" aria-hidden="true" />
+            {group.label}
+          </h3>
+          <ul>
+            {group.nodes.map((node) => (
+              <li>
+                <div class="entry">
+                  <p class="name">{node.url ? <a href={node.url}>{node.label}</a> : node.label}</p>
+                  {node.summary && <p class="summary">{node.summary}</p>}
+                </div>
+                <LocateInGraph node={node.id} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+<style>
+  .network-index {
+    margin-top: var(--space-xl);
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-bottom: var(--space-s);
+    border-bottom: var(--hairline) solid var(--color-rule-strong);
+  }
+
+  .group {
+    --c: var(--c-dark);
+    margin-top: var(--space-l);
+  }
+
+  :global([data-theme='light']) .group {
+    --c: var(--c-light);
+  }
+
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-s);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: var(--space-m);
+    padding-block: var(--space-s);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+
+  .name {
+    font-size: var(--step-0);
+    font-weight: 450;
+    line-height: 1.35;
+  }
+
+  .summary {
+    margin-top: var(--space-3xs);
+    max-width: 60ch;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 1fr;
+      gap: var(--space-2xs);
+    }
+  }
+</style>

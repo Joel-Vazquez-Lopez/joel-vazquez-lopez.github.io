@@ -1,0 +1,41 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Obsidian integration — private artefacts must never be committed.
+# (The tools also refuse to write them inside this repository.)
+.obsidian/
+.obsidian-preview/
+*.private.json
+*.private.txt
+obsidian-allowlist*.txt
+approvals.json
+inventory*.json
+inventory*.txt
+
+# Full-resolution originals kept locally, never published
+originals/

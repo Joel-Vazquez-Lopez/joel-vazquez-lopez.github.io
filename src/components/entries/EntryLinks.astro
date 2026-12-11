@@ -1,0 +1,72 @@
+---
+import { entryLinks, type Entry } from '../../lib/content';
+import Bibtex from './Bibtex.astro';
+import LocateInGraph from '../graph/LocateInGraph.astro';
+import { entryNodeId } from '../../data/graph';
+
+interface Props {
+  entry: Entry;
+  /** Show the knowledge-network link. */
+  locate?: boolean;
+}
+
+const { entry, locate = true } = Astro.props;
+const links = entryLinks(entry);
+---
+
+{
+  (links.length > 0 || entry.data.bibtex || locate) && (
+    <div class="entry-links">
+      {links.length > 0 && (
+        <ul aria-label={`Links for ${entry.data.title}`}>
+          {links.map((link) => (
+            <li>
+              <a href={link.url} rel={link.external ? 'noopener' : undefined}>
+                {link.label}
+                {link.external && <span aria-hidden="true">↗</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {entry.data.bibtex && <Bibtex bibtex={entry.data.bibtex} title={entry.data.title} />}
+      {locate && <LocateInGraph node={entryNodeId(entry)} />}
+    </div>
+  )
+}
+
+<style>
+  .entry-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-m);
+  }
+
+  ul {
+    display: contents;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    gap: 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding-block: 0.25rem;
+    border-bottom: var(--hairline) solid var(--color-rule-strong);
+  }
+
+  a:hover {
+    color: var(--color-text);
+    border-color: currentColor;
+  }
+
+  a span {
+    font-family: var(--font-sans);
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+/**
+ * "Locate in graph": a deep link to a node's place in the explorer
+ * (/graph#id), or to a filtered view (/graph?section=…). Renders nothing when
+ * the network is not published or the node is not in it, so content pages
+ * never link to something that does not exist.
+ */
+import { graph, graphAvailable, isIllustrative } from '../../data/graph';
+import type { SectionKey } from '../../lib/graph/types';
+
+type Props = { node: string; section?: never; label?: string } | { section: SectionKey; node?: never; label?: string };
+
+const { node, section, label } = Astro.props;
+const exists =
+  graphAvailable &&
+  !isIllustrative &&
+  (node ? graph.nodes.some((n) => n.id === node) : graph.nodes.some((n) => n.sections?.includes(section!)));
+const href = node ? `/graph#${node}` : `/graph?section=${section}`;
+const text = label ?? (node ? 'In the network' : 'See this section in the network');
+---
+
+{
+  exists && (
+    <a class="locate" href={href}>
+      <span class="glyph" aria-hidden="true" />
+      {text}
+    </a>
+  )
+}
+
+<style>
+  .locate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding-block: 0.25rem;
+  }
+
+  .locate:hover {
+    color: var(--color-text);
+  }
+
+  .glyph {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    border: var(--hairline) solid currentColor;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+  }
+</style>

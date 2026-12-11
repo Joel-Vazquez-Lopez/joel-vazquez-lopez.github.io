@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
+    <title>Private vault preview</title>
+    <style>/*__CSS__*/</style>
+  </head>
+  <body>
+    <aside class="side">
+      <header>
+        <p class="eyebrow">Private · local only</p>
+        <h1>Vault graph</h1>
+        <p class="muted small" id="stats"></p>
+      </header>
+
+      <section class="controls">
+        <input id="search" type="search" placeholder="Search title, alias, path…" autocomplete="off" list="titles" />
+        <datalist id="titles"></datalist>
+        <label>View
+          <select id="view">
+            <option value="vault">Whole vault (private)</option>
+            <option value="public">Public export (what would be published)</option>
+          </select>
+        </label>
+        <label>Colour by
+          <select id="colour">
+            <option value="community">Community</option>
+            <option value="folder">Top-level folder</option>
+            <option value="approval">Approval status</option>
+            <option value="component">Connected component</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="unresolved" /> <span>Unresolved links <span class="muted" id="unresolvedCount"></span></span></label>
+        <label class="check"><input type="checkbox" id="hideIsolated" /> Hide isolated notes</label>
+        <label class="check"><input type="checkbox" id="labels" checked /> Labels</label>
+      </section>
+
+      <section id="details" class="panel" hidden></section>
+
+      <section class="panel">
+        <h2>Candidates</h2>
+        <p class="muted small">Most central notes not approved yet (PageRank).</p>
+        <ol id="candidates" class="list"></ol>
+      </section>
+
+      <section class="panel">
+        <h2>Export check</h2>
+        <div id="exportReport" class="small"></div>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <canvas id="canvas"></canvas>
+      <div class="toolbar" role="toolbar" aria-label="View controls">
+        <button id="zoomIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+        <button id="zoomOut" title="Zoom out (−)" aria-label="Zoom out">−</button>
+        <button id="fit" title="Fit to screen (F)">Fit</button>
+        <button id="reset" title="Reset layout (R)">Reset</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="hint">Scroll to zoom · drag background to pan · drag nodes · click for details · F fit · R reset</div>
+    </main>
+    <script>/*__D3__*/</script>
+    <script>/*__SHARED__*/</script>
+    <script>/*__DATA__*/</script>
+    <script>/*__VIEWER__*/</script>
+  </body>
+</html>

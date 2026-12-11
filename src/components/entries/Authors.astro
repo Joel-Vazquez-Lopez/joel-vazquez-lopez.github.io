@@ -1,0 +1,36 @@
+---
+/** Author list with the site owner's name emphasised. */
+import { getProfile } from '../../lib/content';
+
+interface Props {
+  authors: string[];
+}
+
+const { authors } = Astro.props;
+const profile = await getProfile();
+const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ*†‡]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const own = new Set([profile.name, ...profile.authorNames].map(norm));
+---
+
+<p class="authors">
+  {
+    authors.map((author, i) => (
+      <>
+        {own.has(norm(author)) ? <strong>{author}</strong> : author}
+        {i < authors.length - 2 ? ', ' : i === authors.length - 2 ? (authors.length > 2 ? ', and ' : ' and ') : ''}
+      </>
+    ))
+  }
+</p>
+
+<style>
+  .authors {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  strong {
+    font-weight: 500;
+    color: var(--color-text);
+  }
+</style>

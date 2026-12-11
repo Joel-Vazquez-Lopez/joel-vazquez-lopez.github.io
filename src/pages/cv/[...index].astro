@@ -1,0 +1,85 @@
+---
+/** /cv — generated only when there is education, experience or a CV file to show. */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Timeline from '../../components/Timeline.astro';
+import NetworkIndex from '../../components/NetworkIndex.astro';
+import { sectionById } from '../../config/sections';
+import { getProfile } from '../../lib/content';
+import { isAvailable } from '../../lib/navigation';
+
+export const getStaticPaths = (() => (isAvailable('cv') ? [{ params: { index: undefined } }] : [])) satisfies GetStaticPaths;
+
+const profile = await getProfile();
+const section = sectionById('cv');
+---
+
+<BaseLayout title="CV" description={`Curriculum vitae of ${profile.name}.`} lens={{ section: 'education' }}>
+  <div class="container page">
+    <PageIntro title={section.title}>
+      {
+        profile.links.cv && (
+          <p>
+            <a class="download" href={profile.links.cv}>
+              Download the full CV (PDF) <span aria-hidden="true">↓</span>
+            </a>
+          </p>
+        )
+      }
+    </PageIntro>
+
+    {
+      profile.education.length > 0 && (
+        <section aria-labelledby="education-title" class="block">
+          <h2 id="education-title" class="label">Education</h2>
+          <Timeline items={profile.education} />
+        </section>
+      )
+    }
+
+    {
+      profile.experience.length > 0 && (
+        <section aria-labelledby="experience-title" class="block">
+          <h2 id="experience-title" class="label">Experience</h2>
+          <Timeline items={profile.experience} />
+        </section>
+      )
+    }
+
+    {
+      profile.teaching.length > 0 && (
+        <section aria-labelledby="teaching-title" class="block">
+          <h2 id="teaching-title" class="label">Teaching and educational resources</h2>
+          <Timeline items={profile.teaching} />
+        </section>
+      )
+    }
+
+    {
+      profile.service.length > 0 && (
+        <section aria-labelledby="service-title" class="block">
+          <h2 id="service-title" class="label">Service</h2>
+          <Timeline items={profile.service} />
+        </section>
+      )
+    }
+
+    <NetworkIndex section="education" />
+  </div>
+</BaseLayout>
+
+<style>
+  .block + .block {
+    margin-top: var(--space-xl);
+  }
+
+  .block h2 {
+    padding-bottom: var(--space-s);
+  }
+
+  .download {
+    font-size: var(--step-0);
+    color: var(--color-text);
+  }
+</style>

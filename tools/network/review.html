@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Network review (local)</title>
+    <style>
+      :root { color-scheme: dark light; --bg: #0c0b0a; --fg: #ece6dc; --muted: #a59e92; --rule: #2a2723; --inc: #74c2b4; --exc: #cf8a7a; --pen: #ddb36c; }
+      @media (prefers-color-scheme: light) { :root { --bg: #f3efe7; --fg: #1d1b18; --muted: #5d574e; --rule: #d6cfc2; --inc: #23796c; --exc: #9a4e37; --pen: #8f5d0c; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+      header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; padding: 0.8rem 1.4rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
+      h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+      .stats { font: 12px ui-monospace, monospace; color: var(--muted); }
+      .stats b { font-weight: 600; }
+      .inc { color: var(--inc); } .exc { color: var(--exc); } .pen { color: var(--pen); }
+      main { max-width: 72rem; margin: 0 auto; padding: 1rem 1.4rem 4rem; }
+      button, select { font: inherit; color: inherit; background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.8rem; cursor: pointer; }
+      button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+      button:disabled { opacity: 0.4; cursor: default; }
+      label.filter { display: inline-flex; gap: 0.4rem; align-items: center; color: var(--muted); font-size: 13px; }
+      section { margin-top: 1.6rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+      section h2 { font-size: 1.1rem; margin: 0; font-weight: 500; }
+      .desc { color: var(--muted); margin: 0.2rem 0 0.4rem; max-width: 70ch; }
+      .basis { font-size: 12px; color: var(--muted); }
+      .basis a { color: inherit; }
+      .group-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; align-items: center; }
+      table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; }
+      td { border-top: 1px solid var(--rule); padding: 0.45rem 0.5rem 0.45rem 0; vertical-align: top; }
+      td.d { width: 8.5rem; }
+      .title { font-weight: 500; }
+      .meta { font: 11px ui-monospace, monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+      .sum { color: var(--muted); font-size: 13.5px; }
+      .links a { font-size: 12.5px; margin-right: 0.7rem; color: var(--fg); }
+      .note { font-size: 12px; color: var(--inc); }
+      tr.pending .title::after { content: ' · pending'; color: var(--pen); font: 11px ui-monospace, monospace; }
+      .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
+      .seg button { border: 0; border-radius: 0; padding: 0.18rem 0.55rem; font-size: 12.5px; }
+      .seg button[aria-pressed='true'][data-v='include'] { background: var(--inc); color: var(--bg); }
+      .seg button[aria-pressed='true'][data-v='exclude'] { background: var(--exc); color: var(--bg); }
+      .seg button[aria-pressed='true'][data-v=''] { background: var(--pen); color: var(--bg); }
+      .msg { font-size: 13px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Network review</h1>
+      <span class="stats" id="stats"></span>
+      <label class="filter"><input type="checkbox" id="only-pending" /> Pending only</label>
+      <span style="flex: 1"></span>
+      <span class="msg" id="msg" aria-live="polite"></span>
+      <button class="primary" id="save" disabled>Save decisions</button>
+    </header>
+    <main id="app"><p class="msg">Loading…</p></main>
+    <script>
+      /*__TOKEN__*/
+      const api = (path, body) =>
+        fetch(path, { method: body ? 'POST' : 'GET', headers: { 'X-Review-Token': window.__TOKEN__, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json());
+      let state = null;
+      let decisions = {};
+      let dirty = false;
+      const el = (tag, attrs = {}, ...kids) => {
+        const e = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) k === 'text' ? (e.textContent = v) : e.setAttribute(k, v);
+        e.append(...kids.filter(Boolean));
+        return e;
+      };
+      const setDirty = (v) => {
+        dirty = v;
+        document.getElementById('save').disabled = !v;
+        document.getElementById('msg').textContent = v ? 'Unsaved changes' : '';
+      };
+      const stats = () => {
+        const all = state.groups.flatMap((g) => g.nodes);
+        const c = { include: 0, exclude: 0, pending: 0 };
+        all.forEach((n) => c[decisions[n.id] ?? 'pending']++);
+        const s = document.getElementById('stats');
+        s.replaceChildren(`${all.length} candidates · `, el('b', { class: 'inc', text: `${c.include} included` }), ' · ', el('b', { class: 'pen', text: `${c.pending} pending` }), ' · ', el('b', { class: 'exc', text: `${c.exclude} excluded` }), state.collected ? ` · collected ${state.collected}` : '');
+      };
+      const seg = (id) => {
+        const wrap = el('div', { class: 'seg', role: 'group', 'aria-label': 'Decision' });
+        for (const [v, label] of [['include', 'Include'], ['', 'Pending'], ['exclude', 'Exclude']]) {
+          const b = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String((decisions[id] ?? '') === v), text: label });
+          b.addEventListener('click', () => {
+            if (v) decisions[id] = v;
+            else delete decisions[id];
+            setDirty(true);
+            render();
+          });
+          wrap.append(b);
+        }
+        return wrap;
+      };
+      const render = () => {
+        stats();
+        const onlyPending = document.getElementById('only-pending').checked;
+        const app = document.getElementById('app');
+        app.replaceChildren(
+          el('p', { class: 'msg', text: 'Include whole groups or single items. Only included items are published; pending items never are. Saving writes src/data/graph/sources/decisions.json. Then run npm run network:layout and npm run build.' }),
+          ...state.groups
+            .map((g) => {
+              const nodes = g.nodes.filter((n) => !onlyPending || !decisions[n.id]);
+              if (!nodes.length) return null;
+              const all = (v) => () => {
+                g.nodes.forEach((n) => (v ? (decisions[n.id] = v) : delete decisions[n.id]));
+                setDirty(true);
+                render();
+              };
+              const actions = el('div', { class: 'group-actions' });
+              for (const [v, label] of [['include', 'Include all'], ['', 'All pending'], ['exclude', 'Exclude all']]) {
+                const b = el('button', { type: 'button', text: label });
+                b.addEventListener('click', all(v));
+                actions.append(b);
+              }
+              actions.append(el('span', { class: 'meta', text: `${g.nodes.length} nodes · ${g.edges} relationships${g.enrichOnly ? ' · enriches existing nodes only' : ''}` }));
+              const basis = el('p', { class: 'basis' }, 'Sources: ', ...g.basis.flatMap((b, i) => [i ? ' · ' : '', /^https:/.test(b) ? el('a', { href: b, rel: 'noopener noreferrer', target: '_blank', text: b.replace(/^https:\/\/(www\.)?/, '') }) : b]));
+              const rows = nodes.map((n) =>
+                el(
+                  'tr',
+                  { class: decisions[n.id] ? '' : 'pending' },
+                  el('td', { class: 'd' }, seg(n.id)),
+                  el(
+                    'td',
+                    {},
+                    el('div', { class: 'title', text: n.label }),
+                    el('div', { class: 'meta', text: `${n.category} · ${n.id}${n.connections ? ` · ${n.connections} relationships` : ''}` }),
+                    n.summary ? el('div', { class: 'sum', text: n.summary }) : null,
+                    n.links.length ? el('div', { class: 'links' }, ...n.links.map((l) => el('a', { href: l.url, rel: 'noopener noreferrer', target: '_blank', text: l.label || l.type }))) : null,
+                    n.note ? el('div', { class: 'note', text: n.note }) : null,
+                  ),
+                ),
+              );
+              return el('section', {}, el('h2', { text: g.title }), el('p', { class: 'desc', text: g.description }), basis, actions, el('table', {}, el('tbody', {}, ...rows)));
+            })
+            .filter(Boolean),
+        );
+      };
+      document.getElementById('only-pending').addEventListener('change', render);
+      document.getElementById('save').addEventListener('click', async () => {
+        const res = await api('/api/save', { decisions });
+        if (res.saved) {
+          state = res.state;
+          setDirty(false);
+          document.getElementById('msg').textContent = 'Saved.';
+          render();
+        } else document.getElementById('msg').textContent = res.error || 'Could not save.';
+      });
+      addEventListener('beforeunload', (e) => dirty && e.preventDefault());
+      api('/api/state').then((s) => {
+        state = s;
+        decisions = Object.fromEntries(s.groups.flatMap((g) => g.nodes.filter((n) => n.decision).map((n) => [n.id, n.decision])));
+        render();
+      });
+    </script>
+  </body>
+</html>

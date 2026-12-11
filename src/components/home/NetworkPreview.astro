@@ -1,0 +1,138 @@
+---
+/**
+ * The homepage's window onto the knowledge network: a small animated preview
+ * and a prominent link to the explorer. Rendered only when a network exists.
+ */
+import KnowledgeGraph from '../graph/KnowledgeGraph.astro';
+import { graph, hasExport, isIllustrative } from '../../data/graph';
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+---
+
+<div class="network">
+  <div class="canvas" data-network-preview>
+    <KnowledgeGraph
+      data={graph}
+      variant="preview"
+      label="A small animated preview of the knowledge network. Open the explorer for an accessible, searchable version."
+    />
+    <p class="readout label" aria-hidden="true" data-readout></p>
+  </div>
+  <div class="text">
+    <p>
+      {
+        hasExport
+          ? 'The publications, research and projects on this site, together with selected notes approved for publication, form one connected network. Each link is a real relationship between ideas.'
+          : 'The publications, research and projects on this site form one connected network, linked through the topics they share.'
+      }
+    </p>
+    <p class="label stats">{plural(graph.nodes.length, 'node')} · {plural(graph.edges.length, 'connection')}</p>
+    {isIllustrative && <p class="notice label">Dev only · illustrative data, hidden in production</p>}
+    <a class="cta" href="/graph">Explore the network <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<script>
+  import { NODE_KIND_LABELS } from '../../lib/graph/types';
+  import type { GraphRenderer } from '../../lib/graph/renderer';
+
+  const box = document.querySelector<HTMLElement>('[data-network-preview]');
+  const readout = box?.querySelector<HTMLElement>('[data-readout]');
+  const host = box?.querySelector<HTMLElement & { graph?: GraphRenderer }>('[data-knowledge-graph]');
+  host?.addEventListener('graph:hover', (event) => {
+    if (!readout) return;
+    const id = (event as CustomEvent<string | null>).detail;
+    const node = id ? host.graph?.getNode(id) : null;
+    readout.textContent = node ? `${NODE_KIND_LABELS[node.kind]} · ${node.label}` : '';
+  });
+</script>
+
+<style>
+  .network {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-m);
+    align-items: center;
+  }
+
+  .canvas {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-s);
+    background: color-mix(in srgb, var(--color-bg-raised) 60%, var(--color-bg));
+    overflow: hidden;
+  }
+
+  .readout {
+    position: absolute;
+    left: var(--space-s);
+    bottom: var(--space-xs);
+    right: var(--space-s);
+    font-size: 0.64rem;
+    color: var(--color-text-muted);
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-xs);
+    justify-items: start;
+    font-size: 0.95rem;
+  }
+
+  .text p:first-child {
+    color: var(--color-text-muted);
+  }
+
+  .stats {
+    font-size: 0.66rem;
+  }
+
+  .notice {
+    font-size: 0.62rem;
+    padding: 0.2rem 0.55rem;
+    border: var(--hairline) dashed var(--color-rule-strong);
+    border-radius: var(--radius-pill);
+    color: var(--accent-amber);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 1rem;
+    border: var(--hairline) solid var(--color-rule-strong);
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .cta:hover {
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .cta span {
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+
+  .cta:hover span {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 47.99rem) {
+    .network {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

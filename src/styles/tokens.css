@@ -1,0 +1,133 @@
+/*
+ * Design tokens.
+ * All colour, type, spacing and motion decisions live here as custom properties.
+ * Components consume tokens; they never hard-code colours.
+ *
+ * Themes: dark is the default identity. `html[data-theme='light']` overrides.
+ * The pre-paint script in BaseLayout sets data-theme from localStorage or the
+ * OS preference before first render, so there is no flash.
+ */
+
+:root {
+  /* ── Typography ─────────────────────────────────────────────── */
+  --font-serif: var(--font-newsreader), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: var(--font-geist), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Fluid type scale (min @ 360px → max @ 1440px) */
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --step-0: clamp(0.98rem, 0.94rem + 0.18vw, 1.08rem);
+  --step-1: clamp(1.08rem, 1.04rem + 0.2vw, 1.2rem);
+  --step-2: clamp(1.25rem, 1.18rem + 0.35vw, 1.45rem);
+  --step-3: clamp(1.45rem, 1.32rem + 0.6vw, 1.8rem);
+  --step-4: clamp(1.75rem, 1.55rem + 0.9vw, 2.25rem);
+  --step-5: clamp(2rem, 1.7rem + 1.4vw, 2.75rem);
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.25;
+  --leading-body: 1.62;
+  --tracking-display: -0.022em;
+  --tracking-label: 0.14em;
+
+  /* ── Space ──────────────────────────────────────────────────── */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 2.75rem;
+  --space-2xl: clamp(2.25rem, 1.9rem + 1.5vw, 3.25rem);
+  --space-3xl: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --measure: 62ch;
+  --page-max: 88rem;
+  /* Reading width of content pages (excluding gutters). */
+  --content-max: 50rem;
+  --header-h: 3.5rem;
+
+  /* ── Shape & motion ─────────────────────────────────────────── */
+  --radius-s: 2px;
+  --radius-pill: 999px;
+  --hairline: 1px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-med: 420ms;
+  --dur-slow: 1100ms;
+
+  /* ── Colour: dark (default) ─────────────────────────────────── */
+  color-scheme: dark;
+  --color-bg: #0c0b0a;
+  --color-bg-raised: #141311;
+  --color-text: #ece6dc;
+  --color-text-muted: #a39d92;
+  --color-text-faint: #88827a; /* ≥ 4.5:1 on bg and bg-raised (WCAG AA) */
+  --color-rule: rgba(236, 230, 220, 0.11);
+  --color-rule-strong: rgba(236, 230, 220, 0.24);
+  --color-focus: #b8aaf7;
+
+  /* Restrained accents — used sparingly, mostly in the graph and small marks. */
+  --accent-violet: #a99cf0;
+  --accent-blue: #86a8dc;
+  --accent-teal: #74c2b4;
+  --accent-amber: #ddb36c;
+  --color-link: var(--accent-violet);
+
+  /* Graph palette (read by the Canvas renderer) */
+  --graph-project: var(--accent-violet);
+  --graph-publication: var(--accent-amber);
+  --graph-concept: #cfc7b9;
+  --graph-method: var(--accent-teal);
+  --graph-repository: var(--accent-blue);
+  --graph-direction: var(--accent-violet);
+  --graph-note: #7b766d;
+  --graph-edge: rgba(236, 230, 220, 0.13);
+  --graph-label: rgba(236, 230, 220, 0.55);
+  --graph-label-strong: #f3eee6;
+
+  /* Community colours (graph "colour by community" mode). */
+  --graph-community-0: #a99cf0;
+  --graph-community-1: #74c2b4;
+  --graph-community-2: #ddb36c;
+  --graph-community-3: #86a8dc;
+  --graph-community-4: #c79bb8;
+  --graph-community-5: #a7bf8a;
+  --graph-community-6: #d6c6a5;
+  --graph-community-7: #8f9bb0;
+  --backdrop-opacity: 0.16;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f3efe7;
+  --color-bg-raised: #ebe6dc;
+  --color-text: #1b1916;
+  --color-text-muted: #5d574e;
+  --color-text-faint: #6b655c; /* ≥ 4.5:1 on bg and bg-raised */
+  --color-rule: rgba(27, 25, 22, 0.12);
+  --color-rule-strong: rgba(27, 25, 22, 0.26);
+  --color-focus: #5b47c9;
+
+  --accent-violet: #6550c8;
+  --accent-blue: #3a64a8;
+  --accent-teal: #23796c;
+  --accent-amber: #8f5d0c; /* 4.9:1: also used for small text */
+
+  --graph-concept: #4a453e;
+  --graph-note: #9b9488;
+  --graph-edge: rgba(27, 25, 22, 0.16);
+  --graph-label: rgba(27, 25, 22, 0.6);
+  --graph-label-strong: #14120f;
+
+  --graph-community-0: #6550c8;
+  --graph-community-1: #23796c;
+  --graph-community-2: #a66d12;
+  --graph-community-3: #3a64a8;
+  --graph-community-4: #9a4f7d;
+  --graph-community-5: #5c7a37;
+  --graph-community-6: #7d6a45;
+  --graph-community-7: #556173;
+  --backdrop-opacity: 0.13;
+}

@@ -1,0 +1,161 @@
+---
+/**
+ * One publication, research line or project in a list. Every part is
+ * optional and rendered only when the entry provides it.
+ */
+import { Image } from 'astro:assets';
+import { entryHref, formatDate, hasPage, resolveMedia, type Entry } from '../../lib/content';
+import Authors from './Authors.astro';
+import EntryLinks from './EntryLinks.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  entry: Entry;
+  /** Heading level inside its list. */
+  level?: 2 | 3;
+  /** Smaller rendering for the homepage. */
+  compact?: boolean;
+  /** Hide the status badge (e.g. when the list is already grouped by status). */
+  showStatus?: boolean;
+}
+
+const { entry, level = 3, compact = false, showStatus = true } = Astro.props;
+const { data } = entry;
+const Heading = `h${level}` as 'h2' | 'h3';
+const href = hasPage(entry) ? entryHref(entry) : undefined;
+const image = !compact && data.image ? { ...data.image, meta: resolveMedia(data.image.src) } : undefined;
+const venueLine = [data.venue, formatDate(data.date, entry.collection !== 'publications')].filter(Boolean);
+---
+
+<article id={`entry-${entry.id}`} class:list={['entry', { compact, 'has-image': image }]}>
+  {
+    image && (
+      <a class="thumb" href={href} tabindex={href ? -1 : undefined} aria-hidden={href ? 'true' : undefined}>
+        <Image src={image.meta} alt={href ? '' : image.alt} widths={[240, 480]} sizes="(min-width: 48rem) 8rem, 14rem" />
+      </a>
+    )
+  }
+  <div class="body">
+    <div class="topline">
+      {showStatus && <StatusBadge status={data.status} />}
+      {import.meta.env.DEV && data.draft && <StatusBadge draft />}
+      {venueLine.length > 0 && <p class="label venue">{venueLine.join(' · ')}</p>}
+    </div>
+    <Heading class="title">{href ? <a href={href}>{data.title}</a> : data.title}</Heading>
+    {data.authors && data.authors.length > 0 && <Authors authors={data.authors} />}
+    {data.summary && <p class="summary">{data.summary}</p>}
+    {
+      !compact && data.topics.length > 0 && (
+        <ul class="topics" aria-label="Topics">
+          {data.topics.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )
+    }
+    <EntryLinks entry={entry} locate={!compact} />
+  </div>
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-s);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+
+  .entry.has-image {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+
+  .compact {
+    padding-block: var(--space-xs);
+  }
+
+  .thumb {
+    display: block;
+    align-self: start;
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    background: var(--color-bg-raised);
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-3xs);
+    min-width: 0;
+  }
+
+  .topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xs) var(--space-s);
+  }
+
+  .venue {
+    font-size: 0.66rem;
+  }
+
+  .title {
+    font-size: var(--step-1);
+    font-weight: 450;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+
+  .title a {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-med) var(--ease-out);
+  }
+
+  .title a:hover {
+    background-size: 100% 1px;
+  }
+
+  .summary {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    max-width: 68ch;
+  }
+
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xs);
+    list-style: none;
+    padding: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-faint);
+  }
+
+  .topics li + li::before {
+    content: '·';
+    margin-right: var(--space-xs);
+  }
+
+  .body > :global(.entry-links) {
+    margin-top: var(--space-3xs);
+  }
+
+  @media (max-width: 47.99rem) {
+    .entry.has-image {
+      grid-template-columns: 1fr;
+    }
+
+    .thumb {
+      max-width: 14rem;
+    }
+  }
+</style>

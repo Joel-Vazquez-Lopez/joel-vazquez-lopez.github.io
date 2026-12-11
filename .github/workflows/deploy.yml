@@ -1,0 +1,50 @@
+# Deploys the site to GitHub Pages with the official Astro action
+# (https://docs.astro.build/en/guides/deploy/github/).
+#
+# The build command runs every release gate before anything is uploaded:
+# type check, all tests (synthetic data only), production build, broken-link
+# check and privacy check. If any gate fails, nothing is deployed.
+#
+# One-time setup on GitHub: Settings → Pages → Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push supersedes a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v7
+
+      - name: Install, verify, build and upload the site
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+          build-cmd: npm run release:build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

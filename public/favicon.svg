@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #0c0b0a; } .e { stroke: #ece6dc; stroke-opacity: .35; stroke-width: 1.2; }
+    @media (prefers-color-scheme: light) { .bg { fill: #f3efe7; } .e { stroke: #1b1916; } }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7"/>
+  <path class="e" d="M16 16 8.5 9.5M16 16l8 -5.5M16 16l-2 9"/>
+  <circle cx="8.5" cy="9.5" r="2" fill="#74c2b4"/>
+  <circle cx="24" cy="10.5" r="2" fill="#ddb36c"/>
+  <circle cx="14" cy="25" r="1.8" fill="#86a8dc"/>
+  <circle cx="16" cy="16" r="3.6" fill="#a99cf0"/>
+</svg>

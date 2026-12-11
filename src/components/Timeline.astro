@@ -1,0 +1,108 @@
+---
+/** Education, experience, teaching or service entries from profile.yaml. */
+import type { Profile } from '../lib/content';
+
+interface Props {
+  items: Array<Profile['education'][number] & { links?: Array<{ label: string; url: string }> }>;
+  headingLevel?: 3 | 4;
+}
+
+const { items, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3' | 'h4';
+const span = (i: Props['items'][number]) => [i.start, i.end].filter(Boolean).join(' – ');
+---
+
+<ol class="timeline">
+  {
+    items.map((item) => (
+      <li>
+        <p class="when label">{span(item)}</p>
+        <div>
+          <Heading class="what">{item.title}</Heading>
+          {item.organisation && (
+            <p class="where">
+              {item.url ? (
+                <a href={item.url} rel={item.url.startsWith('https://') ? 'noopener' : undefined}>
+                  {item.organisation}
+                </a>
+              ) : (
+                item.organisation
+              )}
+              {item.location && <span class="location"> · {item.location}</span>}
+            </p>
+          )}
+          {item.details && <p class="details">{item.details}</p>}
+          {item.links && item.links.length > 0 && (
+            <ul class="links">
+              {item.links.map((l) => (
+                <li>
+                  <a href={l.url} rel={l.url.startsWith('https://') ? 'noopener' : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline > li {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 0 var(--space-m);
+    padding-block: var(--space-xs);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+
+  .when {
+    padding-top: 0.3rem;
+    font-size: 0.68rem;
+  }
+
+  .what {
+    font-size: var(--step-0);
+    font-weight: 500;
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  .where,
+  .details {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .location {
+    color: var(--color-text-faint);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-s);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-3xs);
+    font-size: 0.92rem;
+  }
+
+  .links a {
+    text-decoration-color: var(--color-link);
+  }
+
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

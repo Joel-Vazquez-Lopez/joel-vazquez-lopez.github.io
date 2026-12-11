@@ -1,0 +1,124 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Profile: the single place for personal information on the website.
+# Only confirmed facts (source: approved CV, December 2026, and the owner's
+# website brief). Anything left empty is simply not shown.
+# Images: src/content/media/ (by file name). PDFs: public/ (linked from "/").
+# Paragraphs may contain Markdown links: [text](https://…) and *emphasis*.
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: Joel Vázquez López
+
+# Spellings used in author lists (emphasised in citations).
+authorNames:
+  - Joel Vazquez Lopez
+  - Joel Vazquez
+
+role: MSc student in Language Technology
+affiliations:
+  - name: Uppsala University
+    url: https://www.uu.se/en
+location: Uppsala, Sweden
+
+portrait:
+  # Square crop of the original photograph (kept locally, not published), centred on the speaker.
+  src: joel-profile-portrait.png
+  alt: Joel Vázquez López speaking to an audience at an event.
+
+tagline: >-
+  Joel Vázquez López — MSc student in Language Technology at Uppsala University, researching NLP,
+  mechanistic interpretability and machine learning.
+
+bio:
+  - >-
+    Hi, I'm Joel! I'm a master's student in Language Technology at Uppsala University, with a background in
+    linguistics and programming. My research focuses on natural language processing, mechanistic
+    interpretability and machine learning, particularly how Transformers acquire linguistic abilities, form
+    internal representations and use relational information.
+  - >-
+    My current work investigates relational learning in Transformers and thematic role representations in
+    large language models. I also work on efficient retrieval-augmented generation, and my first-author paper
+    on [Safe Adaptive Context and TACER](https://aclanthology.org/2026.groundlm-1.33/) appeared at GroundLM,
+    an EMNLP 2026 workshop.
+  - >-
+    Alongside my research, I am a Teaching Assistant in NLP at Uppsala University. In 2027, I will begin my
+    master's thesis on LLM post-training within SE.LLMA, in collaboration with Linköping University. Beyond
+    research, I enjoy building software, developing educational resources and exploring literature.
+
+interests:
+  - Natural language processing
+  - Mechanistic interpretability
+  - How Transformers acquire linguistic abilities
+  - Relational and thematic-role representations
+  - Efficient retrieval-augmented generation
+  - LLM post-training
+
+currentWork: []
+
+news:
+  - date: 2026-10
+    text: >-
+      First-author paper [Safe Adaptive Context and TACER](https://aclanthology.org/2026.groundlm-1.33/)
+      published at GroundLM 2026, an EMNLP 2026 workshop (Budapest).
+
+education:
+  - title: MSc Language Technology
+    organisation: Uppsala University
+    url: https://www.uu.se/en
+    location: Uppsala, Sweden
+    start: 2025
+    end: 2027 (expected June)
+    details: Highest grade (VG) in 9 of 11 completed courses.
+  - title: BA Foreign Languages
+    organisation: University of Vigo
+    url: https://www.uvigo.gal/en
+    location: Vigo, Spain
+    start: 2021
+    end: 2025
+    details: Thesis grade 9.9/10. Erasmus exchange at the University of Potsdam, Germany.
+
+experience:
+  - title: Independent software development
+    organisation: A&C Packaging
+    location: Vigo, Spain
+    start: 2026
+    details: Built a Python/SQLite order-processing application and trained non-technical staff to use it.
+
+teaching:
+  - title: Teaching Assistant, NLP
+    organisation: Uppsala University
+    url: https://www.uu.se/en
+    start: 2026
+    end: present
+    details: Support MSc labs, explain NLP models and assignments, and coordinate exam preparation with course staff.
+  - title: ML for Language Technology
+    details: >-
+      Short, visual explanations of machine learning for Language Technology and Computational Linguistics
+      students, with a notebook for every idea and interactive tools such as a browser-based git playground.
+    links:
+      - label: Repository
+        url: https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology
+      - label: YouTube
+        url: https://www.youtube.com/@joelvazquez-AI
+      - label: Git playground
+        url: https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/
+
+service:
+  - title: Reviewer, GroundLM workshop
+    start: 2026
+  - title: Elected MSc student representative
+    organisation: Uppsala University
+
+personal:
+  text:
+    - >-
+      Languages: Spanish and Galician (native), English (C1), German (B1), French (A2).
+  interests: []
+
+links:
+  email: joelvazquezlopez03@gmail.com
+  cv: /documents/Joel_Vazquez_Lopez_CV.pdf
+  aclAnthology: https://aclanthology.org/people/joel-vazquez-lopez/unverified/
+  github: https://github.com/Joel-Vazquez-Lopez
+  huggingface: https://huggingface.co/Jovaz
+  linkedin: https://www.linkedin.com/in/joel-vazquez-b1782b354/
+  youtube: https://www.youtube.com/@joelvazquez-AI

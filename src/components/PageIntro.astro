@@ -1,0 +1,45 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+}
+
+const { eyebrow, title } = Astro.props;
+---
+
+<header class="page-intro">
+  {eyebrow && <p class="label rise">{eyebrow}</p>}
+  <h1 class="rise" style="--delay: 120ms">{title}</h1>
+  {
+    Astro.slots.has('default') && (
+      <div class="lede rise" style="--delay: 240ms">
+        <slot />
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .page-intro {
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-m);
+  }
+
+  h1 {
+    margin-top: var(--space-3xs);
+    font-size: var(--step-4);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    margin-top: var(--space-xs);
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  .lede :global(p) {
+    max-width: 52ch;
+  }
+</style>

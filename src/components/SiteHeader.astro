@@ -1,0 +1,188 @@
+---
+import { getProfile } from '../lib/content';
+import { navigation } from '../lib/navigation';
+import ThemeToggle from './ThemeToggle.astro';
+
+const profile = await getProfile();
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header" data-header>
+  <div class="container bar">
+    <a class="wordmark" href="/" aria-current={path === '/' ? 'page' : undefined}>
+      <span class="name">{profile.name}</span>
+      <span class="visually-hidden">, home</span>
+    </a>
+
+    {navigation.length > 0 && <nav class="nav" aria-label="Primary">
+      <ul id="primary-nav" class="nav-list" data-nav-list>
+        {
+          navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                data-lens={item.lens ? JSON.stringify(item.lens) : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>}
+
+    <div class="actions">
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+
+  if (header) {
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Graph-driven navigation: hovering or focusing a section link previews that
+  // section in any background graph on the page; leaving restores the page's own
+  // lens (set by BaseLayout on <body data-page-lens>).
+  const pageLens = () => {
+    const raw = document.body.dataset.pageLens;
+    return raw ? JSON.parse(raw) : null;
+  };
+  const setLens = (lens: unknown) => document.dispatchEvent(new CustomEvent('kg:lens', { detail: lens }));
+  let leaveTimer = 0;
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav-list] a').forEach((link) => {
+    const enter = () => {
+      window.clearTimeout(leaveTimer);
+      setLens(link.dataset.lens ? JSON.parse(link.dataset.lens) : null);
+    };
+    // A short delay avoids flicker while the pointer moves between links.
+    const leave = () => {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = window.setTimeout(() => setLens(pageLens()), 120);
+    };
+    link.addEventListener('pointerenter', enter);
+    link.addEventListener('focus', enter);
+    link.addEventListener('pointerleave', leave);
+    link.addEventListener('blur', leave);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+    border-bottom: var(--hairline) solid var(--color-rule);
+    transition:
+      background-color var(--dur-med) var(--ease-out),
+      border-color var(--dur-med) var(--ease-out);
+  }
+
+  .site-header[data-scrolled] {
+    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+    border-bottom-color: var(--color-rule);
+  }
+
+  .bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    margin-right: auto;
+  }
+
+  /* A single node: the smallest unit of the graph. */
+  .nav-list {
+    display: flex;
+    gap: clamp(1rem, 0.4rem + 1.6vw, 2.25rem);
+    list-style: none;
+    padding: 0;
+  }
+
+  .nav-list a {
+    position: relative;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding-block: 0.4rem;
+  }
+
+  .nav-list a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+
+  .nav-list a:hover,
+  .nav-list a[aria-current='page'] {
+    color: var(--color-text);
+  }
+
+  .nav-list a:hover::after,
+  .nav-list a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  /* Small screens: the links wrap onto a second row under the name. */
+  @media (max-width: 47.99rem) {
+    .site-header {
+      height: auto;
+    }
+
+    .bar {
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-block: var(--space-2xs);
+    }
+
+    .nav {
+      order: 3;
+      width: 100%;
+    }
+
+    .nav-list {
+      flex-wrap: wrap;
+      gap: 0 var(--space-s);
+    }
+
+    .nav-list a {
+      display: inline-block;
+      padding-block: 0.35rem;
+    }
+  }
+</style>

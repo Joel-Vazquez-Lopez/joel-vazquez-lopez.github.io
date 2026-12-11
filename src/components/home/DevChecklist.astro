@@ -1,0 +1,63 @@
+---
+/**
+ * Local editing aid: lists what profile.yaml and the content folders do not
+ * provide yet. Rendered only by `npm run dev`; never part of a production build.
+ */
+import type { Profile } from '../../lib/content';
+
+interface Props {
+  profile: Profile;
+  counts: { publications: number; research: number; projects: number };
+}
+
+const { profile, counts } = Astro.props;
+const missing = [
+  !profile.role && 'role',
+  profile.affiliations.length === 0 && 'affiliations',
+  !profile.portrait && 'portrait (optional)',
+  !profile.tagline && 'tagline',
+  profile.bio.length === 0 && 'bio',
+  profile.interests.length === 0 && 'interests',
+  profile.currentWork.length === 0 && 'currentWork',
+  profile.education.length === 0 && 'education',
+  profile.experience.length === 0 && 'experience',
+  !profile.links.email && 'links.email',
+  !profile.links.cv && 'links.cv (optional)',
+  !profile.links.scholar && !profile.links.orcid && 'links.scholar / links.orcid',
+  profile.personal.text.length === 0 && profile.personal.interests.length === 0 && 'personal (optional)',
+  counts.publications === 0 && 'src/content/publications/*.md',
+  counts.research === 0 && 'src/content/research/*.md',
+  counts.projects === 0 && 'src/content/projects/*.md',
+].filter(Boolean);
+---
+
+{
+  import.meta.env.DEV && missing.length > 0 && (
+    <aside class="dev" aria-label="Missing content (development only)">
+      <p class="label">Dev only · not yet provided in src/content/profile.yaml or src/content/</p>
+      <p class="items">{missing.join(' · ')}</p>
+    </aside>
+  )
+}
+
+<style>
+  .dev {
+    margin-top: var(--space-l);
+    padding: var(--space-s) var(--space-m);
+    border: var(--hairline) dashed var(--accent-amber);
+    border-radius: var(--radius-s);
+  }
+
+  .label {
+    color: var(--accent-amber);
+    font-size: 0.64rem;
+  }
+
+  .items {
+    margin-top: var(--space-3xs);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    max-width: none;
+  }
+</style>

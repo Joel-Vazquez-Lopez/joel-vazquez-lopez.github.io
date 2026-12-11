@@ -1,0 +1,32 @@
+/**
+ * Which sections exist. A section with nothing published has no page, no
+ * navigation item and no sitemap entry: the production site never shows an
+ * empty section or a placeholder.
+ */
+import { sections, type SectionDef, type SectionId } from '../config/sections';
+import { graphAvailable, networkNodes } from '../data/graph';
+import { getEntries, getProfile } from './content';
+
+const profile = await getProfile();
+const [publications, research, projects] = await Promise.all([
+  getEntries('publications'),
+  getEntries('research'),
+  getEntries('projects'),
+]);
+
+const available: Record<SectionId, boolean> = {
+  research: research.length > 0 || networkNodes('research').length > 0,
+  publications: publications.length > 0,
+  projects: projects.length > 0 || networkNodes('projects').length > 0,
+  cv:
+    profile.education.length > 0 ||
+    profile.experience.length > 0 ||
+    profile.teaching.length > 0 ||
+    Boolean(profile.links.cv) ||
+    networkNodes('education').length > 0,
+  graph: graphAvailable,
+};
+
+export const isAvailable = (id: SectionId) => available[id];
+
+export const navigation: SectionDef[] = sections.filter((s) => available[s.id]);

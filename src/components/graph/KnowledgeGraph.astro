@@ -1,0 +1,117 @@
+---
+/**
+ * Mounts the Canvas knowledge-graph renderer.
+ *
+ * Presentation only: the dataset arrives as a prop, is serialised into a JSON
+ * script element, and is hydrated by the renderer on the client. The component
+ * dispatches `graph:hover`, `graph:select` (detail: node id or null), `graph:activate`
+ * (explorer only: a node was double-clicked; detail: node id),
+ * `graph:view` and `graph:ready` on its root so pages can build UI around it,
+ * and listens for document-level `kg:lens` events (see SiteHeader).
+ */
+import type { GraphDataset } from '../../lib/graph/types';
+
+interface Props {
+  data: GraphDataset;
+  /**
+   * `ambient`: homepage hero. `explore`: the full interactive graph page.
+   * `backdrop`: a subdued, non-interactive background for content pages.
+   * `preview`: the small homepage window onto the network.
+   */
+  variant?: 'ambient' | 'explore' | 'backdrop' | 'preview';
+  label?: string;
+  class?: string;
+}
+
+const { data, variant = 'ambient', label = 'Knowledge graph', class: className } = Astro.props;
+---
+
+<div
+  class:list={['knowledge-graph', className]}
+  data-knowledge-graph
+  data-variant={variant}
+  role={variant === 'backdrop' ? undefined : 'img'}
+  aria-label={variant === 'backdrop' ? undefined : label}
+  aria-hidden={variant === 'backdrop' ? 'true' : undefined}
+>
+  <script type="application/json" data-graph-json set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+  import { GraphRenderer, type Lens } from '../../lib/graph/renderer';
+  import { PRESETS, type PresetName } from '../../lib/graph/presets';
+  import type { GraphDataset } from '../../lib/graph/types';
+
+  type Host = HTMLElement & { graph?: GraphRenderer };
+  const PRESET_FOR: Record<string, PresetName> = {
+    ambient: 'ambient',
+    explore: 'explorer',
+    backdrop: 'backdrop',
+    preview: 'preview',
+  };
+
+  const mount = (host: Host) => {
+    if (host.dataset.mounted) return;
+    host.dataset.mounted = 'true';
+    const json = host.querySelector<HTMLScriptElement>('[data-graph-json]')?.textContent;
+    if (!json) return;
+    const data = JSON.parse(json) as GraphDataset;
+    const variant = host.dataset.variant ?? 'ambient';
+
+    const emit = (type: string, detail: unknown) =>
+      host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true }));
+
+    try {
+      const renderer = new GraphRenderer(host, data, {
+        preset: PRESETS[PRESET_FOR[variant] ?? 'ambient'],
+        onHover: (node) => emit('graph:hover', node?.id ?? null),
+        onSelect: (node) => {
+          emit('graph:select', node?.id ?? null);
+          // Outside the explorer, a node is a link: its own page, else its place in the graph.
+          if (node && (variant === 'ambient' || variant === 'preview')) window.location.href = node.url ?? `/graph#${node.id}`;
+        },
+        ...(variant === 'explore' ? { onActivate: (node: { id: string }) => emit('graph:activate', node.id) } : {}),
+        onViewChange: (state) => emit('graph:view', state),
+      });
+      host.graph = renderer;
+      host.dataset.ready = 'true';
+      emit('graph:ready', null);
+    } catch (error) {
+      console.warn('[graph] renderer unavailable', error);
+    }
+  };
+
+  document.querySelectorAll<Host>('[data-knowledge-graph]').forEach(mount);
+
+  // Site-wide lens: navigation (and any page) can emphasise a section of the
+  // graph by dispatching `kg:lens` on document with a Lens (or null) as detail.
+  // The explorer manages its own lens from the URL and its controls.
+  document.addEventListener('kg:lens', (event) => {
+    const lens = (event as CustomEvent<Lens>).detail ?? null;
+    document.querySelectorAll<Host>('[data-knowledge-graph]:not([data-variant="explore"])').forEach((host) => host.graph?.setLens(lens));
+  });
+</script>
+
+<style>
+  .knowledge-graph {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-out);
+  }
+
+  .knowledge-graph[data-ready] {
+    opacity: 1;
+  }
+
+  .knowledge-graph :global(.graph-canvas) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .knowledge-graph[data-variant='explore'] :global(.graph-canvas) {
+    touch-action: none;
+  }
+</style>

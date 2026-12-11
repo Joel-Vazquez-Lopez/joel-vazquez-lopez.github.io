@@ -1,0 +1,114 @@
+---
+/** A disclosure with the BibTeX entry and a copy button (progressive enhancement). */
+interface Props {
+  bibtex: string;
+  title: string;
+}
+
+const { bibtex, title } = Astro.props;
+---
+
+<details class="bibtex" data-bibtex>
+  <summary>BibTeX<span class="visually-hidden"> for {title}</span></summary>
+  <div class="body">
+    <pre><code>{bibtex}</code></pre>
+    <button type="button" class="copy" data-copy hidden>Copy</button>
+  </div>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-bibtex]').forEach((box) => {
+    const button = box.querySelector<HTMLButtonElement>('[data-copy]');
+    const code = box.querySelector('code');
+    if (!button || !code || !navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Select and copy';
+      }
+      window.setTimeout(() => (button.textContent = 'Copy'), 2000);
+    });
+  });
+</script>
+
+<style>
+  .bibtex {
+    display: inline-block;
+  }
+
+  .bibtex[open] {
+    display: block;
+    width: 100%;
+  }
+
+  summary {
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    list-style: none;
+    padding-block: 0.25rem;
+    border-bottom: var(--hairline) solid var(--color-rule-strong);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    margin-left: 0.5em;
+  }
+
+  [open] summary::after {
+    content: '−';
+  }
+
+  summary:hover {
+    color: var(--color-text);
+  }
+
+  .body {
+    position: relative;
+    margin-top: var(--space-xs);
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: var(--space-s);
+    padding-right: 5.5rem;
+    background: var(--color-bg-raised);
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-s);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    white-space: pre;
+  }
+
+  .copy {
+    position: absolute;
+    top: var(--space-2xs);
+    right: var(--space-2xs);
+    padding: 0.3rem 0.7rem;
+    border: var(--hairline) solid var(--color-rule-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    border-color: var(--color-text);
+  }
+</style>

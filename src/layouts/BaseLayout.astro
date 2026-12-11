@@ -1,0 +1,166 @@
+---
+import { Font } from 'astro:assets';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import KnowledgeGraph from '../components/graph/KnowledgeGraph.astro';
+import { site } from '../config/site';
+import { graph, graphAvailable } from '../data/graph';
+import { getProfile } from '../lib/content';
+import type { Lens } from '../lib/graph/renderer';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /**
+   * Show the subdued living graph behind the page (only when a real network
+   * exists). Off on the homepage and on the graph page.
+   */
+  backdrop?: boolean;
+  /** The part of the graph this page is about; emphasised in the backdrop. */
+  lens?: Lens;
+  /** Keep this page out of search engines (404). */
+  noindex?: boolean;
+  /** Open Graph type. */
+  ogType?: 'website' | 'profile' | 'article';
+}
+
+const profile = await getProfile();
+const fallbackDescription =
+  profile.tagline ??
+  [profile.name, profile.role, profile.affiliations[0]?.name].filter(Boolean).join(', ') +
+    ' — research, publications and projects.';
+const {
+  title,
+  description = fallbackDescription,
+  backdrop = true,
+  lens = null,
+  noindex = false,
+  ogType = 'website',
+} = Astro.props;
+const pageTitle = title ? `${title} — ${profile.name}` : profile.name;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const ogImage = new URL(site.ogImage, Astro.site ?? site.url);
+const showBackdrop = backdrop && graphAvailable;
+
+const sameAs = Object.entries(profile.links)
+  .filter(([key, url]) => key !== 'email' && key !== 'cv' && typeof url === 'string' && url.startsWith('https://'))
+  .map(([, url]) => url);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: site.url,
+  ...(profile.role ? { jobTitle: profile.role } : {}),
+  ...(profile.affiliations.length
+    ? { affiliation: profile.affiliations.map((a) => ({ '@type': 'Organization', name: a.name, ...(a.url ? { url: a.url } : {}) })) }
+    : {}),
+  ...(sameAs.length ? { sameAs } : {}),
+};
+---
+
+<!doctype html>
+<html lang={site.locale} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta name="theme-color" content="#0c0b0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name} — personal academic website`} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Pre-paint theme resolution: stored choice → OS preference → dark. -->
+    <script is:inline>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <Font cssVariable="--font-newsreader" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" />
+  </head>
+  <body data-page-lens={lens ? JSON.stringify(lens) : undefined}>
+    {
+      showBackdrop && (
+        <div class="backdrop" aria-hidden="true">
+          <KnowledgeGraph data={graph} variant="backdrop" />
+        </div>
+      )
+    }
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  /* The continuous background: one network behind every content page, kept
+     faint and to the side so it never competes with the text. */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--backdrop-opacity);
+    mask-image: linear-gradient(to right, transparent 30%, #000 70%);
+  }
+
+  /* Narrow screens have no margin for it: the text gets the whole width. */
+  @media (max-width: 59.99rem) {
+    .backdrop {
+      display: none;
+    }
+  }
+
+  #main,
+  body > :global(footer) {
+    position: relative;
+    z-index: 1;
+  }
+</style>
+
+<script>
+  // Apply the page's own lens to its backdrop once the graph is ready.
+  const raw = document.body.dataset.pageLens;
+  if (raw) {
+    const apply = () => document.dispatchEvent(new CustomEvent('kg:lens', { detail: JSON.parse(raw) }));
+    document.addEventListener('graph:ready', apply, { once: true });
+    apply();
+  }
+</script>
