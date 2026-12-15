@@ -12,6 +12,7 @@ import EntryItem from '../components/entries/EntryItem.astro';
 import HomeSection from '../components/home/HomeSection.astro';
 import KnowledgeGraph from '../components/graph/KnowledgeGraph.astro';
 import DevChecklist from '../components/home/DevChecklist.astro';
+import { getCollection } from 'astro:content';
 import { formatDate, getEntries, getProfile, inline, resolveMedia, selected } from '../lib/content';
 import { isAvailable } from '../lib/navigation';
 import { graph, graphAvailable } from '../data/graph';
@@ -23,12 +24,13 @@ const [publications, research, projects] = await Promise.all([
   getEntries('projects'),
 ]);
 
+const writing = (await getCollection('writing')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 const portrait = profile.portrait ? { ...profile.portrait, meta: resolveMedia(profile.portrait.src) } : undefined;
 const ongoing = research.filter((r) => r.data.status === 'ongoing');
 const selectedPublications = selected(publications, 4);
 const selectedProjects = selected(projects, 3);
 const background = [...profile.experience, ...profile.education];
-const hasPersonal = profile.personal.text.length > 0 || profile.personal.interests.length > 0 || profile.personal.writing.length > 0;
+const hasPersonal = profile.personal.text.length > 0 || profile.personal.interests.length > 0 || writing.length > 0;
 
 // Sections in order; numbering follows what is actually shown.
 const shown = {
@@ -252,14 +254,14 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
           {profile.personal.text.map((p) => (
             <p class="personal" set:html={inline(p)} />
           ))}
-          {profile.personal.writing.length > 0 && (
+          {writing.length > 0 && (
             <div class="writing">
               <h3 class="label">Writing</h3>
               <ul>
-                {profile.personal.writing.map((w) => (
+                {writing.map(({ id, data: w }) => (
                   <li>
                     <p class="writing-title">
-                      {w.url ? <a href={w.url} rel="noopener">{w.title}</a> : w.title}
+                      <a href={`/writing/${id}`}>{w.title}</a>
                     </p>
                     {(w.kind || w.language) && <p class="label writing-meta">{[w.kind, w.language].filter(Boolean).join(' · ')}</p>}
                     {w.summary && <p class="writing-summary" set:html={inline(w.summary)} />}

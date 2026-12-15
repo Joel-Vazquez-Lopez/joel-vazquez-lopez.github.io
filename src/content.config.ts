@@ -5,6 +5,7 @@
  *   src/content/publications/*.md    papers: published, accepted, preprints, in preparation
  *   src/content/research/*.md        ongoing and past research lines
  *   src/content/projects/*.md        software, code and tools
+ *   src/content/writing/*.md         books and stories (full text), read at /writing/<name>
  *   src/content/media/               portrait, figures and project images (referenced by file name)
  *   public/papers/, public/cv.pdf    PDFs, linked as /papers/name.pdf and /cv.pdf
  *
@@ -166,20 +167,8 @@ const profile = defineCollection({
       .object({
         text: z.array(z.string().trim().min(1)).default([]),
         interests: z.array(z.string().trim().min(1)).default([]),
-        /** Creative writing: books, stories, poetry. */
-        writing: z
-          .array(
-            z.object({
-              title: z.string().trim().min(1),
-              kind: z.string().trim().optional(),
-              language: z.string().trim().optional(),
-              summary: z.string().trim().optional(),
-              url: link.optional(),
-            }),
-          )
-          .default([]),
       })
-      .default({ text: [], interests: [], writing: [] }),
+      .default({ text: [], interests: [] }),
     links: z
       .object({
         email: z.email().optional(),
@@ -201,4 +190,21 @@ const profile = defineCollection({
   }),
 });
 
-export const collections = { profile, publications, research, projects };
+/** Creative writing (books, stories, poetry): the full text is the Markdown body, read at /writing/<file name>. */
+const writing = defineCollection({
+  loader: markdown('writing'),
+  schema: z.object({
+    title: z.string().trim().min(1),
+    /** Title in the original language, when the work has two. */
+    original: z.string().trim().optional(),
+    author: z.string().trim().optional(),
+    kind: z.string().trim().optional(),
+    language: z.string().trim().optional(),
+    /** BCP 47 code of the text's language, when it is not English. */
+    lang: z.string().trim().optional(),
+    summary: z.string().trim().optional(),
+    order: z.number().optional(),
+  }),
+});
+
+export const collections = { profile, publications, research, projects, writing };

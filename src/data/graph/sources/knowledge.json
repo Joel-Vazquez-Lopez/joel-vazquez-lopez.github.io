@@ -3039,7 +3039,8 @@
    "title": "Creative writing",
    "description": "Books and stories written by Joel, linked to his interest in literature and languages.",
    "basis": [
-    "Owner's manuscripts (December 2026)"
+    "/writing/seagullzs",
+    "/writing/the-stone-on-the-floor"
    ],
    "nodes": [
     {
@@ -3055,12 +3056,13 @@
      ],
      "links": [
       {
-       "type": "website",
-       "url": "https://docs.google.com/document/d/1eHvW2LaN81Yn5Wnv0Jz6NdIw7Eih_NMCHRIHFYjsPyo/edit",
+       "type": "page",
+       "url": "/writing/seagullzs",
        "label": "Read"
       }
      ],
-     "statusLabel": "Book"
+     "statusLabel": "Book",
+     "url": "/writing/seagullzs"
     },
     {
      "id": "writing-stone-on-the-floor",
@@ -3075,12 +3077,13 @@
      ],
      "links": [
       {
-       "type": "website",
-       "url": "https://docs.google.com/document/d/1WhlmTT_ynCKSRb847vmiAWPFUbVBuISh_aJgsWLayc0/edit",
+       "type": "page",
+       "url": "/writing/the-stone-on-the-floor",
        "label": "Read"
       }
      ],
-     "statusLabel": "Short story"
+     "statusLabel": "Short story",
+     "url": "/writing/the-stone-on-the-floor"
     }
    ],
    "edges": [
