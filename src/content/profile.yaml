@@ -110,6 +110,9 @@ teaching:
     start: 2026
     end: present
     details: Support MSc labs, explain NLP models and assignments, and coordinate exam preparation with course staff.
+    links:
+      - label: "Lab appendix: visual reference for dependency relations (PDF)"
+        url: /teaching/dependency-relations-visual-reference.pdf
   - title: ML for Language Technology
     details: >-
       Short, visual explanations of machine learning for Language Technology and Computational Linguistics
