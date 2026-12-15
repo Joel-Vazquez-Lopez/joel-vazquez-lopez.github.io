@@ -127,6 +127,36 @@ service:
   - title: Elected MSc student representative
     organisation: Uppsala University
 
+# Source: Coursera completion e-mails.
+certificates:
+  - title: "Develop Generative AI Applications: Get Started"
+    organisation: IBM · Coursera
+    start: May 2026
+    details: Course certificate and IBM digital badge.
+  - title: Introduction to Data Analytics
+    organisation: IBM · Coursera
+    start: Feb 2025
+    details: Course certificate and IBM digital badge (Data Analytics Essentials).
+  - title: Using Python to Access Web Data
+    organisation: University of Michigan · Coursera
+    start: Dec 2024
+  - title: Machine Learning for All
+    organisation: University of London · Coursera
+    start: Nov 2024
+  - title: Python Data Structures
+    organisation: University of Michigan · Coursera
+    start: Oct 2024
+  - title: Programming for Everybody (Getting Started with Python)
+    organisation: University of Michigan · Coursera
+    start: Oct 2024
+
+# Source: approved CV (December 2026), "Technical Skills".
+skills:
+  - group: Machine learning
+    items: [PyTorch, Hugging Face, scikit-learn, Transformer training, Model evaluation, Mechanistic interpretability, RAG, BM25, Human evaluation]
+  - group: Engineering
+    items: [Python, Rust, SQL, TypeScript, FastAPI, SQLite, Docker, Linux, Git]
+
 personal:
   text:
     - >-

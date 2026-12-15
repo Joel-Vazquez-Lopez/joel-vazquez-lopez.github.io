@@ -42,6 +42,7 @@ const shown = {
   projects: selectedProjects.length > 0,
   teaching: profile.teaching.length > 0,
   background: background.length > 0,
+  skills: profile.skills.length > 0 || profile.certificates.length > 0,
   personal: hasPersonal,
 };
 const order = Object.entries(shown)
@@ -244,6 +245,41 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
           more={isAvailable('cv') ? { href: '/cv', label: 'Full CV' } : undefined}
         >
           <Timeline items={background.slice(0, 5)} />
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.skills && (
+        <HomeSection
+          id="skills"
+          index={n('skills')}
+          title="Skills and certificates"
+          more={isAvailable('cv') ? { href: '/cv#certificates-title', label: 'Details in the CV' } : undefined}
+        >
+          {profile.skills.length > 0 && (
+            <dl class="skills">
+              {profile.skills.map((g) => (
+                <div>
+                  <dt class="label">{g.group}</dt>
+                  <dd>{g.items.join(' · ')}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {profile.certificates.length > 0 && (
+            <div class="certs">
+              <p class="label">Certificates</p>
+              <ul>
+                {profile.certificates.map((c) => (
+                  <li>
+                    <span class="cert-title">{c.title}</span>
+                    <span class="cert-meta">{[c.organisation, c.start].filter(Boolean).join(' · ')}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </HomeSection>
       )
     }
@@ -528,6 +564,63 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
   .news time {
     padding-top: 0.25rem;
     font-size: 0.66rem;
+  }
+
+  .skills {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .skills div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: var(--space-s);
+  }
+
+  .skills dt {
+    padding-top: 0.3rem;
+    font-size: 0.64rem;
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  .certs {
+    margin-top: var(--space-m);
+  }
+
+  .certs .label {
+    font-size: 0.64rem;
+    margin-bottom: var(--space-2xs);
+  }
+
+  .certs ul {
+    display: grid;
+    gap: var(--space-3xs);
+    list-style: none;
+    padding: 0;
+  }
+
+  .certs li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-s);
+    padding-block: var(--space-3xs);
+    border-bottom: var(--hairline) solid var(--color-rule);
+  }
+
+  .cert-meta {
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 40rem) {
+    .skills div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
   }
 
   .writing {
