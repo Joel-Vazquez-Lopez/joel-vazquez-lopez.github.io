@@ -166,8 +166,20 @@ const profile = defineCollection({
       .object({
         text: z.array(z.string().trim().min(1)).default([]),
         interests: z.array(z.string().trim().min(1)).default([]),
+        /** Creative writing: books, stories, poetry. */
+        writing: z
+          .array(
+            z.object({
+              title: z.string().trim().min(1),
+              kind: z.string().trim().optional(),
+              language: z.string().trim().optional(),
+              summary: z.string().trim().optional(),
+              url: link.optional(),
+            }),
+          )
+          .default([]),
       })
-      .default({ text: [], interests: [] }),
+      .default({ text: [], interests: [], writing: [] }),
     links: z
       .object({
         email: z.email().optional(),

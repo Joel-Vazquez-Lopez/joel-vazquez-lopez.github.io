@@ -3033,6 +3033,76 @@
      "label": "post-training"
     }
    ]
+  },
+  {
+   "id": "writing",
+   "title": "Creative writing",
+   "description": "Books and stories written by Joel, linked to his interest in literature and languages.",
+   "basis": [
+    "Owner's manuscripts (December 2026)"
+   ],
+   "nodes": [
+    {
+     "id": "writing-seagullzs",
+     "label": "Seagullzs",
+     "kind": "note",
+     "categories": [
+      "creative"
+     ],
+     "summary": "A book of poems and prose in English, in short chapters.",
+     "sections": [
+      "personal"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://docs.google.com/document/d/1eHvW2LaN81Yn5Wnv0Jz6NdIw7Eih_NMCHRIHFYjsPyo/edit",
+       "label": "Read"
+      }
+     ],
+     "statusLabel": "Book"
+    },
+    {
+     "id": "writing-stone-on-the-floor",
+     "label": "The Stone on the Floor",
+     "kind": "note",
+     "categories": [
+      "creative"
+     ],
+     "summary": "A short story in Spanish (Una piedra en el suelo).",
+     "sections": [
+      "personal"
+     ],
+     "links": [
+      {
+       "type": "website",
+       "url": "https://docs.google.com/document/d/1WhlmTT_ynCKSRb847vmiAWPFUbVBuISh_aJgsWLayc0/edit",
+       "label": "Read"
+      }
+     ],
+     "statusLabel": "Short story"
+    }
+   ],
+   "edges": [
+    {
+     "source": "writing-seagullzs",
+     "target": "interest-literature",
+     "relation": "related-to",
+     "label": "written work"
+    },
+    {
+     "source": "writing-stone-on-the-floor",
+     "target": "interest-literature",
+     "relation": "related-to",
+     "label": "written work"
+    },
+    {
+     "source": "writing-stone-on-the-floor",
+     "target": "interest-languages",
+     "relation": "related-to",
+     "label": "in Spanish"
+    }
+   ]
   }
  ]
 }
