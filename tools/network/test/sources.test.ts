@@ -156,3 +156,25 @@ test('release check: a pending candidate planted in dist/ fails the release', ()
     rmSync(dist, { recursive: true, force: true });
   }
 });
+
+test('nodes curated in the same group never merge by a shared URL', () => {
+  const knowledge: KnowledgeFile = {
+    groups: [
+      {
+        id: 'course',
+        title: 'Course',
+        description: '',
+        basis: ['test'],
+        nodes: [
+          { id: 'resource-course', label: 'Course', kind: 'note', links: [{ type: 'demo', url: 'https://example.org/playground/' }] },
+          { id: 'lesson-one', label: 'Lesson one', kind: 'note', links: [{ type: 'demo', url: 'https://example.org/playground/' }] },
+        ],
+        edges: [{ source: 'resource-course', target: 'lesson-one', relation: 'related-to' }],
+      },
+    ],
+  };
+  const groups = candidateGroups(undefined, knowledge);
+  const r = mergeLayer({ nodes: [], edges: [] }, groups, { decisions: { 'resource-course': 'include', 'lesson-one': 'include' } });
+  assert.deepEqual(r.nodes.map((n) => n.id).sort(), ['lesson-one', 'resource-course']);
+  assert.equal(r.edges.length, 1);
+});

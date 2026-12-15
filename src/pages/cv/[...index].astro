@@ -39,6 +39,27 @@ const section = sectionById('cv');
     }
 
     {
+      profile.coursework.length > 0 && (
+        <section aria-labelledby="courses-title" class="block">
+          <h2 id="courses-title" class="label">Main courses</h2>
+          {profile.coursework.map((g) => (
+            <div class="coursework">
+              <p class="programme">{g.programme}</p>
+              <ul>
+                {g.courses.map((c) => (
+                  <li>
+                    <span>{c.title}</span>
+                    {c.credits && <span class="credits">{c.credits}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
       profile.experience.length > 0 && (
         <section aria-labelledby="experience-title" class="block">
           <h2 id="experience-title" class="label">Experience</h2>
@@ -101,6 +122,34 @@ const section = sectionById('cv');
 
   .block h2 {
     padding-bottom: var(--space-s);
+  }
+
+  .programme {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .coursework ul {
+    list-style: none;
+    padding: 0;
+    columns: 2 18rem;
+    column-gap: var(--space-l);
+  }
+
+  .coursework li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-block: var(--space-3xs);
+    border-bottom: var(--hairline) solid var(--color-rule);
+    break-inside: avoid;
+  }
+
+  .credits {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 
   .skills {

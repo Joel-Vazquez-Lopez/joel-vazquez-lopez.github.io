@@ -308,6 +308,10 @@ export function mergeLayer(
 
   const added = new Set<string>();
   const aliases = new Map<string, string>();
+  // Which group added each node: nodes curated side by side in one group are
+  // distinct on purpose, so they never merge by a shared URL or label.
+  const addedBy = new Map<string, string>();
+  const sameGroup = (id: string | null | undefined, groupId: string) => !!id && addedBy.get(id) === groupId;
   // Curated knowledge first, so it absorbs the generic collected candidates.
   const ordered = [...groups.filter((g) => !isCollected(g.id)), ...groups.filter((g) => isCollected(g.id))];
   const edges: GraphEdge[] = [...base.edges];
@@ -321,11 +325,11 @@ export function mergeLayer(
         byId.get(candidate.id) ??
         identityUrls(candidate)
           .map((u) => byUrl.get(u))
-          .map((id) => (id ? byId.get(id) : undefined))
+          .map((id) => (id && !sameGroup(id, group.id) ? byId.get(id) : undefined))
           .find(Boolean) ??
         (() => {
           const id = byLabel.get(labelKey(candidate.label));
-          return id ? byId.get(id) : undefined;
+          return id && !sameGroup(id, group.id) ? byId.get(id) : undefined;
         })();
       if (target) {
         mergeInto(target, candidate);
@@ -336,6 +340,7 @@ export function mergeLayer(
         nodes.push(node);
         byId.set(node.id, node);
         added.add(node.id);
+        addedBy.set(node.id, group.id);
         index(node);
       }
     }

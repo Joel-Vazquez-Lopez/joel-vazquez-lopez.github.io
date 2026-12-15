@@ -42,7 +42,7 @@ const shown = {
   projects: selectedProjects.length > 0,
   teaching: profile.teaching.length > 0,
   background: background.length > 0,
-  skills: profile.skills.length > 0 || profile.certificates.length > 0,
+  skills: profile.skills.length > 0 || profile.certificates.length > 0 || profile.coursework.length > 0,
   personal: hasPersonal,
 };
 const order = Object.entries(shown)
@@ -254,8 +254,8 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
         <HomeSection
           id="skills"
           index={n('skills')}
-          title="Skills and certificates"
-          more={isAvailable('cv') ? { href: '/cv#certificates-title', label: 'Details in the CV' } : undefined}
+          title="Skills, courses and certificates"
+          more={isAvailable('cv') ? { href: '/cv#courses-title', label: 'Details in the CV' } : undefined}
         >
           {profile.skills.length > 0 && (
             <dl class="skills">
@@ -267,6 +267,12 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
               ))}
             </dl>
           )}
+          {profile.coursework.map((g) => (
+            <div class="certs">
+              <p class="label">Main courses · {g.programme}</p>
+              <p class="course-list">{g.courses.map((c) => c.title).join(' · ')}</p>
+            </div>
+          ))}
           {profile.certificates.length > 0 && (
             <div class="certs">
               <p class="label">Certificates</p>
@@ -609,6 +615,10 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
     gap: 0 var(--space-s);
     padding-block: var(--space-3xs);
     border-bottom: var(--hairline) solid var(--color-rule);
+  }
+
+  .course-list {
+    max-width: none;
   }
 
   .cert-meta {

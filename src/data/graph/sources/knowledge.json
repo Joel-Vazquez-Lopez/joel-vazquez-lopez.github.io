@@ -8,7 +8,8 @@
    "basis": [
     "https://github.com/Joel-Vazquez-Lopez/llm-relational-mechanisms",
     "Approved CV (December 2026): research lines",
-    "https://github.com/Joel-Vazquez-Lopez/relational-transfer"
+    "https://github.com/Joel-Vazquez-Lopez/relational-transfer",
+    "Owner's stated research interest (December 2026)"
    ],
    "nodes": [
     {
@@ -174,6 +175,19 @@
      "sameAs": [
       "repo-relational-transfer"
      ]
+    },
+    {
+     "id": "direction-language-in-llms",
+     "label": "Language in large language models",
+     "kind": "direction",
+     "categories": [
+      "direction"
+     ],
+     "summary": "The thread through the research: what large language models learn about language, its structure, meaning and use, and how that knowledge is represented inside them.",
+     "sections": [
+      "research"
+     ],
+     "prominence": 2
     }
    ],
    "edges": [
@@ -291,6 +305,33 @@
      "source": "project-relational-transfer",
      "target": "tech-qwen",
      "relation": "uses-method"
+    },
+    {
+     "source": "direction-linguistic-abilities",
+     "target": "direction-language-in-llms",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "programme-model-linguistics",
+     "target": "direction-language-in-llms",
+     "relation": "explores"
+    },
+    {
+     "source": "research-galician-retranca-benchmark",
+     "target": "direction-language-in-llms",
+     "relation": "explores",
+     "label": "pragmatics and culture"
+    },
+    {
+     "source": "direction-language-in-llms",
+     "target": "topic-large-language-models",
+     "relation": "related-to"
+    },
+    {
+     "source": "direction-language-in-llms",
+     "target": "concept-linguistics",
+     "relation": "builds-on"
     }
    ]
   },
@@ -1713,7 +1754,8 @@
    "description": "Topics of the algorithms coursework repositories.",
    "basis": [
     "https://github.com/Joel-Vazquez-Lopez/algorithms-datastructures",
-    "https://github.com/Joel-Vazquez-Lopez/r-algorithms"
+    "https://github.com/Joel-Vazquez-Lopez/r-algorithms",
+    "Uppsala University transcript (November 2026): course names"
    ],
    "nodes": [
     {
@@ -1760,6 +1802,18 @@
        "url": "https://www.r-project.org/"
       }
      ]
+    },
+    {
+     "id": "concept-algorithms",
+     "label": "Algorithms and complexity",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Designing step-by-step procedures and analysing how their cost grows with the input.",
+     "sections": [
+      "knowledge"
+     ]
     }
    ],
    "edges": [
@@ -1777,6 +1831,24 @@
      "source": "software-algorithms-datastructures",
      "target": "concept-sorting",
      "relation": "explores"
+    },
+    {
+     "source": "concept-sorting",
+     "target": "concept-algorithms",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "concept-search-algorithms",
+     "target": "concept-algorithms",
+     "relation": "related-to",
+     "label": "area of"
+    },
+    {
+     "source": "software-algorithms-datastructures",
+     "target": "edu-msc-language-technology",
+     "relation": "related-to",
+     "label": "course"
     }
    ]
   },
@@ -2441,7 +2513,9 @@
    "description": "Degrees, the thesis context, hackathons, the publication venue and personal interests from the profile and approved CV.",
    "basis": [
     "Profile: education, service, personal",
-    "Approved CV (December 2026)"
+    "Approved CV (December 2026)",
+    "Erasmus+ BIP certificate (University of Vigo, July 2025)",
+    "Uppsala University transcript (November 2026): course names"
    ],
    "nodes": [
     {
@@ -2550,6 +2624,19 @@
      "sections": [
       "personal"
      ]
+    },
+    {
+     "id": "edu-bip-multilingualism",
+     "label": "Multilingualism: An Integrative Approach",
+     "kind": "note",
+     "categories": [
+      "education"
+     ],
+     "sections": [
+      "education"
+     ],
+     "summary": "Erasmus+ Blended Intensive Programme (4 ECTS) organised by the University of Vigo with Leiden University and the University of Minho, online and in Vigo, June 2025.",
+     "statusLabel": "2025"
     }
    ],
    "edges": [
@@ -2596,6 +2683,40 @@
      "source": "software-aineas",
      "target": "interest-literature",
      "relation": "related-to"
+    },
+    {
+     "source": "edu-bip-multilingualism",
+     "target": "interest-languages",
+     "relation": "explores"
+    },
+    {
+     "source": "edu-bip-multilingualism",
+     "target": "concept-linguistics",
+     "relation": "explores"
+    },
+    {
+     "source": "edu-bip-multilingualism",
+     "target": "edu-ba-foreign-languages",
+     "relation": "related-to",
+     "label": "during"
+    },
+    {
+     "source": "edu-msc-language-technology",
+     "target": "topic-machine-translation",
+     "relation": "explores",
+     "label": "course"
+    },
+    {
+     "source": "edu-msc-language-technology",
+     "target": "concept-information-retrieval",
+     "relation": "explores",
+     "label": "course"
+    },
+    {
+     "source": "edu-msc-language-technology",
+     "target": "concept-machine-learning",
+     "relation": "explores",
+     "label": "course"
     }
    ]
   },
@@ -3031,6 +3152,24 @@
      "target": "research-llm-post-training-thesis",
      "relation": "related-to",
      "label": "post-training"
+    },
+    {
+     "source": "bench-hotpotqa",
+     "target": "concept-benchmarks",
+     "relation": "related-to",
+     "label": "a benchmark"
+    },
+    {
+     "source": "bench-scifact",
+     "target": "concept-benchmarks",
+     "relation": "related-to",
+     "label": "a benchmark"
+    },
+    {
+     "source": "bench-bioasq",
+     "target": "concept-benchmarks",
+     "relation": "related-to",
+     "label": "a benchmark"
     }
    ]
   },

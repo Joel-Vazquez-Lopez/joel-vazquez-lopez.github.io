@@ -163,6 +163,15 @@ const profile = defineCollection({
       .default([]),
     /** Academic service and other activities (reviewing, representation…). */
     service: z.array(dated).default([]),
+    /** Main university courses: one group per programme; names and credits only (no grades). */
+    coursework: z
+      .array(
+        z.object({
+          programme: z.string().trim().min(1),
+          courses: z.array(z.object({ title: z.string().trim().min(1), credits: z.string().trim().optional() })).min(1),
+        }),
+      )
+      .default([]),
     /** Online course certificates (e.g. Coursera): title, issuer in `organisation`, date in `start`. */
     certificates: z.array(dated).default([]),
     /** Technical skills, as plain groups of names (never rated or drawn as bars). */

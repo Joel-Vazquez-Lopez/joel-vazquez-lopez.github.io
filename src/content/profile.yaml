@@ -25,7 +25,7 @@ portrait:
   alt: Joel Vázquez López speaking to an audience at an event.
 
 # One line under the name on the homepage: the question behind the research.
-statement: How do language models learn who did what to whom?
+statement: Where is the language in large language models?
 
 tagline: >-
   Joel Vázquez López — MSc student in Language Technology at Uppsala University, researching NLP,
@@ -48,6 +48,7 @@ bio:
     research, I enjoy building software, developing educational resources and exploring literature.
 
 interests:
+  - Language in large language models
   - Natural language processing
   - Mechanistic interpretability
   - How Transformers acquire linguistic abilities
@@ -127,12 +128,32 @@ service:
   - title: Elected MSc student representative
     organisation: Uppsala University
 
-# Source: Coursera completion e-mails.
+# Source: official Uppsala University transcript (November 2026). Names and credits only.
+coursework:
+  - programme: MSc Language Technology, Uppsala University
+    courses:
+      - { title: Natural Language Processing, credits: 7.5 ECTS }
+      - { title: Machine Learning in Natural Language Processing, credits: 7.5 ECTS }
+      - { title: Applications in Natural Language Processing, credits: 7.5 ECTS }
+      - { title: Machine Translation, credits: 7.5 ECTS }
+      - { title: Information Retrieval, credits: 7.5 ECTS }
+      - { title: Mathematics for Language Technologists, credits: 7.5 ECTS }
+      - { title: Advanced Programming for Language Technologists, credits: 7.5 ECTS }
+      - { title: Programming for Language Technologists I, credits: 7.5 ECTS }
+      - { title: Algorithms and Data Structures I, credits: 5 ECTS }
+      - { title: Software Engineering and Project Management, credits: 5 ECTS }
+      - { title: "Data, Ethics and Law", credits: 5 ECTS }
+
+# Sources: Coursera completion e-mails; Erasmus+ BIP certificate (University of Vigo).
 certificates:
   - title: "Develop Generative AI Applications: Get Started"
     organisation: IBM · Coursera
     start: May 2026
     details: Course certificate and IBM digital badge.
+  - title: "Multilingualism: An Integrative Approach (Erasmus+ BIP)"
+    organisation: University of Vigo, Leiden University and University of Minho
+    start: Jun 2025
+    details: Blended Intensive Programme, 4 ECTS, online and in person in Vigo.
   - title: Introduction to Data Analytics
     organisation: IBM · Coursera
     start: Feb 2025
