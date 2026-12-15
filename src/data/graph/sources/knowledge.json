@@ -7,7 +7,8 @@
    "description": "The Model Linguistics programme that frames the two ongoing research lines, and the methods named in their public descriptions. No unpublished titles, results or datasets.",
    "basis": [
     "https://github.com/Joel-Vazquez-Lopez/llm-relational-mechanisms",
-    "Approved CV (December 2026): research lines"
+    "Approved CV (December 2026): research lines",
+    "https://github.com/Joel-Vazquez-Lopez/relational-transfer"
    ],
    "nodes": [
     {
@@ -150,6 +151,29 @@
       "research"
      ],
      "prominence": 1
+    },
+    {
+     "id": "project-relational-transfer",
+     "label": "Relational transfer in Transformers",
+     "kind": "repository",
+     "categories": [
+      "repository"
+     ],
+     "summary": "Exploratory experiments on how Transformers and language models encode, select and use relational information (who did what to whom), with independent audits that separate real relational computation from shortcuts and probing artefacts.",
+     "sections": [
+      "research",
+      "projects"
+     ],
+     "links": [
+      {
+       "type": "github",
+       "url": "https://github.com/Joel-Vazquez-Lopez/relational-transfer"
+      }
+     ],
+     "statusLabel": "Exploratory",
+     "sameAs": [
+      "repo-relational-transfer"
+     ]
     }
    ],
    "edges": [
@@ -236,6 +260,37 @@
      "source": "research-thematic-role-representations",
      "target": "direction-linguistic-abilities",
      "relation": "leads-to"
+    },
+    {
+     "source": "project-relational-transfer",
+     "target": "programme-model-linguistics",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "project-relational-transfer",
+     "target": "topic-relational-learning",
+     "relation": "explores"
+    },
+    {
+     "source": "project-relational-transfer",
+     "target": "topic-thematic-roles",
+     "relation": "explores"
+    },
+    {
+     "source": "project-relational-transfer",
+     "target": "topic-mechanistic-interpretability",
+     "relation": "explores"
+    },
+    {
+     "source": "project-relational-transfer",
+     "target": "method-activation-interventions",
+     "relation": "uses-method"
+    },
+    {
+     "source": "project-relational-transfer",
+     "target": "tech-qwen",
+     "relation": "uses-method"
     }
    ]
   },
@@ -1728,10 +1783,11 @@
   {
    "id": "teaching",
    "title": "Teaching and educational resources",
-   "description": "The Teaching Assistant role and the ML for Language Technology course material (scripts, notebooks, git playground). Videos join the network when they are published on the channel.",
+   "description": "The Teaching Assistant role and the ML for Language Technology course material (scripts, notebooks, git playground) and its published videos.",
    "basis": [
     "Profile: teaching",
-    "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology"
+    "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology",
+    "https://www.youtube.com/watch?v=OGY4ru4S_bE"
    ],
    "nodes": [
     {
@@ -1794,6 +1850,11 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=OGY4ru4S_bE",
+       "label": "Video (episode 0)"
+      },
+      {
        "type": "documentation",
        "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/00_getting_started/episode_0_git_and_github.md",
        "label": "Script (episode 0)"
@@ -1809,7 +1870,7 @@
        "label": "Git playground"
       }
      ],
-     "statusLabel": "Script"
+     "statusLabel": "Video, scripts and playground"
     },
     {
      "id": "lesson-jupyter-notebooks",
@@ -2359,6 +2420,18 @@
      "source": "concept-sequence-generation",
      "target": "topic-language-modelling",
      "relation": "related-to"
+    },
+    {
+     "source": "lesson-git-and-github",
+     "target": "video-ogy4ru4s-be",
+     "relation": "published-as",
+     "label": "episode 0"
+    },
+    {
+     "source": "video-ogy4ru4s-be",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
     }
    ]
   },
@@ -2870,9 +2943,96 @@
       "concept"
      ],
      "summary": "Modelling the probability of the next word given the previous words."
+    },
+    {
+     "id": "topic-galician",
+     "label": "Galician",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "The Romance language of Galicia, in north-west Spain."
+    },
+    {
+     "id": "topic-retranca",
+     "label": "Retranca",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "A Galician way of speaking: ironic, deliberately ambiguous answers whose meaning depends on context and shared culture."
+    },
+    {
+     "id": "topic-cultural-knowledge",
+     "label": "Cultural knowledge",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "What a model knows about a community's customs, references and ways of speaking, beyond the words of its language."
     }
    ],
    "edges": []
+  },
+  {
+   "id": "galician-retranca",
+   "title": "Galician benchmark and post-training",
+   "description": "The planned Retranca benchmark of Galician culture and the post-training of an open language model on it, connected to the languages and fields it draws on. No results: the work has not started.",
+   "basis": [
+    "Owner's description of the project (December 2026)",
+    "Profile: personal (languages)"
+   ],
+   "nodes": [
+    {
+     "id": "concept-benchmarks",
+     "label": "Benchmarks",
+     "kind": "concept",
+     "categories": [
+      "concept"
+     ],
+     "summary": "Curated test sets that measure what a model can and cannot do.",
+     "sections": [
+      "knowledge",
+      "research"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "source": "topic-galician",
+     "target": "interest-languages",
+     "relation": "related-to",
+     "label": "native language"
+    },
+    {
+     "source": "topic-retranca",
+     "target": "topic-galician",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "topic-retranca",
+     "target": "concept-linguistics",
+     "relation": "related-to",
+     "label": "pragmatics"
+    },
+    {
+     "source": "topic-cultural-knowledge",
+     "target": "topic-large-language-models",
+     "relation": "related-to"
+    },
+    {
+     "source": "research-galician-retranca-benchmark",
+     "target": "concept-benchmarks",
+     "relation": "implements"
+    },
+    {
+     "source": "research-galician-retranca-benchmark",
+     "target": "research-llm-post-training-thesis",
+     "relation": "related-to",
+     "label": "post-training"
+    }
+   ]
   }
  ]
 }

@@ -24,6 +24,9 @@ portrait:
   src: joel-profile-portrait.png
   alt: Joel Vázquez López speaking to an audience at an event.
 
+# One line under the name on the homepage: the question behind the research.
+statement: How do language models learn who did what to whom?
+
 tagline: >-
   Joel Vázquez López — MSc student in Language Technology at Uppsala University, researching NLP,
   mechanistic interpretability and machine learning.
@@ -52,9 +55,25 @@ interests:
   - Efficient retrieval-augmented generation
   - LLM post-training
 
-currentWork: []
+# Shown on the homepage under "Now".
+currentWork:
+  - text: >-
+      Building *Retranca*, a benchmark of Galician culture and retranca, and post-training an open language model
+      on it.
+    url: /research/galician-retranca-benchmark
+  - text: >-
+      Publishing short, visual machine-learning explainers on YouTube. Episode 0, *Git and GitHub, Explained
+      Visually*, is out.
+    url: https://www.youtube.com/watch?v=OGY4ru4S_bE
+  - text: >-
+      Preparing my master's thesis on LLM post-training, starting in 2027.
+    url: /research
 
 news:
+  - date: 2026-12
+    text: >-
+      Episode 0 of my machine-learning explainer series,
+      [Git and GitHub, Explained Visually](https://www.youtube.com/watch?v=OGY4ru4S_bE), is out on YouTube.
   - date: 2026-10
     text: >-
       First-author paper [Safe Adaptive Context and TACER](https://aclanthology.org/2026.groundlm-1.33/)

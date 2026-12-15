@@ -142,6 +142,8 @@ const profile = defineCollection({
     portrait: image.optional(),
     /** One-line description used in search results and link previews. */
     tagline: z.string().trim().optional(),
+    /** One line shown under the name in the homepage hero (Markdown emphasis allowed). */
+    statement: z.string().trim().optional(),
     /** Biography paragraphs (Markdown links allowed: [text](https://…)). */
     bio: z.array(z.string().trim().min(1)).default([]),
     interests: z.array(z.string().trim().min(1)).default([]),

@@ -3,871 +3,895 @@
  "nodes": {
   "bench-bioasq": {
    "position": [
-    314.4,
-    -26.4
+    315,
+    -12.8
    ],
    "community": 0,
    "weight": 2
   },
   "bench-hotpotqa": {
    "position": [
-    183.6,
-    -105.7
+    203.3,
+    -98.3
    ],
    "community": 0,
    "weight": 2
   },
   "bench-scifact": {
    "position": [
-    135.6,
-    72.4
+    145.2,
+    75.2
    ],
    "community": 4,
    "weight": 2
   },
   "bench-universal-dependencies": {
    "position": [
-    157.4,
-    175.8
+    136.5,
+    184.2
    ],
    "community": 1,
    "weight": 2
   },
   "concept-abstention": {
    "position": [
-    55.6,
-    249.1
+    71.1,
+    242.2
    ],
    "community": 4,
-   "weight": 2
+   "weight": 1
   },
   "concept-agent-harness": {
    "position": [
-    472.2,
-    262
+    468.2,
+    265.8
    ],
    "community": 10,
    "weight": 3
   },
   "concept-anomaly-detection": {
    "position": [
-    531,
-    396.4
+    536.1,
+    398.9
    ],
    "community": 10,
    "weight": 3
   },
+  "concept-benchmarks": {
+   "position": [
+    -358.9,
+    15.8
+   ],
+   "community": 11,
+   "weight": 2
+  },
   "concept-classification": {
    "position": [
-    -315.4,
-    -185.7
+    -303.6,
+    -208.1
    ],
    "community": 2,
    "weight": 4
   },
   "concept-clustering": {
    "position": [
-    -115.2,
-    -338.3
+    -115.7,
+    -358.7
    ],
    "community": 2,
    "weight": 3
   },
   "concept-conversation-memory": {
    "position": [
-    296.4,
-    318.7
+    305.2,
+    345.7
    ],
-   "community": 11,
+   "community": 10,
    "weight": 3
   },
   "concept-domain-terminology": {
    "position": [
-    -81.5,
-    479.2
+    -83.4,
+    495.2
    ],
-   "community": 11,
-   "weight": 3
+   "community": 1,
+   "weight": 2
   },
   "concept-domain-transfer": {
    "position": [
-    -401.1,
-    312.1
+    -400.5,
+    307.3
    ],
    "community": 3,
    "weight": 2
   },
   "concept-emergent-communication": {
    "position": [
-    -119.6,
-    297.6
+    -111.4,
+    307.3
    ],
    "community": 10,
    "weight": 3
   },
   "concept-information-retrieval": {
    "position": [
-    342.7,
-    93.9
+    344.4,
+    102.7
    ],
    "community": 0,
    "weight": 5
   },
   "concept-linguistics": {
    "position": [
-    -287.9,
-    166.9
+    -290.2,
+    184.2
    ],
-   "community": 10,
+   "community": 11,
    "weight": 5
   },
   "concept-machine-learning": {
    "position": [
-    -169.1,
-    -213.1
+    -165.2,
+    -228.4
    ],
    "community": 2,
    "weight": 5
   },
   "concept-ml-workflow": {
    "position": [
-    -266,
-    -197.8
+    -266.3,
+    -236.7
    ],
    "community": 2,
    "weight": 4
   },
   "concept-multi-agent-systems": {
    "position": [
-    308.4,
-    386.6
+    299.4,
+    401.4
    ],
    "community": 10,
    "weight": 3
   },
   "concept-nli": {
    "position": [
-    140.7,
-    277.5
+    146.6,
+    276.1
    ],
    "community": 4,
    "weight": 4
   },
   "concept-nlp": {
    "position": [
-    -145.3,
-    135.6
+    -133.8,
+    153.6
    ],
    "community": 1,
    "weight": 5
   },
   "concept-participant-binding": {
    "position": [
-    344.5,
-    -493.3
+    345.7,
+    -500.4
    ],
    "community": 5,
    "weight": 3
   },
   "concept-pos-tagging": {
    "position": [
-    114.3,
-    210.5
+    106.4,
+    208.1
    ],
    "community": 1,
    "weight": 2
   },
   "concept-provenance": {
    "position": [
-    -216.9,
-    -139.3
+    -213.6,
+    -143.5
    ],
    "community": 4,
    "weight": 2
   },
   "concept-recommender-systems": {
    "position": [
-    599.5,
-    -142.2
+    605.4,
+    -137.5
    ],
    "community": 6,
    "weight": 3
   },
   "concept-regression": {
    "position": [
-    -201.2,
-    -369.2
+    -204,
+    -381.3
    ],
    "community": 2,
    "weight": 3
   },
   "concept-search-algorithms": {
    "position": [
-    -592,
-    348.2
+    -595.8,
+    349.8
    ],
    "community": 7,
    "weight": 3
   },
   "concept-sentiment-analysis": {
    "position": [
-    -404.1,
-    139.4
+    -402.2,
+    143.6
    ],
    "community": 3,
    "weight": 3
   },
   "concept-sequence-generation": {
    "position": [
-    -348.1,
-    -160.9
+    -327.6,
+    -174.8
    ],
-   "community": 2,
+   "community": 1,
    "weight": 3
   },
   "concept-sorting": {
    "position": [
-    -395.6,
-    549.3
+    -391.7,
+    560.8
    ],
    "community": 9,
-   "weight": 4
+   "weight": 3
   },
   "concept-speech-recognition": {
    "position": [
-    69,
-    454.9
+    80.5,
+    470.5
    ],
-   "community": 11,
+   "community": 1,
    "weight": 3
   },
   "concept-time-series": {
    "position": [
-    549.4,
-    306.6
+    557.9,
+    305.4
    ],
    "community": 10,
    "weight": 3
   },
   "concept-version-control": {
    "position": [
-    -181.9,
-    -529.2
+    -192.9,
+    -550.9
    ],
    "community": 2,
-   "weight": 1
+   "weight": 2
   },
   "concept-visual-reasoning": {
    "position": [
-    345.4,
-    482.4
+    355,
+    488.3
    ],
    "community": 10,
    "weight": 3
   },
   "dataset-ai-fingerprinting-dataset": {
    "position": [
-    72.3,
-    -419
+    72.2,
+    -422.1
    ],
    "community": 6,
    "weight": 2
   },
   "dataset-identity-mapper-dataset": {
    "position": [
-    725.1,
-    -71.7
+    737.8,
+    -76.2
    ],
    "community": 6,
    "weight": 3
   },
   "direction-linguistic-abilities": {
    "position": [
-    322.6,
-    -319.4
+    324.2,
+    -318.7
    ],
    "community": 5,
    "weight": 3
   },
   "edu-ba-foreign-languages": {
    "position": [
-    -462.3,
-    96.4
+    -455.4,
+    111.9
    ],
-   "community": 10,
+   "community": 11,
    "weight": 1
   },
   "edu-msc-language-technology": {
    "position": [
-    -207.5,
-    69.2
+    -198,
+    74.1
    ],
-   "community": 1,
+   "community": 11,
    "weight": 3
   },
   "event-edge-case-hackathon": {
    "position": [
-    562.4,
-    -435.8
+    561.2,
+    -434.5
    ],
    "community": 8,
-   "weight": 4
+   "weight": 3
   },
   "event-paypal-ai-hackathon": {
    "position": [
-    -424,
-    -159.5
+    -423.4,
+    -149
    ],
    "community": 4,
    "weight": 2
   },
   "interest-languages": {
    "position": [
-    -554.1,
-    91.9
+    -560.8,
+    86.1
    ],
-   "community": 10,
-   "weight": 3
+   "community": 11,
+   "weight": 4
   },
   "interest-literature": {
    "position": [
-    541.1,
-    -187.3
+    547.2,
+    -182.9
    ],
    "community": 6,
    "weight": 3
   },
   "lesson-classification": {
    "position": [
-    -348.6,
-    -408.3
+    -356.2,
+    -436.9
    ],
    "community": 2,
    "weight": 3
   },
   "lesson-decision-trees": {
    "position": [
-    -113.8,
-    -386
+    -117.1,
+    -418.1
    ],
    "community": 2,
    "weight": 4
   },
   "lesson-first-ml-pipeline": {
    "position": [
-    -250,
-    -295.6
+    -261.7,
+    -329.1
    ],
    "community": 2,
    "weight": 4
   },
   "lesson-generation": {
    "position": [
-    -304.8,
-    -339.6
+    -305.4,
+    -359.3
    ],
    "community": 2,
    "weight": 4
   },
   "lesson-jupyter-notebooks": {
    "position": [
-    -157.5,
-    -431
+    -159.9,
+    -457.6
    ],
    "community": 2,
-   "weight": 2
+   "weight": 3
   },
   "lesson-pieces-together": {
    "position": [
-    -194.4,
-    -321.2
+    -190.3,
+    -332
    ],
    "community": 2,
    "weight": 4
   },
   "lesson-regression": {
    "position": [
-    -246,
-    -514.2
+    -254.8,
+    -524.5
    ],
    "community": 2,
-   "weight": 3
+   "weight": 4
   },
   "lesson-similarity-clustering": {
    "position": [
-    -112.7,
-    -477.8
+    -118.7,
+    -501
    ],
    "community": 2,
-   "weight": 3
+   "weight": 4
   },
   "lesson-what-is-ml": {
    "position": [
-    -279.4,
-    -407.9
+    -280.9,
+    -419.7
    ],
    "community": 2,
    "weight": 3
   },
   "method-activation-interventions": {
    "position": [
-    203.4,
-    -293.8
+    204.4,
+    -305.3
    ],
    "community": 5,
-   "weight": 2
+   "weight": 3
   },
   "method-beam-search": {
    "position": [
-    -157.9,
-    442.2
+    -172.2,
+    453.5
    ],
    "community": 3,
    "weight": 2
   },
   "method-bm25": {
    "position": [
-    226.6,
-    152.4
+    232.1,
+    151.9
    ],
    "community": 4,
    "weight": 2
   },
   "method-bpe": {
    "position": [
-    -184.1,
-    473.9
+    -196.6,
+    480.2
    ],
    "community": 3,
    "weight": 2
   },
   "method-controlled-training": {
    "position": [
-    359.6,
-    -150
+    351.5,
+    -144.2
    ],
    "community": 5,
    "weight": 3
   },
   "method-counterfactual-experiments": {
    "position": [
-    351.1,
-    -277.9
+    351.5,
+    -289
    ],
    "community": 5,
    "weight": 2
   },
   "method-cross-encoder-reranking": {
    "position": [
-    318.8,
-    13.2
+    326.3,
+    22.2
    ],
    "community": 0,
    "weight": 2
   },
   "method-decision-trees": {
    "position": [
-    -85.2,
-    -272.3
+    -87.2,
+    -297.3
    ],
    "community": 2,
    "weight": 3
   },
   "method-dense-retrieval": {
    "position": [
-    239.3,
-    49.5
+    247,
+    57.9
    ],
    "community": 6,
-   "weight": 2
+   "weight": 1
   },
   "method-gradient-descent": {
    "position": [
-    -422.9,
-    180.9
+    -432,
+    185.4
    ],
    "community": 3,
    "weight": 2
   },
   "method-human-annotation": {
    "position": [
-    267.4,
-    -93
+    289.8,
+    -77.7
    ],
    "community": 0,
    "weight": 2
   },
   "method-n-gram": {
    "position": [
-    -406.2,
-    -215.1
+    -416.9,
+    -186.3
    ],
-   "community": 2,
+   "community": 1,
    "weight": 3
   },
   "method-phrase-based-smt": {
    "position": [
-    -218.7,
-    484.4
+    -232.3,
+    486.1
    ],
    "community": 3,
    "weight": 2
   },
   "method-representation-analysis": {
    "position": [
-    177.1,
-    -407.2
+    176.4,
+    -420.2
    ],
    "community": 5,
    "weight": 2
   },
   "method-rnn": {
    "position": [
-    160.3,
-    99.4
+    136.4,
+    114.6
    ],
    "community": 1,
    "weight": 2
   },
   "method-seq2seq-attention": {
    "position": [
-    -252.7,
-    472.1
+    -265.9,
+    472.6
    ],
    "community": 3,
    "weight": 2
   },
   "method-text-embeddings": {
    "position": [
-    248.7,
-    -170.8
+    250.2,
+    -158.9
    ],
    "community": 6,
-   "weight": 4
+   "weight": 3
   },
   "method-tf-idf": {
    "position": [
-    -454.3,
-    130.3
+    -452.8,
+    146.6
    ],
    "community": 3,
    "weight": 2
   },
   "programme-model-linguistics": {
    "position": [
-    273.9,
-    -397.1
+    277.6,
+    -418.8
    ],
    "community": 5,
    "weight": 3
   },
   "project-capability-gaps": {
    "position": [
-    174.3,
-    -47.9
+    177.3,
+    -47.3
    ],
    "community": 5,
    "weight": 1
   },
   "project-namewatch": {
    "position": [
-    210.5,
-    435.3
-   ],
-   "community": 11,
-   "weight": 1
-  },
-  "project-protofly": {
-   "position": [
-    127.9,
-    386.1
+    219.1,
+    444.4
    ],
    "community": 10,
    "weight": 1
   },
+  "project-protofly": {
+   "position": [
+    124.7,
+    389.9
+   ],
+   "community": 10,
+   "weight": 1
+  },
+  "project-relational-transfer": {
+   "position": [
+    306.8,
+    -365.3
+   ],
+   "community": 5,
+   "weight": 1
+  },
   "publication-tacer-groundlm-2026": {
    "position": [
-    220.4,
-    -19.4
+    228.6,
+    -12.8
    ],
    "community": 0,
    "weight": 2
   },
+  "research-galician-retranca-benchmark": {
+   "position": [
+    -276.2,
+    39.3
+   ],
+   "community": 11,
+   "weight": 1
+  },
   "research-llm-post-training-thesis": {
    "position": [
-    -73.5,
-    20.7
+    -95.1,
+    27.2
    ],
-   "community": 1,
-   "weight": 1
+   "community": 11,
+   "weight": 2
   },
   "research-relational-learning-transformers": {
    "position": [
-    258.2,
-    -237.1
+    250.9,
+    -241.3
    ],
    "community": 5,
    "weight": 1
   },
   "research-thematic-role-representations": {
    "position": [
-    229.9,
-    -321.3
+    237.3,
+    -327.6
    ],
    "community": 5,
    "weight": 2
   },
   "research-ukrainian-english-nmt": {
    "position": [
-    -221.4,
-    388.4
+    -229.3,
+    391.4
    ],
    "community": 3,
    "weight": 1
   },
   "resource-ml-for-language-technology": {
    "position": [
-    -218.1,
-    -447.1
+    -214.7,
+    -467.9
    ],
    "community": 2,
-   "weight": 1
+   "weight": 4
   },
   "role-teaching-assistant-nlp": {
    "position": [
-    -204.3,
-    210.1
+    -193.5,
+    217.3
    ],
    "community": 1,
    "weight": 1
   },
   "software-adaptive-context-comparison": {
    "position": [
-    351.9,
-    177.3
+    347,
+    189.6
    ],
    "community": 0,
    "weight": 1
   },
   "software-ai-fingerprint": {
    "position": [
-    20.4,
-    -300.1
+    21.2,
+    -286.9
    ],
    "community": 6,
    "weight": 1
   },
   "software-aineas": {
    "position": [
-    478.2,
-    -128.2
+    484.2,
+    -125.8
    ],
    "community": 6,
    "weight": 1
   },
   "software-algorithms-datastructures": {
    "position": [
-    -353.9,
-    612.6
+    -345,
+    620.6
    ],
    "community": 9,
    "weight": 1
   },
   "software-auditgate": {
    "position": [
-    77.4,
-    148.4
+    87.4,
+    143.8
    ],
    "community": 4,
    "weight": 1
   },
   "software-bert-variants-nlp-classification": {
    "position": [
-    -336.7,
-    234
+    -333.4,
+    231
    ],
    "community": 3,
    "weight": 1
   },
   "software-bigram-text-generator": {
    "position": [
-    -375.2,
-    -261.3
+    -379.4,
+    -235.6
    ],
-   "community": 2,
+   "community": 1,
    "weight": 1
   },
   "software-constrained-agent-chain": {
    "position": [
-    385.4,
-    407.4
+    385.8,
+    410.6
    ],
    "community": 10,
    "weight": 1
   },
   "software-identity-mapper": {
    "position": [
-    686.2,
-    -135.1
+    698,
+    -140.7
    ],
    "community": 6,
    "weight": 1
   },
   "software-live-interview-translator": {
    "position": [
-    -9.9,
-    496.1
+    -5.5,
+    506.9
    ],
-   "community": 11,
+   "community": 1,
    "weight": 1
   },
   "software-movie-review-classifier": {
    "position": [
-    -350.5,
-    108.7
+    -348,
+    119.7
    ],
    "community": 3,
    "weight": 1
   },
   "software-outernet": {
    "position": [
-    519.6,
-    -499
+    518.7,
+    -498
    ],
    "community": 8,
    "weight": 1
   },
   "software-pos-tagger-rnn": {
    "position": [
-    53.9,
-    119.5
+    43.5,
+    128.2
    ],
    "community": 1,
    "weight": 1
   },
   "software-proofgraph": {
    "position": [
-    -345.3,
-    -211.1
+    -348.1,
+    -207.2
    ],
    "community": 4,
    "weight": 1
   },
   "software-r-algorithms": {
    "position": [
-    -532.5,
-    309.1
+    -539.7,
+    306.3
    ],
    "community": 7,
    "weight": 1
   },
   "software-snow-harness-agent": {
    "position": [
-    474.9,
-    339.4
+    483.4,
+    339.3
    ],
    "community": 10,
    "weight": 1
   },
   "tech-bert": {
    "position": [
-    -239.4,
-    235.5
+    -227.5,
+    224
    ],
    "community": 3,
    "weight": 2
   },
   "tech-deberta": {
    "position": [
-    74.3,
-    280.5
+    79.4,
+    283.8
    ],
    "community": 4,
-   "weight": 2
+   "weight": 1
   },
   "tech-docker": {
    "position": [
-    -140.3,
-    -37.5
+    -134.2,
+    -44.3
    ],
    "community": 4,
    "weight": 3
   },
   "tech-fairseq": {
    "position": [
-    -216,
-    297.2
+    -212.1,
+    293.1
    ],
    "community": 3,
    "weight": 2
   },
   "tech-fastapi": {
    "position": [
-    -457.2,
-    -177.4
+    -454.7,
+    -183.9
    ],
    "community": 4,
    "weight": 2
   },
   "tech-faster-whisper": {
    "position": [
-    81.7,
-    548.7
+    106.7,
+    541.3
    ],
-   "community": 11,
+   "community": 10,
    "weight": 3
   },
   "tech-gradio": {
    "position": [
-    22.9,
-    -389.9
+    19.6,
+    -378.4
    ],
    "community": 6,
-   "weight": 3
+   "weight": 2
   },
   "tech-jupyter": {
    "position": [
-    -238.2,
-    -414.4
+    -251.1,
+    -456
    ],
    "community": 2,
    "weight": 3
   },
   "tech-llama": {
    "position": [
-    198.2,
-    -186.9
+    219.1,
+    -190.4
    ],
-   "community": 5,
+   "community": 0,
    "weight": 3
   },
   "tech-nextjs": {
    "position": [
-    -424.1,
-    -282.9
+    -419.3,
+    -285.3
    ],
    "community": 4,
    "weight": 2
   },
   "tech-ollama": {
    "position": [
-    156.2,
-    -82.1
+    170.4,
+    -81.8
    ],
    "community": 0,
    "weight": 2
   },
   "tech-openai-api": {
    "position": [
-    400,
-    317
+    411.4,
+    325.4
    ],
    "community": 10,
    "weight": 3
   },
   "tech-pretrained-mt": {
    "position": [
-    -284.8,
+    -297.5,
     444.4
    ],
    "community": 3,
@@ -875,234 +899,266 @@
   },
   "tech-pytorch": {
    "position": [
-    -313.3,
-    348.5
+    -315.5,
+    342.6
    ],
    "community": 3,
    "weight": 3
   },
   "tech-qwen": {
    "position": [
-    233.4,
-    -414.2
+    240,
+    -432.9
    ],
    "community": 5,
-   "weight": 2
+   "weight": 3
   },
   "tech-r": {
    "position": [
-    -590.3,
-    260
+    -594.6,
+    252.7
    ],
    "community": 7,
    "weight": 3
   },
   "tech-rust": {
    "position": [
-    97.5,
-    240.7
+    105.6,
+    242.7
    ],
    "community": 4,
    "weight": 1
   },
   "tech-scikit-learn": {
    "position": [
-    -136.3,
-    93.8
+    -153.9,
+    108.1
    ],
    "community": 1,
    "weight": 3
   },
   "tech-sqlite": {
    "position": [
-    -443.8,
-    -210.9
+    -450.7,
+    -220.4
    ],
    "community": 4,
    "weight": 2
   },
   "tech-streamlit": {
    "position": [
-    333,
-    238
+    356.8,
+    247.2
    ],
    "community": 0,
    "weight": 2
   },
   "topic-agents": {
    "position": [
-    352.6,
-    274.1
+    339.2,
+    288.9
    ],
    "community": 10,
    "weight": 5
   },
   "topic-authorship-attribution": {
    "position": [
-    12,
-    -448
+    14.1,
+    -432.4
    ],
    "community": 6,
    "weight": 4
   },
   "topic-claim-verification": {
    "position": [
-    30.7,
-    204
+    33.3,
+    201.5
    ],
    "community": 4,
    "weight": 5
   },
+  "topic-cultural-knowledge": {
+   "position": [
+    -88.6,
+    -9.7
+   ],
+   "community": 11,
+   "weight": 2
+  },
   "topic-efficient-nlp": {
    "position": [
-    293.8,
-    -63.1
+    311.5,
+    -48.8
    ],
    "community": 0,
    "weight": 2
   },
   "topic-evidence-grounding": {
    "position": [
-    -52.2,
-    -73.9
+    -42.9,
+    -79.2
    ],
    "community": 4,
    "weight": 4
   },
+  "topic-galician": {
+   "position": [
+    -455.3,
+    33.5
+   ],
+   "community": 11,
+   "weight": 3
+  },
   "topic-knowledge-graphs": {
    "position": [
-    -442.9,
-    -249.6
+    -437.7,
+    -254.1
    ],
    "community": 4,
    "weight": 2
   },
   "topic-language-modelling": {
    "position": [
-    -324.7,
-    -88.6
+    -333.9,
+    -79
    ],
-   "community": 2,
+   "community": 1,
    "weight": 4
   },
   "topic-large-language-models": {
    "position": [
-    103.6,
-    6.6
+    86.1,
+    5.1
    ],
-   "community": 1,
+   "community": 11,
    "weight": 5
   },
   "topic-learning-dynamics": {
    "position": [
-    374.8,
-    -226.5
+    369.1,
+    -206.9
    ],
    "community": 5,
    "weight": 4
   },
   "topic-llm-post-training": {
    "position": [
-    -162.9,
-    17.1
+    -190.6,
+    11.7
    ],
-   "community": 1,
+   "community": 11,
    "weight": 3
   },
   "topic-machine-translation": {
    "position": [
-    -119.2,
-    355.3
+    -121.2,
+    373.1
    ],
-   "community": 11,
+   "community": 1,
    "weight": 4
   },
   "topic-mechanistic-interpretability": {
    "position": [
-    118.2,
-    -315.6
+    124.1,
+    -322.6
    ],
    "community": 5,
-   "weight": 4
+   "weight": 5
   },
   "topic-multilingual-nlp": {
    "position": [
-    -38.3,
-    123
+    -37.3,
+    134.9
    ],
    "community": 1,
    "weight": 2
   },
   "topic-relational-learning": {
    "position": [
-    340.3,
-    -207.8
+    340,
+    -252.9
    ],
    "community": 5,
+   "weight": 3
+  },
+  "topic-retranca": {
+   "position": [
+    -386.6,
+    82.1
+   ],
+   "community": 11,
    "weight": 2
   },
   "topic-retrieval-augmented-generation": {
    "position": [
-    155.4,
-    137.4
+    184.6,
+    146.3
    ],
    "community": 0,
    "weight": 3
   },
   "topic-semantic-search": {
    "position": [
-    455,
-    -4
+    461.6,
+    0.5
    ],
    "community": 6,
    "weight": 3
   },
   "topic-sequence-labelling": {
    "position": [
-    -20.7,
-    195.2
+    -22.9,
+    210.9
    ],
    "community": 1,
    "weight": 4
   },
   "topic-speech-translation": {
    "position": [
-    -46,
-    338.9
+    -39.4,
+    353.2
    ],
-   "community": 11,
+   "community": 1,
    "weight": 4
   },
   "topic-text-classification": {
    "position": [
-    -303.1,
-    7.2
+    -293.2,
+    -0.2
    ],
    "community": 3,
    "weight": 4
   },
   "topic-thematic-roles": {
    "position": [
-    340.5,
-    -402.4
+    359.9,
+    -414.6
    ],
    "community": 5,
    "weight": 4
   },
   "topic-transformers": {
    "position": [
-    -99.7,
-    136.9
+    -90,
+    111
    ],
    "community": 3,
    "weight": 4
   },
   "venue-groundlm": {
    "position": [
-    229,
-    -103.7
+    255.3,
+    -95.8
    ],
    "community": 0,
+   "weight": 2
+  },
+  "video-ogy4ru4s-be": {
+   "position": [
+    400.1,
+    84.2
+   ],
+   "community": 2,
    "weight": 2
   }
  }

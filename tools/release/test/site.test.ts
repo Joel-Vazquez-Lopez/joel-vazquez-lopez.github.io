@@ -176,12 +176,15 @@ describe('site build with complete content', () => {
     assert.match(page('publications/index.html'), /<strong[^>]*>F\. Person<\/strong>/);
   });
 
-  it('builds a biography-first homepage with every section', () => {
+  it('builds a homepage with the network hero and every section', () => {
     const html = page('index.html');
-    for (const id of ['interests', 'current', 'news', 'publications', 'projects', 'network', 'background', 'personal']) {
+    for (const id of ['now', 'interests', 'current', 'news', 'publications', 'projects', 'background', 'personal']) {
       assert.match(html, new RegExp(`id="${id}"`), `section ${id}`);
     }
-    assert.ok(html.indexOf('First synthetic paragraph') < html.indexOf('id="network"'), 'biography comes before the network');
+    // The hero: the name over the ambient network, then the biography.
+    assert.match(html, /data-variant="ambient"/, 'hero network');
+    assert.ok(html.indexOf('id="name"') < html.indexOf('First synthetic paragraph'), 'name comes before the biography');
+    assert.ok(html.indexOf('First synthetic paragraph') < html.indexOf('id="now"'), 'biography comes before the sections');
     assert.match(html, /href="\/graph"/);
     assert.match(html, /mailto:fixture@example\.org/);
     assert.match(html, /"@type":"Person"/);

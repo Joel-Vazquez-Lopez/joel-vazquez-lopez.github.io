@@ -63,10 +63,9 @@ export const AMBIENT: PresentationPreset = {
   fit: {
     padding: 24,
     maxScale: 2.4,
-    // Desktop: full-bleed, the network spreading across the viewport, weighted
-    // to the right of the headline and allowed to run close to the edges.
-    // Mobile: the full band.
-    region: (w, h) => (w >= 960 ? { x: w * 0.24, y: h * 0.02, w: w * 0.78, h: h * 0.93 } : { x: 0, y: 0, w, h }),
+    // Desktop: full-bleed behind the hero, fitted into the right half so the
+    // headline column stays clear. Mobile: the full band under the text.
+    region: (w, h) => (w >= 960 ? { x: w * 0.56, y: h * 0.04, w: w * 0.43, h: h * 0.92 } : { x: 0, y: 0, w, h }),
     follow: true,
   },
   labels: { base: 6, max: 9, fontSize: 11.5, neighbours: true, alpha: 0.78 },
@@ -77,7 +76,7 @@ export const AMBIENT: PresentationPreset = {
     dimAlpha: 0.22,
     halo: true,
     // The headline column: nodes fade to a whisper there and carry no labels.
-    quiet: (w, h) => (w >= 960 ? { x: 0, y: h * 0.3, w: Math.min(w * 0.46, 720), h: h * 0.62, alpha: 0.16, feather: 120 } : null),
+    quiet: (w, h) => (w >= 960 ? { x: 0, y: 0, w: w * 0.6, h, alpha: 0.14, feather: 140 } : null),
   },
 };
 

@@ -8,6 +8,7 @@
   "concept-abstention": "include",
   "concept-agent-harness": "include",
   "concept-anomaly-detection": "include",
+  "concept-benchmarks": "include",
   "concept-classification": "include",
   "concept-clustering": "include",
   "concept-conversation-memory": "include",
@@ -75,6 +76,7 @@
   "project-capability-gaps": "include",
   "project-namewatch": "include",
   "project-protofly": "include",
+  "project-relational-transfer": "include",
   "repo-adaptive-context-comparison": "include",
   "repo-ai-fingerprint": "include",
   "repo-aineas": "include",
@@ -93,6 +95,7 @@
   "repo-pos-tagger-rnn": "include",
   "repo-proofgraph": "include",
   "repo-r-algorithms": "include",
+  "repo-relational-transfer": "include",
   "repo-snow-harness-agent": "include",
   "repo-tacer-adaptive-rag": "include",
   "repo-talking-flies": "include",
@@ -125,8 +128,10 @@
   "topic-agents": "include",
   "topic-authorship-attribution": "include",
   "topic-claim-verification": "include",
+  "topic-cultural-knowledge": "include",
   "topic-efficient-nlp": "include",
   "topic-evidence-grounding": "include",
+  "topic-galician": "include",
   "topic-knowledge-graphs": "include",
   "topic-language-modelling": "include",
   "topic-large-language-models": "include",
@@ -136,6 +141,7 @@
   "topic-mechanistic-interpretability": "include",
   "topic-multilingual-nlp": "include",
   "topic-relational-learning": "include",
+  "topic-retranca": "include",
   "topic-retrieval-augmented-generation": "include",
   "topic-semantic-search": "include",
   "topic-sequence-labelling": "include",
@@ -143,6 +149,7 @@
   "topic-text-classification": "include",
   "topic-thematic-roles": "include",
   "topic-transformers": "include",
-  "venue-groundlm": "include"
+  "venue-groundlm": "include",
+  "video-ogy4ru4s-be": "include"
  }
 }
