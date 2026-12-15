@@ -85,7 +85,7 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
         {
           portrait && (
             <div class="portrait">
-              <Image src={portrait.meta} alt={portrait.alt} widths={[96, 192, 288]} sizes="4.5rem" loading="eager" />
+              <Image src={portrait.meta} alt={portrait.alt} widths={[120, 240, 360]} sizes="7.5rem" loading="eager" />
             </div>
           )
         }
@@ -397,11 +397,12 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
     gap: var(--space-s);
     align-items: center;
     margin-top: var(--space-l);
-    max-width: 34rem;
+    max-width: 35rem;
+    gap: var(--space-m);
   }
 
   .who.has-portrait {
-    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-columns: 7.5rem minmax(0, 1fr);
   }
 
   .facts {
@@ -627,6 +628,14 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
   }
 
   @media (max-width: 40rem) {
+    .who.has-portrait {
+      grid-template-columns: 1fr;
+    }
+
+    .who .portrait {
+      width: 8rem;
+    }
+
     .skills div {
       grid-template-columns: 1fr;
       gap: 0;
