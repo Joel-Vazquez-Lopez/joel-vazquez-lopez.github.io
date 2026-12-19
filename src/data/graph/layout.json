@@ -1185,10 +1185,26 @@
    "community": 4,
    "weight": 2
   },
+  "video-32ctzy1invu": {
+   "position": [
+    -100.5,
+    -502.5
+   ],
+   "community": 2,
+   "weight": 3
+  },
   "video-ogy4ru4s-be": {
    "position": [
     -65.2,
     -463.4
+   ],
+   "community": 2,
+   "weight": 3
+  },
+  "video-y9ydu2iwlxc": {
+   "position": [
+    -237.9,
+    -614
    ],
    "community": 2,
    "weight": 3

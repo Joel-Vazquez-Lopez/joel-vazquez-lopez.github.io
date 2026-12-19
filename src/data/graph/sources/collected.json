@@ -245,6 +245,18 @@
     },
     "videos": [
       {
+        "id": "y9YDu2IWlXc",
+        "title": "Jupyter Notebooks | Episode 0.9",
+        "published": "2026-12-19",
+        "url": "https://www.youtube.com/watch?v=y9YDu2IWlXc"
+      },
+      {
+        "id": "32Ctzy1inVU",
+        "title": "Everyday Git Commands | Episode 0.5",
+        "published": "2026-12-16",
+        "url": "https://www.youtube.com/watch?v=32Ctzy1inVU"
+      },
+      {
         "id": "OGY4ru4S_bE",
         "title": "Git and GitHub, Explained Visually | Episode 0",
         "published": "2026-12-13",

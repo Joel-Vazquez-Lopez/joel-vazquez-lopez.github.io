@@ -1855,11 +1855,13 @@
   {
    "id": "teaching",
    "title": "Teaching and educational resources",
-   "description": "The Teaching Assistant role and the ML for Language Technology course material (scripts, notebooks, git playground) and its published videos.",
+   "description": "The Teaching Assistant role and the ML for Language Technology course material (topic pages, notebooks, git playground) and its published videos.",
    "basis": [
     "Profile: teaching",
     "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology",
-    "https://www.youtube.com/watch?v=OGY4ru4S_bE"
+    "https://www.youtube.com/watch?v=OGY4ru4S_bE",
+    "https://www.youtube.com/watch?v=32Ctzy1inVU",
+    "https://www.youtube.com/watch?v=y9YDu2IWlXc"
    ],
    "nodes": [
     {
@@ -1927,14 +1929,19 @@
        "label": "Video (episode 0)"
       },
       {
-       "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/00_getting_started/episode_0_git_and_github.md",
-       "label": "Script (episode 0)"
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=32Ctzy1inVU",
+       "label": "Video (episode 0.5)"
       },
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/00_getting_started/episode_0_5_everyday_git_commands.md",
-       "label": "Script (episode 0.5)"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/00_getting_started/episode_0_git_and_github.md",
+       "label": "Topics (episode 0)"
+      },
+      {
+       "type": "documentation",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/00_getting_started/episode_0_5_everyday_git_commands.md",
+       "label": "Topics (episode 0.5)"
       },
       {
        "type": "demo",
@@ -1942,7 +1949,7 @@
        "label": "Git playground"
       }
      ],
-     "statusLabel": "Video, scripts and playground"
+     "statusLabel": "Videos, topics and playground"
     },
     {
      "id": "lesson-jupyter-notebooks",
@@ -1957,9 +1964,14 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=y9YDu2IWlXc",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/00_getting_started/episode_0_9_jupyter_notebooks.md",
-       "label": "Script"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/00_getting_started/episode_0_9_jupyter_notebooks.md",
+       "label": "Topics"
       },
       {
        "type": "notebook",
@@ -1967,7 +1979,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Script and notebook"
+     "statusLabel": "Video, topics and notebook"
     },
     {
      "id": "lesson-what-is-ml",
@@ -1983,11 +1995,11 @@
      "links": [
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/01_what_is_machine_learning/video_1_what_is_machine_learning.md",
-       "label": "Script"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/01_what_is_machine_learning/video_1_what_is_machine_learning.md",
+       "label": "Topics"
       }
      ],
-     "statusLabel": "Script"
+     "statusLabel": "Topics"
     },
     {
      "id": "lesson-classification",
@@ -2003,8 +2015,8 @@
      "links": [
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_1_classification.md",
-       "label": "Script"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_1_classification.md",
+       "label": "Topics"
       },
       {
        "type": "notebook",
@@ -2012,7 +2024,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Script and notebook"
+     "statusLabel": "Topics and notebook"
     },
     {
      "id": "lesson-regression",
@@ -2028,8 +2040,8 @@
      "links": [
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_2_regression.md",
-       "label": "Script"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_2_regression.md",
+       "label": "Topics"
       },
       {
        "type": "notebook",
@@ -2037,7 +2049,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Script and notebook"
+     "statusLabel": "Topics and notebook"
     },
     {
      "id": "lesson-similarity-clustering",
@@ -2053,8 +2065,8 @@
      "links": [
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_3_similarity_and_clustering.md",
-       "label": "Script"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_3_similarity_and_clustering.md",
+       "label": "Topics"
       },
       {
        "type": "notebook",
@@ -2062,7 +2074,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Script and notebook"
+     "statusLabel": "Topics and notebook"
     },
     {
      "id": "lesson-decision-trees",
@@ -2078,8 +2090,8 @@
      "links": [
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_4_decision_trees.md",
-       "label": "Script"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_4_decision_trees.md",
+       "label": "Topics"
       },
       {
        "type": "notebook",
@@ -2087,7 +2099,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Script and notebook"
+     "statusLabel": "Topics and notebook"
     },
     {
      "id": "lesson-generation",
@@ -2103,8 +2115,8 @@
      "links": [
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_5_generation.md",
-       "label": "Script"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_5_generation.md",
+       "label": "Topics"
       },
       {
        "type": "notebook",
@@ -2112,7 +2124,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Script and notebook"
+     "statusLabel": "Topics and notebook"
     },
     {
      "id": "lesson-pieces-together",
@@ -2128,11 +2140,11 @@
      "links": [
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/02_ml_tasks/video_2_6_putting_the_pieces_together.md",
-       "label": "Script"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_6_putting_the_pieces_together.md",
+       "label": "Topics"
       }
      ],
-     "statusLabel": "Script"
+     "statusLabel": "Topics"
     },
     {
      "id": "lesson-first-ml-pipeline",
@@ -2148,8 +2160,8 @@
      "links": [
       {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/scripts/03_full_pipeline/video_3_1_problem_and_data.md",
-       "label": "Script (episode 3.1)"
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/03_full_pipeline/video_3_1_problem_and_data.md",
+       "label": "Topics (episode 3.1)"
       },
       {
        "type": "notebook",
@@ -2157,7 +2169,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Script and notebook"
+     "statusLabel": "Topics and notebook"
     },
     {
      "id": "concept-classification",
@@ -2501,6 +2513,30 @@
     },
     {
      "source": "video-ogy4ru4s-be",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-git-and-github",
+     "target": "video-32ctzy1invu",
+     "relation": "published-as",
+     "label": "episode 0.5"
+    },
+    {
+     "source": "video-32ctzy1invu",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-jupyter-notebooks",
+     "target": "video-y9ydu2iwlxc",
+     "relation": "published-as",
+     "label": "episode 0.9"
+    },
+    {
+     "source": "video-y9ydu2iwlxc",
      "target": "resource-ml-for-language-technology",
      "relation": "related-to",
      "label": "part of"

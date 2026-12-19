@@ -63,14 +63,19 @@ currentWork:
       on it.
     url: /research/galician-retranca-benchmark
   - text: >-
-      Publishing short, visual machine-learning explainers on YouTube. Episode 0, *Git and GitHub, Explained
-      Visually*, is out.
-    url: https://www.youtube.com/watch?v=OGY4ru4S_bE
+      Publishing short, visual machine-learning explainers on YouTube. The first three episodes, on git, GitHub
+      and Jupyter notebooks, are out.
+    url: https://www.youtube.com/@joelvazquez-AI
   - text: >-
       Preparing my master's thesis on LLM post-training, starting in 2027.
     url: /research
 
 news:
+  - date: 2026-12
+    text: >-
+      Episodes 0.5 and 0.9 of the series are out:
+      [Everyday Git Commands](https://www.youtube.com/watch?v=32Ctzy1inVU) and
+      [Jupyter Notebooks](https://www.youtube.com/watch?v=y9YDu2IWlXc).
   - date: 2026-12
     text: >-
       Episode 0 of my machine-learning explainer series,
