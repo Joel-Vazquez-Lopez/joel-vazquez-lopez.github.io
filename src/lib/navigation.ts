@@ -3,7 +3,8 @@
  * navigation item and no sitemap entry: the production site never shows an
  * empty section or a placeholder.
  */
-import { sections, type SectionDef, type SectionId } from '../config/sections';
+import { localSection, sections, type SectionDef, type SectionId } from '../config/sections';
+import { DEFAULT_LANG, type Lang } from '../i18n';
 import { graphAvailable, networkNodes } from '../data/graph';
 import { getEntries, getProfile } from './content';
 
@@ -30,3 +31,6 @@ const available: Record<SectionId, boolean> = {
 export const isAvailable = (id: SectionId) => available[id];
 
 export const navigation: SectionDef[] = sections.filter((s) => available[s.id]);
+
+/** The navigation in the given language. */
+export const navigationIn = (lang: Lang = DEFAULT_LANG): SectionDef[] => navigation.map((s) => localSection(s, lang));

@@ -1,4 +1,5 @@
 ---
+import { getLang, useT } from '../../i18n';
 /** A disclosure with the BibTeX entry and a copy button (progressive enhancement). */
 interface Props {
   bibtex: string;
@@ -6,13 +7,14 @@ interface Props {
 }
 
 const { bibtex, title } = Astro.props;
+const t = useT(getLang(Astro.url));
 ---
 
 <details class="bibtex" data-bibtex>
-  <summary>BibTeX<span class="visually-hidden"> for {title}</span></summary>
+  <summary>BibTeX<span class="visually-hidden">{t('bibtex.for')} {title}</span></summary>
   <div class="body">
     <pre><code>{bibtex}</code></pre>
-    <button type="button" class="copy" data-copy hidden>Copy</button>
+    <button type="button" class="copy" data-copy data-copied={t('bibtex.copied')} data-select={t('bibtex.select')} hidden>{t('bibtex.copy')}</button>
   </div>
 </details>
 
@@ -22,14 +24,15 @@ const { bibtex, title } = Astro.props;
     const code = box.querySelector('code');
     if (!button || !code || !navigator.clipboard) return;
     button.hidden = false;
+    const idle = button.textContent ?? '';
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(code.textContent ?? '');
-        button.textContent = 'Copied';
+        button.textContent = button.dataset.copied ?? '';
       } catch {
-        button.textContent = 'Select and copy';
+        button.textContent = button.dataset.select ?? '';
       }
-      window.setTimeout(() => (button.textContent = 'Copy'), 2000);
+      window.setTimeout(() => (button.textContent = idle), 2000);
     });
   });
 </script>

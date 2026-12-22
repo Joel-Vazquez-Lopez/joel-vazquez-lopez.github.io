@@ -1,0 +1,11 @@
+---
+/** Reading page for a book or story (the text is always in its original language). */
+import type { CollectionEntry } from 'astro:content';
+import Book from '../../../views/Book.astro';
+import { bookPaths } from '../../../lib/paths';
+
+export const getStaticPaths = bookPaths;
+const { entry } = Astro.props as { entry: CollectionEntry<'writing'> };
+---
+
+<Book entry={entry} />

@@ -1,0 +1,1140 @@
+---
+/**
+ * /graph: the immersive knowledge-network explorer. Generated only when a real
+ * network exists (approved export, site content and included public
+ * candidates); see src/data/graph.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KnowledgeGraph from '../components/graph/KnowledgeGraph.astro';
+import { graph } from '../data/graph';
+import { legendItems } from '../lib/graph/prepare';
+import { count, getLang, useT } from '../i18n';
+import { categoryLabel, linkLabels, relationLabels } from '../i18n/graph';
+import { graphLenses, localSection, sections } from '../config/sections';
+import { isAvailable } from '../lib/navigation';
+
+
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const es = lang === 'es';
+const RELATION_LABELS = relationLabels(lang);
+const LINK_LABELS = linkLabels(lang);
+/** Page texts; the network's own names and summaries stay as they are. */
+const L = es
+  ? {
+      description: 'Un mapa interactivo de investigación, publicaciones, proyectos, docencia, conceptos y métodos, conectados por sus relaciones reales.',
+      title: 'Red de conocimiento',
+      intro: 'Investigación, publicaciones, proyectos, docencia y los conceptos, métodos y herramientas que los conectan. Selecciona un nodo para ver sus detalles; haz doble clic para abrir su recurso principal.',
+      filterAspect: 'Filtrar por aspecto (puedes combinar varios)',
+      all: 'Todo',
+      find: 'Buscar un nodo',
+      findPlaceholder: 'Buscar un nodo…  ( / )',
+      colourBy: 'Colorear los nodos por',
+      category: 'Categoría',
+      community: 'Comunidad',
+      stage: 'Gráfico interactivo',
+      roledesc: 'grafo de conocimiento interactivo',
+      stageLabel: 'Red de conocimiento. Usa las flechas para moverte entre nodos.',
+      canvasLabel: 'Grafo de conocimiento interactivo. A continuación hay una lista accesible de todos los nodos.',
+      view: 'Vista del grafo',
+      zoomIn: 'Acercar',
+      zoomOut: 'Alejar',
+      fit: 'Ajustar',
+      fitTitle: 'Ver el grafo entero (F)',
+      reset: 'Restablecer',
+      resetTitle: 'Restablecer la disposición y los filtros (R)',
+      filterCategory: 'Filtrar por categoría (puedes combinar varias)',
+      close: 'Cerrar los detalles (Escape)',
+      resources: 'Recursos',
+      focus: 'Centrar en el vecindario',
+      showAll: 'Mostrar toda la red',
+      open: 'Abrir',
+      openPage: 'la página',
+      openResource: 'el recurso',
+      external: 'sitio externo',
+      pressEnter: 'Pulsa Intro para abrirlo.',
+      keys: 'Flechas: moverse entre nodos · Intro: abrir · N: centrar en el vecindario · Esc: cerrar · + −: zoom · F: ajustar · R: restablecer',
+      illustrative: 'Datos ilustrativos, no investigación real',
+      index: 'Índice de nodos',
+      this: 'este nodo',
+      about: 'Sobre este mapa',
+      colophon:
+        'Cada página de este sitio es una vista de una misma red. Las publicaciones, la investigación, los proyectos y la docencia salen del propio sitio; los repositorios, conjuntos de datos y demos, de los metadatos públicos de GitHub y Hugging Face; los conceptos, métodos y tecnologías, de las descripciones públicas de ese trabajo. Cada elemento se revisa antes de aparecer, y las notas solo se añaden cuando se ha aprobado expresamente su publicación. No se deduce ni se revela nada privado. El tamaño de un nodo refleja lo central que es en la estructura de la red; las posiciones se guardan, así que el mapa conserva su forma a medida que crece.',
+    }
+  : {
+      description: 'An interactive map of research, publications, projects, teaching, concepts and methods, connected by their real relationships.',
+      title: 'Knowledge network',
+      intro: 'Research, publications, projects, teaching and the concepts, methods and tools that connect them. Select a node for details; double-click to open its main resource.',
+      filterAspect: 'Filter by aspect (combine several)',
+      all: 'All',
+      find: 'Find a node',
+      findPlaceholder: 'Find a node…  ( / )',
+      colourBy: 'Colour nodes by',
+      category: 'Category',
+      community: 'Community',
+      stage: 'Interactive graph',
+      roledesc: 'interactive knowledge graph',
+      stageLabel: 'Knowledge network. Use the arrow keys to move between nodes.',
+      canvasLabel: 'Interactive knowledge graph. An accessible list of all nodes follows.',
+      view: 'Graph view',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      fit: 'Fit',
+      fitTitle: 'Fit the whole graph (F)',
+      reset: 'Reset',
+      resetTitle: 'Reset the layout and filters (R)',
+      filterCategory: 'Filter by category (combine several)',
+      close: 'Close details (Escape)',
+      resources: 'Resources',
+      focus: 'Focus neighbourhood',
+      showAll: 'Show whole network',
+      open: 'Open',
+      openPage: 'page',
+      openResource: 'resource',
+      external: 'external site',
+      pressEnter: 'Press Enter to open.',
+      keys: 'Arrow keys move between nodes · Enter opens · N focuses a neighbourhood · Esc closes · + − zoom · F fit · R reset',
+      illustrative: 'Illustrative data — not real research',
+      index: 'Index of nodes',
+      this: 'this',
+      about: 'About this map',
+      colophon:
+        "Every page of this site is a view onto one network. Publications, research, projects and teaching come from the site itself; repositories, datasets and demos from public GitHub and Hugging Face metadata; concepts, methods and technologies from the public descriptions of that work. Each item is reviewed before it appears, and notes join only after they have been explicitly approved for publication. Nothing private is inferred or revealed. Node size reflects how central an item is in the network's structure; positions are stored, so the map keeps its shape as it grows.",
+    };
+/** Strings the explorer script needs at run time. */
+const scriptText = {
+  focus: L.focus,
+  showAll: L.showAll,
+  open: L.open,
+  openPage: L.openPage,
+  openResource: L.openResource,
+  external: L.external,
+  pressEnter: L.pressEnter,
+  connection: t('network.connection'),
+  connections: t('network.connections'),
+};
+const labelOf = new Map(graph.nodes.map((node) => [node.id, node.label]));
+const categories = legendItems(graph)
+  .map((category) => ({
+    ...category,
+    nodes: graph.nodes
+      .filter((node) => node.categories?.[0] === category.key)
+      .sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0) || a.label.localeCompare(b.label)),
+  }))
+  .filter((group) => group.nodes.length > 0)
+  .map((group) => ({ ...group, label: categoryLabel(group.key, group.label, lang) }));
+const lensChips = graphLenses
+  .map((lens) => ({ ...lens, label: es ? lens.es : lens.label, count: graph.nodes.filter((n) => n.sections?.includes(lens.key)).length }))
+  .filter((lens) => lens.count > 0);
+const communityCount = new Set(graph.nodes.map((n) => n.community).filter((c) => c !== undefined)).size;
+
+const connections = (id: string) =>
+  graph.edges
+    .filter((edge) => edge.source === id || edge.target === id)
+    .map((edge) =>
+      edge.source === id
+        ? `${edge.label ?? RELATION_LABELS[edge.relation]} ${labelOf.get(edge.target)}`
+        : `${labelOf.get(edge.source)} ${edge.label ?? RELATION_LABELS[edge.relation]} ${L.this}`,
+    );
+---
+
+<BaseLayout
+  title={L.title}
+  description={L.description}
+  backdrop={false}
+>
+  <div class="container intro">
+    <div class="intro-text">
+      <h1>{L.title}</h1>
+      <p>{L.intro}</p>
+    </div>
+    <p class="label stats">
+      {count(lang, graph.nodes.length, 'network.node', 'network.nodes')} · {count(lang, graph.edges.length, 'network.connection', 'network.connections')}
+      {communityCount > 1 && <> · {count(lang, communityCount, 'network.community', 'network.communities')}</>}
+    </p>
+  </div>
+
+  <div class="container controls">
+    <div class="filters">
+      {
+        lensChips.length > 0 && (
+          <div class="chips" role="group" aria-label={L.filterAspect}>
+            <button type="button" class="chip" data-lens-all aria-pressed="true">
+              {L.all} <span class="count">{graph.nodes.length}</span>
+            </button>
+            {lensChips.map((lens) => (
+              <button type="button" class="chip" data-lens-chip={lens.key} aria-pressed="false">
+                {lens.label} <span class="count">{lens.count}</span>
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    <div class="tools">
+      <label class="search">
+        <span class="visually-hidden">{L.find}</span>
+        <input type="search" list="node-names" placeholder={L.findPlaceholder} autocomplete="off" data-search />
+        <datalist id="node-names">
+          {graph.nodes.map((node) => <option value={node.label} />)}
+        </datalist>
+      </label>
+      {
+        communityCount > 1 && (
+          <div class="segmented" role="group" aria-label={L.colourBy}>
+            <button type="button" aria-pressed="true" data-colour-by="category">{L.category}</button>
+            <button type="button" aria-pressed="false" data-colour-by="community">{L.community}</button>
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <section class="stage-wrap" aria-label={L.stage}>
+    <div
+      class="stage"
+      tabindex="0"
+      data-stage
+      role="application"
+      aria-roledescription={L.roledesc}
+      aria-label={L.stageLabel}
+      aria-describedby="keyboard-help"
+    >
+      <KnowledgeGraph data={graph} variant="explore" label={L.canvasLabel} />
+      <div class="view-controls" role="toolbar" aria-label={L.view}>
+        <button type="button" data-view="in" aria-label={L.zoomIn} title={`${L.zoomIn} (+)`}>+</button>
+        <button type="button" data-view="out" aria-label={L.zoomOut} title={`${L.zoomOut} (−)`}>−</button>
+        <button type="button" data-view="fit" title={L.fitTitle}>{L.fit}</button>
+        <button type="button" data-view="reset" title={L.resetTitle}>{L.reset}</button>
+      </div>
+      <div class="chips legend legend-overlay" role="group" aria-label={L.filterCategory}>
+          {
+            categories.map((c) => (
+              <button type="button" class="chip" data-category-chip={c.key} aria-pressed="false">
+                <span class="dot" data-category-dot={c.key} aria-hidden="true" />
+                {c.label} <span class="count">{c.nodes.length}</span>
+              </button>
+            ))
+          }
+        </div>
+      <aside class="panel" data-panel hidden aria-labelledby="panel-title">
+        <button class="panel-close" type="button" data-panel-close aria-label={L.close}>×</button>
+        <p class="label panel-kind" data-panel-kind></p>
+        <h2 class="panel-title" id="panel-title" data-panel-title></h2>
+        <p class="label panel-status" data-panel-status></p>
+        <p class="panel-summary" data-panel-summary></p>
+        <ul class="panel-links" data-panel-links aria-label={L.resources}></ul>
+        <div class="panel-actions">
+          <button type="button" class="action" data-panel-focus aria-pressed="false">{L.focus}</button>
+          <a class="action" data-panel-open hidden>{L.open} <span class="enter" aria-hidden="true">↵</span></a>
+        </div>
+        <details class="panel-connections" open>
+          <summary class="label" data-panel-degree></summary>
+          <ul data-panel-neighbours></ul>
+        </details>
+        <p class="label panel-sections" data-panel-sections></p>
+      </aside>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-announce></p>
+    <div class="container stage-footer">
+      <div class="chips legend legend-below" role="group" aria-label={L.filterCategory}>
+          {
+            categories.map((c) => (
+              <button type="button" class="chip" data-category-chip={c.key} aria-pressed="false">
+                <span class="dot" data-category-dot={c.key} aria-hidden="true" />
+                {c.label} <span class="count">{c.nodes.length}</span>
+              </button>
+            ))
+          }
+        </div>
+      <p class="hint label" id="keyboard-help">
+        {L.keys}
+      </p>
+      {graph.meta.illustrative && <p class="notice label">{L.illustrative}</p>}
+    </div>
+    <ul hidden>
+      {graphLenses.map((lens) => <li data-section-label={lens.key}>{es ? lens.es : lens.label}</li>)}
+      <li data-ui-text>{JSON.stringify(scriptText)}</li>
+      <li data-ui-lang>{lang}</li>
+      {
+        graphLenses.map((lens) => {
+          const page = sections.find((s) => s.lens && 'section' in s.lens && s.lens.section === lens.key);
+          return page && isAvailable(page.id) ? <li data-section-href={lens.key}>{localSection(page, lang).href}</li> : null;
+        })
+      }
+      {categories.map((c) => <li data-category-label={c.key}>{c.label}</li>)}
+      {Object.entries(LINK_LABELS).map(([type, label]) => <li data-link-label={type}>{label}</li>)}
+      {Object.entries(RELATION_LABELS).map(([type, label]) => <li data-relation-label={type}>{label}</li>)}
+    </ul>
+  </section>
+
+  <section class="container index" aria-labelledby="index-title">
+    <h2 id="index-title" class="label">{L.index}</h2>
+    <div class="index-grid">
+      {
+        categories.map((group) => (
+          <div class="group">
+            <h3>
+              <span class="dot" data-category-dot={group.key} aria-hidden="true" />
+              {group.label}
+            </h3>
+            <ul>
+              {group.nodes.map((node) => (
+                <li>
+                  <button type="button" data-focus-node={node.id} aria-describedby={`${node.id}-links`}>
+                    {node.label}
+                  </button>
+                  <span class="visually-hidden" id={`${node.id}-links`}>
+                    {connections(node.id).join('; ')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container colophon" aria-labelledby="colophon-title">
+    <h2 id="colophon-title" class="label">{L.about}</h2>
+    <p>{L.colophon}</p>
+  </section>
+</BaseLayout>
+
+<script>
+  import type { ColorMode, GraphRenderer, Lens, SimNode } from '../lib/graph/renderer';
+  import { PRIMARY_LINK_ORDER, type GraphDataset, type LinkType } from '../lib/graph/types';
+  import { primaryResource } from '../lib/graph/sources';
+
+  type Host = HTMLElement & { graph?: GraphRenderer };
+  const host = document.querySelector<Host>('[data-knowledge-graph]');
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  const panel = document.querySelector<HTMLElement>('[data-panel]');
+  const announce = document.querySelector<HTMLElement>('[data-announce]');
+  const $ = <T extends HTMLElement>(sel: string) => panel?.querySelector<T>(sel) ?? null;
+  const text = (attr: string, key: string) => document.querySelector(`[data-${attr}="${CSS.escape(key)}"]`)?.textContent ?? key;
+  const data = JSON.parse(host?.querySelector('[data-graph-json]')?.textContent ?? '{"nodes":[],"edges":[]}') as GraphDataset;
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isExternal = (url: string) => /^https?:\/\//.test(url);
+  const UI: Record<string, string> = JSON.parse(document.querySelector('[data-ui-text]')?.textContent ?? '{}');
+  const LANG = document.querySelector('[data-ui-lang]')?.textContent ?? 'en';
+  /** Site pages in the page's language: /projects/x → /es/projects/x on the Spanish site. */
+  const local = (url: string) =>
+    LANG !== 'en' && /^\/(?:research|publications|projects|writing|cv|graph)(?:[/?#]|$)/.test(url) ? `/${LANG}${url}` : url;
+
+  // ── Colour dots for category chips and the index (theme-aware via the renderer).
+  const paintDots = () => {
+    const defs = data.meta.categories ?? {};
+    const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    document.querySelectorAll<HTMLElement>('[data-category-dot]').forEach((dot) => {
+      const def = defs[dot.dataset.categoryDot!];
+      if (def) dot.style.background = def.color[theme];
+    });
+  };
+  paintDots();
+  new MutationObserver(paintDots).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ── Lens state: aspects (sections) or categories, from the URL and the chips.
+  type Aspect = Extract<Lens, { sections: unknown }>['sections'][number];
+  const ASPECTS = new Set([...document.querySelectorAll<HTMLElement>('[data-lens-chip]')].map((c) => c.dataset.lensChip!));
+  const CATEGORIES = new Set([...document.querySelectorAll<HTMLElement>('[data-category-chip]')].map((c) => c.dataset.categoryChip!));
+  let filter: Lens = null;
+  let neighbourhoodOf: string | null = null;
+  let selected: string | null = null;
+
+  const lensFromUrl = (): Lens => {
+    const q = new URLSearchParams(location.search);
+    const aspects = (q.get('section') ?? '').split(',').filter((x) => ASPECTS.has(x)) as Aspect[];
+    const cats = (q.get('category') ?? '').split(',').filter((x) => CATEGORIES.has(x));
+    if (aspects.length) return { sections: aspects };
+    if (cats.length) return { categories: cats };
+    return null;
+  };
+  const aspectsOf = (lens: Lens): string[] => (lens && 'sections' in lens ? lens.sections : []);
+  const categoriesOf = (lens: Lens): string[] => (lens && 'categories' in lens ? lens.categories : []);
+
+  const updateUrl = () => {
+    const url = new URL(location.href);
+    url.searchParams.delete('section');
+    url.searchParams.delete('category');
+    if (aspectsOf(filter).length) url.searchParams.set('section', aspectsOf(filter).join(','));
+    if (categoriesOf(filter).length) url.searchParams.set('category', categoriesOf(filter).join(','));
+    url.hash = selected ?? '';
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  };
+
+  const neighbourIds = (id: string) => {
+    const node = host?.graph?.getNode(id);
+    return node ? [id, ...node.neighbours] : [id];
+  };
+
+  const applyLens = () => {
+    const renderer = host?.graph;
+    if (!renderer) return;
+    renderer.setLens(neighbourhoodOf ? { ids: neighbourIds(neighbourhoodOf) } : filter);
+    const a = new Set(aspectsOf(filter));
+    const c = new Set(categoriesOf(filter));
+    document.querySelectorAll<HTMLButtonElement>('[data-lens-chip]').forEach((chip) => chip.setAttribute('aria-pressed', String(a.has(chip.dataset.lensChip!))));
+    document.querySelectorAll<HTMLButtonElement>('[data-category-chip]').forEach((chip) => chip.setAttribute('aria-pressed', String(c.has(chip.dataset.categoryChip!))));
+    document.querySelector('[data-lens-all]')?.setAttribute('aria-pressed', String(!filter));
+    const focusBtn = $<HTMLButtonElement>('[data-panel-focus]');
+    if (focusBtn) {
+      const on = !!neighbourhoodOf;
+      focusBtn.setAttribute('aria-pressed', String(on));
+      focusBtn.textContent = on ? UI.showAll! : UI.focus!;
+    }
+  };
+
+  // ── Panel ────────────────────────────────────────────────────────────────
+  const syncOcclusion = () => {
+    const renderer = host?.graph;
+    if (!renderer || !host) return;
+    if (!panel || panel.hidden) return renderer.setOcclusion(null);
+    const a = panel.getBoundingClientRect();
+    const b = host.getBoundingClientRect();
+    renderer.setOcclusion({ x: a.left - b.left - 8, y: a.top - b.top - 8, w: a.width + 16, h: a.height + 16 });
+  };
+  new ResizeObserver(syncOcclusion).observe(panel ?? document.body);
+  addEventListener('resize', syncOcclusion);
+
+  const relationText = (relation: string, label?: string) => label ?? text('relation-label', relation);
+
+  const linkItem = (type: LinkType, url: string, label?: string) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = local(url);
+    a.dataset.linkType = type;
+    const typeLabel = text('link-label', type);
+    // Internal pages read best by their own label ("On the Projects page"); other links lead with their type.
+    const main = type === 'page' ? (label ?? typeLabel) : typeLabel;
+    const detail = type !== 'page' && label && label !== typeLabel ? label : '';
+    a.append(Object.assign(document.createElement('span'), { className: 'link-type', textContent: main }));
+    if (isExternal(url)) {
+      a.rel = 'noopener';
+      const arrow = Object.assign(document.createElement('span'), { className: 'ext', textContent: '↗' });
+      arrow.setAttribute('aria-hidden', 'true');
+      a.append(arrow);
+      a.append(Object.assign(document.createElement('span'), { className: 'visually-hidden', textContent: ` (${UI.external}: ${new URL(url).hostname})` }));
+    }
+    li.append(a);
+    if (detail) li.append(Object.assign(document.createElement('span'), { className: 'link-name', textContent: detail }));
+    return li;
+  };
+
+  const show = (id: string | null, opts: { centre?: boolean; scroll?: boolean; fromKeyboard?: boolean } = {}) => {
+    const renderer = host?.graph;
+    if (!renderer || !panel) return;
+    const node: SimNode | undefined = id ? renderer.getNode(id) : undefined;
+    selected = node?.id ?? null;
+    renderer.focus(selected);
+    if (!node) {
+      panel.hidden = true;
+      if (neighbourhoodOf) {
+        neighbourhoodOf = null;
+        applyLens();
+      }
+      syncOcclusion();
+      updateUrl();
+      return;
+    }
+    const kind = $('[data-panel-kind]')!;
+    kind.textContent = (node.categories ?? []).map((c) => text('category-label', c)).join(' · ') || node.kind;
+    kind.style.color = renderer.colorOf(node);
+    $('[data-panel-title]')!.textContent = node.label;
+    const status = $('[data-panel-status]')!;
+    status.textContent = node.statusLabel ?? (node.status ? node.status[0]!.toUpperCase() + node.status.slice(1) : '');
+    $('[data-panel-summary]')!.textContent = node.summary ?? '';
+
+    const links = $('[data-panel-links]')!;
+    links.replaceChildren(...(node.links ?? []).map((l) => linkItem(l.type, l.url, l.label)));
+    if (node.url && !(node.links ?? []).some((l) => l.url === node.url)) links.prepend(linkItem(isExternal(node.url) ? 'website' : 'page', node.url));
+
+    const primary = primaryResource(node, PRIMARY_LINK_ORDER);
+    const open = $<HTMLAnchorElement>('[data-panel-open]')!;
+    open.hidden = !primary;
+    if (primary) {
+      open.href = local(primary);
+      const type = (node.links ?? []).find((l) => l.url === primary)?.type;
+      open.firstChild!.textContent = `${UI.open} ${type === 'page' ? UI.openPage : type ? text('link-label', type) : UI.openResource} `;
+      if (isExternal(primary)) open.rel = 'noopener';
+    }
+
+    // Connected nodes, as buttons: walking the network from the panel.
+    const edges = data.edges.filter((e) => e.source === node.id || e.target === node.id);
+    $('[data-panel-degree]')!.textContent = `${edges.length} ${edges.length === 1 ? UI.connection : UI.connections}`;
+    $('[data-panel-neighbours]')!.replaceChildren(
+      ...edges
+        .map((e) => {
+          const other = e.source === node.id ? e.target : e.source;
+          return { other, label: renderer.getNode(other)?.label ?? other, rel: e.source === node.id ? `→ ${relationText(e.relation, e.label)}` : `← ${relationText(e.relation, e.label)}` };
+        })
+        .sort((a, b) => a.label.localeCompare(b.label))
+        .map(({ other, label, rel }) => {
+          const li = document.createElement('li');
+          const button = Object.assign(document.createElement('button'), { type: 'button' });
+          button.dataset.neighbour = other;
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          const o = renderer.getNode(other);
+          if (o) dot.style.background = renderer.colorOf(o);
+          button.append(dot, Object.assign(document.createElement('span'), { className: 'n-label', textContent: label }), Object.assign(document.createElement('span'), { className: 'n-rel', textContent: rel }));
+          button.addEventListener('click', () => show(other, { centre: true }));
+          button.addEventListener('mouseenter', () => renderer.focus(other));
+          button.addEventListener('mouseleave', () => renderer.focus(selected));
+          li.append(button);
+          return li;
+        }),
+    );
+
+    const sectionsEl = $('[data-panel-sections]')!;
+    sectionsEl.replaceChildren(
+      ...(node.sections ?? []).flatMap((s, i) => {
+        const href = document.querySelector(`[data-section-href="${CSS.escape(s)}"]`)?.textContent;
+        const label = text('section-label', s);
+        const el = href ? Object.assign(document.createElement('a'), { href, textContent: label }) : document.createTextNode(label);
+        return i ? [document.createTextNode(' · '), el] : [el];
+      }),
+    );
+
+    panel.hidden = false;
+    panel.dataset.category = node.categories?.[0] ?? '';
+    syncOcclusion();
+    if (neighbourhoodOf) {
+      neighbourhoodOf = node.id;
+      applyLens();
+      renderer.fitTo(neighbourIds(node.id));
+    } else if (opts.centre) renderer.centreOn(node.id);
+    if (announce) announce.textContent = `${node.label}. ${kind.textContent}. ${edges.length} ${edges.length === 1 ? UI.connection : UI.connections}.${primary ? ` ${UI.pressEnter}` : ''}`;
+    updateUrl();
+    if (opts.scroll) stage?.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  };
+
+  const openPrimary = (id: string | null) => {
+    const node = id ? host?.graph?.getNode(id) : undefined;
+    const url = node ? primaryResource(node, PRIMARY_LINK_ORDER) : undefined;
+    if (url) location.href = local(url);
+  };
+
+  const toggleNeighbourhood = () => {
+    const renderer = host?.graph;
+    if (!renderer || !selected) return;
+    neighbourhoodOf = neighbourhoodOf ? null : selected;
+    applyLens();
+    if (neighbourhoodOf) renderer.fitTo(neighbourIds(neighbourhoodOf));
+    else renderer.fit();
+  };
+
+  const init = () => {
+    filter = lensFromUrl();
+    applyLens();
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id) show(id, { scroll: true, centre: true });
+  };
+
+  if (host) {
+    if (host.graph) init();
+    else host.addEventListener('graph:ready', init, { once: true });
+    host.addEventListener('graph:select', (e) => show((e as CustomEvent<string | null>).detail));
+    host.addEventListener('graph:activate', (e) => openPrimary((e as CustomEvent<string>).detail));
+    addEventListener('hashchange', () => {
+      const id = decodeURIComponent(location.hash.slice(1)) || null;
+      if (id !== selected) show(id, { centre: true });
+    });
+  }
+
+  // ── Filters
+  const setFilter = (lens: Lens) => {
+    filter = lens;
+    neighbourhoodOf = null;
+    applyLens();
+    updateUrl();
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-lens-chip]').forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const set = new Set(aspectsOf(filter));
+      const key = chip.dataset.lensChip as Aspect;
+      set.has(key) ? set.delete(key) : set.add(key);
+      setFilter(set.size ? { sections: [...set] as Aspect[] } : null);
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-category-chip]').forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const set = new Set(categoriesOf(filter));
+      const key = chip.dataset.categoryChip!;
+      set.has(key) ? set.delete(key) : set.add(key);
+      setFilter(set.size ? { categories: [...set] } : null);
+    }),
+  );
+  document.querySelector('[data-lens-all]')?.addEventListener('click', () => setFilter(null));
+
+  // ── View controls and keyboard
+  const view = (action: string | undefined) => {
+    const renderer = host?.graph;
+    if (!renderer) return;
+    if (action === 'in') renderer.zoomBy(1.5);
+    else if (action === 'out') renderer.zoomBy(1 / 1.5);
+    else if (action === 'fit') renderer.fit();
+    else if (action === 'reset') {
+      renderer.resetLayout();
+      neighbourhoodOf = null;
+      filter = null;
+      applyLens();
+      show(null);
+    }
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.addEventListener('click', () => view(b.dataset.view)));
+  $('[data-panel-close]')?.addEventListener('click', () => {
+    show(null);
+    stage?.focus();
+  });
+  $('[data-panel-focus]')?.addEventListener('click', toggleNeighbourhood);
+
+  const search = document.querySelector<HTMLInputElement>('[data-search]');
+  const ARROWS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('input, textarea, select, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const inStage = t === stage;
+    const renderer = host?.graph;
+    if (e.key === '/' && search) {
+      e.preventDefault();
+      search.focus();
+    } else if (inStage && ARROWS[e.key] && renderer) {
+      e.preventDefault();
+      const [dx, dy] = ARROWS[e.key]!;
+      const next = renderer.nodeInDirection(selected, dx, dy);
+      if (next) show(next, { centre: true, fromKeyboard: true });
+    } else if (inStage && e.key === 'Enter' && selected) {
+      e.preventDefault();
+      openPrimary(selected);
+    } else if (inStage && (e.key === 'n' || e.key === 'N')) toggleNeighbourhood();
+    else if ({ '+': 1, '=': 1, '-': 1, f: 1, F: 1, r: 1, R: 1 }[e.key] && (inStage || t === document.body)) {
+      view({ '+': 'in', '=': 'in', '-': 'out', f: 'fit', F: 'fit', r: 'reset', R: 'reset' }[e.key]);
+    } else if (e.key === 'Escape' && panel && !panel.hidden) {
+      show(null);
+      stage?.focus();
+    }
+  });
+
+  const find = () => {
+    const q = search?.value.trim().toLowerCase();
+    if (!q) return;
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-focus-node]')];
+    const hit = buttons.find((b) => b.textContent?.trim().toLowerCase() === q) ?? buttons.find((b) => b.textContent?.toLowerCase().includes(q));
+    if (hit) {
+      show(hit.dataset.focusNode ?? null, { scroll: true, centre: true });
+      stage?.focus({ preventScroll: true });
+    }
+  };
+  search?.addEventListener('change', find);
+  search?.addEventListener('keydown', (e) => e.key === 'Enter' && find());
+
+  document.querySelectorAll<HTMLButtonElement>('[data-colour-by]').forEach((button, _, all) => {
+    button.addEventListener('click', () => {
+      all.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      host?.graph?.setColorBy(button.dataset.colourBy as ColorMode);
+      if (selected) show(selected);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-focus-node]').forEach((button) => {
+    button.addEventListener('click', () => {
+      show(button.dataset.focusNode ?? null, { scroll: true, centre: true });
+      stage?.focus({ preventScroll: true });
+    });
+  });
+</script>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-l);
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-s);
+  }
+
+  .intro h1 {
+    font-size: var(--step-4);
+    font-weight: 350;
+    line-height: 1.05;
+  }
+
+  .intro p:not(.stats) {
+    margin-top: var(--space-2xs);
+    max-width: 62ch;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .stats {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-xs) var(--space-m);
+    padding-bottom: var(--space-s);
+  }
+
+  .filters {
+    display: grid;
+    gap: var(--space-2xs);
+    min-width: 0;
+    flex: 1 1 32rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.24rem 0.7rem;
+    border: var(--hairline) solid var(--color-rule-strong);
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .chip:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-muted);
+  }
+
+  .chip[aria-pressed='true'] {
+    color: var(--color-bg);
+    background: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .chip .count {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    opacity: 0.7;
+  }
+
+  .dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-text-faint);
+  }
+
+  .legend .chip {
+    padding: 0.16rem 0.6rem;
+    font-size: 0.74rem;
+    background: var(--color-bg);
+  }
+
+  .legend .chip[aria-pressed='true'] {
+    background: var(--color-text);
+  }
+
+  .legend-overlay {
+    position: absolute;
+    z-index: 2;
+    left: var(--gutter);
+    bottom: var(--space-s);
+    max-width: min(46rem, calc(100% - 2 * var(--gutter) - 23rem));
+  }
+
+  .legend-below {
+    display: none;
+    width: 100%;
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .search input {
+    width: min(15rem, 80vw);
+    padding: 0.42rem 0.9rem;
+    background: transparent;
+    border: var(--hairline) solid var(--color-rule-strong);
+    border-radius: var(--radius-pill);
+    font-size: 0.86rem;
+  }
+
+  .search input::placeholder {
+    color: var(--color-text-faint);
+  }
+
+  .segmented {
+    display: inline-flex;
+    border: var(--hairline) solid var(--color-rule-strong);
+    border-radius: var(--radius-pill);
+    padding: 2px;
+  }
+
+  .segmented button {
+    padding: 0.34rem 0.8rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .segmented button[aria-pressed='true'] {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  /* Full-bleed stage: the network is the page. */
+  .stage {
+    position: relative;
+    height: max(30rem, calc(100svh - var(--header-h) - 1rem));
+    max-height: 64rem;
+    border-block: var(--hairline) solid var(--color-rule);
+    outline: none;
+  }
+
+  .stage:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--color-focus, var(--color-text));
+  }
+
+  .view-controls {
+    position: absolute;
+    z-index: 2;
+    left: var(--gutter);
+    top: var(--space-s);
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  .view-controls button,
+  .action {
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.7rem;
+    border: var(--hairline) solid var(--color-rule-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .view-controls button:hover,
+  .action:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-muted);
+  }
+
+  .panel {
+    position: absolute;
+    z-index: 3;
+    top: var(--space-s);
+    right: var(--gutter);
+    bottom: var(--space-s);
+    width: min(22rem, calc(100% - 2 * var(--gutter)));
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-m);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-bg);
+    border: var(--hairline) solid var(--color-rule-strong);
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel-kind {
+    font-size: 0.66rem;
+    padding-right: 2rem;
+  }
+
+  .panel-title {
+    margin-top: var(--space-2xs);
+    font-size: var(--step-2);
+    font-weight: 350;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .panel-status {
+    margin-top: var(--space-2xs);
+    font-size: 0.64rem;
+    color: var(--color-text-faint);
+  }
+
+  .panel-summary {
+    margin-top: var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .panel-status:empty,
+  .panel-summary:empty,
+  .panel-links:empty,
+  .panel-sections:empty {
+    display: none;
+  }
+
+  .panel-links {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-s);
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.88rem;
+  }
+
+  .panel-links :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6em;
+  }
+
+  .panel-links :global(a) {
+    display: inline-flex;
+    gap: 0.25em;
+    align-items: baseline;
+    text-decoration: none;
+  }
+
+  .panel-links :global(.link-type) {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-link, currentColor);
+    text-underline-offset: 0.22em;
+  }
+
+  .panel-links :global(.link-name) {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+  }
+
+  .panel-links :global(.ext) {
+    color: var(--color-text-faint);
+    font-size: 0.78rem;
+  }
+
+  .panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: var(--space-s);
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .action[aria-pressed='true'] {
+    color: var(--color-bg);
+    background: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .action .enter {
+    margin-left: 0.4em;
+    color: var(--color-text-faint);
+  }
+
+  .action[hidden] {
+    display: none;
+  }
+
+  .panel-connections {
+    margin-top: var(--space-s);
+    padding-top: var(--space-xs);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+
+  .panel-connections summary {
+    font-size: 0.64rem;
+    cursor: pointer;
+    color: var(--color-text-faint);
+  }
+
+  .panel-connections ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-2xs);
+  }
+
+  .panel-connections :global(button) {
+    display: grid;
+    grid-template-columns: 0.5rem minmax(0, 1fr);
+    column-gap: 0.55rem;
+    align-items: baseline;
+    width: 100%;
+    padding: 0.22rem 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font-size: 0.86rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .panel-connections :global(.dot) {
+    align-self: center;
+  }
+
+  .panel-connections :global(.n-rel) {
+    grid-column: 2;
+    color: var(--color-text-faint);
+    font-size: 0.74rem;
+  }
+
+  .panel-connections :global(button:hover .n-label) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .panel-sections {
+    margin-top: var(--space-s);
+    font-size: 0.64rem;
+    color: var(--color-text-faint);
+  }
+
+  .panel-sections :global(a) {
+    color: inherit;
+  }
+
+  .panel-close {
+    position: absolute;
+    top: var(--space-2xs);
+    right: var(--space-2xs);
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .panel-close:hover {
+    color: var(--color-text);
+  }
+
+  .stage-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: var(--space-s);
+  }
+
+  .hint {
+    font-size: 0.64rem;
+    color: var(--color-text-faint);
+  }
+
+  .notice {
+    font-size: 0.66rem;
+    padding: 0.2rem 0.6rem;
+    border: var(--hairline) dashed var(--color-rule-strong);
+    border-radius: var(--radius-pill);
+    color: var(--accent-amber);
+  }
+
+  .index {
+    padding-top: var(--space-xl);
+  }
+
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-l) var(--space-xl);
+    margin-top: var(--space-m);
+    padding-top: var(--space-m);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+
+  .group h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--step-1);
+    font-weight: 400;
+    margin-bottom: var(--space-xs);
+  }
+
+  .group ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .group button {
+    padding: 0.16rem 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .group button:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .colophon {
+    padding-block: var(--space-xl);
+  }
+
+  .colophon p {
+    margin-top: var(--space-s);
+    max-width: 62ch;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 47.99rem) {
+    .legend-overlay {
+      display: none;
+    }
+
+    .legend-below {
+      display: flex;
+    }
+
+    .stage {
+      height: max(26rem, calc(100svh - var(--header-h) - 3rem));
+    }
+
+    .panel {
+      top: auto;
+      left: var(--gutter);
+      right: var(--gutter);
+      bottom: var(--space-xs);
+      width: auto;
+      max-height: 58%;
+    }
+  }
+</style>

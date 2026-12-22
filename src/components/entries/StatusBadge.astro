@@ -1,5 +1,6 @@
 ---
-import { STATUS } from '../../lib/content';
+import { STATUS, statusLabel } from '../../lib/content';
+import { getLang, useT } from '../../i18n';
 
 interface Props {
   status?: string;
@@ -7,11 +8,12 @@ interface Props {
 }
 
 const { status, draft = false } = Astro.props;
+const lang = getLang(Astro.url);
 const def = status ? STATUS[status] : undefined;
 ---
 
-{def && <span class="status label" data-tone={def.tone}>{def.label}</span>}
-{draft && <span class="status label" data-tone="dev">Draft · not published</span>}
+{def && <span class="status label" data-tone={def.tone}>{statusLabel(status!, lang)}</span>}
+{draft && <span class="status label" data-tone="dev">{useT(lang)('draft')}</span>}
 
 <style>
   .status {

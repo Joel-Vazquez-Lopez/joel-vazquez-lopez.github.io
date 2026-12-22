@@ -1,21 +1,27 @@
 ---
 import { getProfile } from '../lib/content';
-import { navigation } from '../lib/navigation';
+import { navigationIn } from '../lib/navigation';
+import { LANG_META, getLang, localize, pathIn, useT } from '../i18n';
 import ThemeToggle from './ThemeToggle.astro';
 
-const profile = await getProfile();
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const other = lang === 'es' ? 'en' : 'es';
+const navigation = navigationIn(lang);
+const profile = await getProfile(lang);
+const home = localize('/', lang);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
 <header class="site-header" data-header>
   <div class="container bar">
-    <a class="wordmark" href="/" aria-current={path === '/' ? 'page' : undefined}>
+    <a class="wordmark" href={home} aria-current={path === home ? 'page' : undefined}>
       <span class="name">{profile.name}</span>
-      <span class="visually-hidden">, home</span>
+      <span class="visually-hidden">{t('nav.homeSuffix')}</span>
     </a>
 
-    {navigation.length > 0 && <nav class="nav" aria-label="Primary">
+    {navigation.length > 0 && <nav class="nav" aria-label={t('nav.primary')}>
       <ul id="primary-nav" class="nav-list" data-nav-list>
         {
           navigation.map((item) => (
@@ -34,6 +40,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     </nav>}
 
     <div class="actions">
+      <a class="lang" href={pathIn(Astro.url, other)} hreflang={LANG_META[other].hreflang} lang={LANG_META[other].htmlLang} aria-label={t('lang.switch')} title={t('lang.switch')}>
+        {t('lang.switchShort')}
+      </a>
       <ThemeToggle />
     </div>
   </div>
@@ -150,6 +159,19 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   .nav-list a:hover::after,
   .nav-list a[aria-current='page']::after {
     transform: scaleX(1);
+  }
+
+  .lang {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding: 0.4rem 0.45rem;
+  }
+
+  .lang:hover {
+    color: var(--color-text);
   }
 
   .actions {

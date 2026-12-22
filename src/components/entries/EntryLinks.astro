@@ -3,6 +3,7 @@ import { entryLinks, type Entry } from '../../lib/content';
 import Bibtex from './Bibtex.astro';
 import LocateInGraph from '../graph/LocateInGraph.astro';
 import { entryNodeId } from '../../data/graph';
+import { getLang, useT } from '../../i18n';
 
 interface Props {
   entry: Entry;
@@ -11,14 +12,15 @@ interface Props {
 }
 
 const { entry, locate = true } = Astro.props;
-const links = entryLinks(entry);
+const lang = getLang(Astro.url);
+const links = entryLinks(entry, lang);
 ---
 
 {
   (links.length > 0 || entry.data.bibtex || locate) && (
     <div class="entry-links">
       {links.length > 0 && (
-        <ul aria-label={`Links for ${entry.data.title}`}>
+        <ul aria-label={`${useT(lang)('links.for')} ${entry.data.title}`}>
           {links.map((link) => (
             <li>
               <a href={link.url} rel={link.external ? 'noopener' : undefined}>

@@ -8,6 +8,7 @@ import { entryHref, formatDate, hasPage, resolveMedia, type Entry } from '../../
 import Authors from './Authors.astro';
 import EntryLinks from './EntryLinks.astro';
 import StatusBadge from './StatusBadge.astro';
+import { getLang, useT } from '../../i18n';
 
 interface Props {
   entry: Entry;
@@ -21,10 +22,12 @@ interface Props {
 
 const { entry, level = 3, compact = false, showStatus = true } = Astro.props;
 const { data } = entry;
+const lang = getLang(Astro.url);
+const t = useT(lang);
 const Heading = `h${level}` as 'h2' | 'h3';
-const href = hasPage(entry) ? entryHref(entry) : undefined;
+const href = hasPage(entry) ? entryHref(entry, lang) : undefined;
 const image = !compact && data.image ? { ...data.image, meta: resolveMedia(data.image.src) } : undefined;
-const venueLine = [data.venue, formatDate(data.date, entry.collection !== 'publications')].filter(Boolean);
+const venueLine = [data.venue, formatDate(data.date, entry.collection !== 'publications', lang)].filter(Boolean);
 ---
 
 <article id={`entry-${entry.id}`} class:list={['entry', { compact, 'has-image': image }]}>
@@ -46,7 +49,7 @@ const venueLine = [data.venue, formatDate(data.date, entry.collection !== 'publi
     {data.summary && <p class="summary">{data.summary}</p>}
     {
       !compact && data.topics.length > 0 && (
-        <ul class="topics" aria-label="Topics">
+        <ul class="topics" aria-label={t('topics')}>
           {data.topics.map((t) => (
             <li>{t}</li>
           ))}

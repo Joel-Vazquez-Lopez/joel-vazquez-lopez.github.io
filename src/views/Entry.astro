@@ -1,0 +1,152 @@
+---
+/** Detail page for an entry that has a detailed description (Markdown body). */
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Authors from '../components/entries/Authors.astro';
+import EntryLinks from '../components/entries/EntryLinks.astro';
+import StatusBadge from '../components/entries/StatusBadge.astro';
+import { localSection, sectionById } from '../config/sections';
+import { formatDate, getTranslation, localizeEntry, resolveMedia, type Entry } from '../lib/content';
+import { getLang, useT } from '../i18n';
+
+
+interface Props {
+  entry: Entry;
+}
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const source = Astro.props.entry;
+const entry = await localizeEntry(source, lang);
+const { data } = entry;
+const section = localSection(sectionById(entry.collection), lang);
+// The translated description when there is one; otherwise the original, marked as such.
+const translation = await getTranslation(source, lang);
+const translatedBody = Boolean(translation?.body?.trim());
+const { Content } = await render(translatedBody ? translation! : source);
+const untranslated = lang !== 'en' && !translatedBody;
+const image = data.image ? { ...data.image, meta: resolveMedia(data.image.src) } : undefined;
+const meta = [data.venue, formatDate(data.date, true, lang)]
+  .filter(Boolean)
+  .join(' · ');
+const lens = { section: entry.collection } as const;
+---
+
+<BaseLayout title={data.title} description={data.summary} lens={lens} ogType="article">
+  <article class="container page detail">
+    <nav class="crumb label" aria-label={t('nav.breadcrumb')}>
+      <a href={section.href}>{section.title}</a>
+    </nav>
+
+    <header class="head">
+      <div class="topline">
+        <StatusBadge status={data.status} />
+        {import.meta.env.DEV && data.draft && <StatusBadge draft />}
+        {meta && <p class="label">{meta}</p>}
+      </div>
+      <h1>{data.title}</h1>
+      {data.authors && data.authors.length > 0 && <Authors authors={data.authors} />}
+      {data.summary && <p class="summary">{data.summary}</p>}
+      <EntryLinks entry={entry} />
+    </header>
+
+    {
+      image && (
+        <figure class="figure">
+          <Image src={image.meta} alt={image.alt} widths={[640, 960, 1440]} sizes="(min-width: 60rem) 52rem, 100vw" />
+          {image.caption && <figcaption>{image.caption}</figcaption>}
+        </figure>
+      )
+    }
+
+    <div class="prose" lang={untranslated ? 'en' : undefined}>
+      {untranslated && <p class="untranslated label" lang={lang}>{t('onlyEnglish')}</p>}
+      <Content />
+    </div>
+
+    {
+      data.topics.length > 0 && (
+        <p class="topics label">
+          <span class="visually-hidden">{t('topics.prefix')}</span>
+          {data.topics.join(' · ')}
+        </p>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .detail {
+    padding-top: var(--space-l);
+  }
+
+  .crumb a {
+    text-decoration: none;
+  }
+
+  .crumb a::before {
+    content: '← ';
+  }
+
+  .crumb a:hover {
+    color: var(--color-text);
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-s);
+    padding-block: var(--space-s) var(--space-m);
+    border-bottom: var(--hairline) solid var(--color-rule);
+  }
+
+  .topline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-s);
+    align-items: center;
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .summary {
+    color: var(--color-text-muted);
+  }
+
+  .figure {
+    margin-top: var(--space-m);
+  }
+
+  .figure :global(img) {
+    width: 100%;
+    height: auto;
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-s);
+    background: var(--color-bg-raised);
+  }
+
+  figcaption {
+    margin-top: var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .prose {
+    margin-top: var(--space-m);
+  }
+
+  .untranslated {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-s);
+  }
+
+  .topics {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-s);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+</style>

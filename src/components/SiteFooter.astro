@@ -1,9 +1,13 @@
 ---
 import { getProfile } from '../lib/content';
-import { navigation } from '../lib/navigation';
+import { navigationIn } from '../lib/navigation';
+import { getLang, localize, useT } from '../i18n';
 import ProfileLinks from './ProfileLinks.astro';
 
-const profile = await getProfile();
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const navigation = navigationIn(lang);
+const profile = await getProfile(lang);
 const year = new Date().getFullYear();
 ---
 
@@ -16,9 +20,9 @@ const year = new Date().getFullYear();
 
     {
       navigation.length > 0 && (
-        <nav aria-label="Footer">
+        <nav aria-label={t('nav.footer')}>
           <ul>
-            <li><a href="/">Home</a></li>
+            <li><a href={localize('/', lang)}>{t('nav.home')}</a></li>
             {navigation.map((item) => (
               <li>
                 <a href={item.href}>{item.label}</a>

@@ -1,0 +1,139 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Spanish version of src/content/profile.yaml (shown under /es).
+# Only translated TEXT goes here, in the same structure and order as the English
+# file: list items are matched by position. Names, links, dates and e-mail are
+# always taken from profile.yaml and cannot be changed from this file. A field
+# left out simply stays in English. Facts must match the English file exactly.
+# ─────────────────────────────────────────────────────────────────────────────
+
+role: Estudiante del máster en Tecnología del Lenguaje
+affiliations:
+  - name: Universidad de Uppsala
+location: Uppsala, Suecia
+
+portrait:
+  alt: Joel Vázquez López hablando ante el público en un evento.
+
+statement: ¿Dónde está el lenguaje en los grandes modelos de lenguaje?
+
+tagline: >-
+  Joel Vázquez López, estudiante del máster en Tecnología del Lenguaje en la Universidad de Uppsala. Investiga
+  en procesamiento del lenguaje natural, interpretabilidad mecanicista y aprendizaje automático.
+
+bio:
+  - >-
+    ¡Hola, soy Joel! Estudio el máster en Tecnología del Lenguaje en la Universidad de Uppsala y vengo de la
+    lingüística y la programación. Mi investigación se centra en el procesamiento del lenguaje natural, la
+    interpretabilidad mecanicista y el aprendizaje automático, en particular en cómo los Transformers adquieren
+    capacidades lingüísticas, forman representaciones internas y usan información relacional.
+  - >-
+    Mi trabajo actual estudia el aprendizaje relacional en Transformers y la representación de los papeles
+    temáticos en los grandes modelos de lenguaje. También trabajo en generación aumentada por recuperación
+    eficiente, y mi artículo como primer autor sobre [Safe Adaptive Context y
+    TACER](https://aclanthology.org/2026.groundlm-1.33/) se publicó en GroundLM, un taller de EMNLP 2026.
+  - >-
+    Además de investigar, soy profesor asistente de PLN en la Universidad de Uppsala. En 2027 empezaré mi trabajo
+    de fin de máster sobre el post-entrenamiento de grandes modelos de lenguaje en SE.LLMA, en colaboración con la
+    Universidad de Linköping. Fuera de la investigación, me gusta crear software, preparar recursos educativos y
+    explorar la literatura.
+
+interests:
+  - El lenguaje en los grandes modelos de lenguaje
+  - Procesamiento del lenguaje natural
+  - Interpretabilidad mecanicista
+  - Cómo adquieren los Transformers capacidades lingüísticas
+  - Representaciones relacionales y de papeles temáticos
+  - Generación aumentada por recuperación eficiente
+  - Post-entrenamiento de grandes modelos de lenguaje
+
+currentWork:
+  - text: >-
+      Construyendo *Retranca*, un benchmark de cultura gallega y de retranca, y post-entrenando con él un modelo
+      de lenguaje abierto.
+  - text: >-
+      Publicando en YouTube explicaciones breves y visuales de aprendizaje automático. Ya están disponibles los
+      tres primeros episodios, sobre git, GitHub y los cuadernos de Jupyter.
+  - text: >-
+      Preparando mi trabajo de fin de máster sobre el post-entrenamiento de grandes modelos de lenguaje, que
+      empieza en 2027.
+
+news:
+  - text: >-
+      Ya están disponibles los episodios 0.5 y 0.9 de la serie:
+      [Everyday Git Commands](https://www.youtube.com/watch?v=32Ctzy1inVU) y
+      [Jupyter Notebooks](https://www.youtube.com/watch?v=y9YDu2IWlXc).
+  - text: >-
+      Ya está en YouTube el episodio 0 de mi serie de explicaciones de aprendizaje automático,
+      [Git and GitHub, Explained Visually](https://www.youtube.com/watch?v=OGY4ru4S_bE).
+  - text: >-
+      Artículo como primer autor, [Safe Adaptive Context and TACER](https://aclanthology.org/2026.groundlm-1.33/),
+      publicado en GroundLM 2026, un taller de EMNLP 2026 (Budapest).
+
+education:
+  - title: Máster en Tecnología del Lenguaje
+    organisation: Universidad de Uppsala
+    location: Uppsala, Suecia
+    end: 2027 (previsto en junio)
+    details: Nota máxima (VG) en 9 de las 11 asignaturas cursadas.
+  - title: Grado en Lenguas Extranjeras
+    organisation: Universidad de Vigo
+    location: Vigo, España
+    details: Calificación del trabajo de fin de grado, 9,9/10. Erasmus en la Universidad de Potsdam (Alemania).
+
+experience:
+  - title: Desarrollo de software independiente
+    location: Vigo, España
+    details: >-
+      Desarrollé una aplicación de gestión de pedidos en Python/SQLite y formé al personal no técnico para
+      usarla.
+
+teaching:
+  - title: Profesor asistente de PLN
+    organisation: Universidad de Uppsala
+    end: actualidad
+    details: >-
+      Apoyo en las prácticas del máster, explicación de los modelos de PLN y de las tareas, y coordinación de la
+      preparación de exámenes con el profesorado del curso.
+    links:
+      - label: "Apéndice de prácticas: referencia visual de las relaciones de dependencia (PDF, en inglés)"
+  - title: ML for Language Technology
+    details: >-
+      Explicaciones breves y visuales de aprendizaje automático para estudiantes de Tecnología del Lenguaje y
+      Lingüística Computacional, con un cuaderno para cada idea y herramientas interactivas como un entorno de
+      prácticas de git en el navegador.
+    links:
+      - label: Repositorio
+      - label: YouTube
+      - label: Entorno de prácticas de git
+
+service:
+  - title: Revisor, taller GroundLM
+  - title: Representante electo de los estudiantes del máster
+    organisation: Universidad de Uppsala
+
+# Course and certificate names are official titles and stay in English.
+coursework:
+  - programme: Máster en Tecnología del Lenguaje, Universidad de Uppsala
+
+certificates:
+  - start: may 2026
+    details: Certificado del curso e insignia digital de IBM.
+  - organisation: Universidad de Vigo, Universidad de Leiden y Universidad del Miño
+    start: jun 2025
+    details: Programa intensivo combinado (BIP), 4 ECTS, en línea y presencial en Vigo.
+  - start: feb 2025
+    details: Certificado del curso e insignia digital de IBM (Data Analytics Essentials).
+  - start: dic 2024
+  - start: nov 2024
+  - start: oct 2024
+  - start: oct 2024
+
+skills:
+  - group: Aprendizaje automático
+    items: [PyTorch, Hugging Face, scikit-learn, Entrenamiento de Transformers, Evaluación de modelos, Interpretabilidad mecanicista, RAG, BM25, Evaluación humana]
+  - group: Ingeniería
+
+personal:
+  text:
+    - >-
+      Idiomas: español y gallego (nativos), inglés (C1), alemán (B1), francés (A2).

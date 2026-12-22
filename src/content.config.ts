@@ -220,4 +220,32 @@ const writing = defineCollection({
   }),
 });
 
-export const collections = { profile, publications, research, projects, writing };
+/**
+ * Spanish translations (served under /es). Each file mirrors an English one:
+ *   src/content/i18n/es/profile.yaml             the text fields of profile.yaml to translate
+ *   src/content/i18n/es/<collection>/<file>.md   title, summary and the description of one entry
+ * Anything not translated falls back to English, so a missing file never breaks a page.
+ * Books and stories (src/content/writing) keep their full text in the original language; only the title,
+ * kind, language and summary shown in lists are translated.
+ */
+const translations = defineCollection({
+  loader: glob({ pattern: ['*/{publications,research,projects,writing}/*.md', '!**/_*.md'], base: './src/content/i18n' }),
+  schema: z.object({
+    title: z.string().trim().min(1),
+    summary: z.string().trim().optional(),
+    venue: z.string().trim().optional(),
+    imageAlt: z.string().trim().optional(),
+    imageCaption: z.string().trim().optional(),
+    /** Books and stories: their kind and language, as shown in lists. */
+    kind: z.string().trim().optional(),
+    language: z.string().trim().optional(),
+  }),
+});
+
+/** Free-form: only string fields that also exist in profile.yaml are applied (see lib/content.ts). */
+const profileTranslations = defineCollection({
+  loader: glob({ pattern: '*/profile.yaml', base: './src/content/i18n' }),
+  schema: z.record(z.string(), z.unknown()),
+});
+
+export const collections = { profile, publications, research, projects, writing, translations, profileTranslations };

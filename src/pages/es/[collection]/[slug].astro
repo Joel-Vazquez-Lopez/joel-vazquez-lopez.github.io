@@ -1,0 +1,11 @@
+---
+/** Detail page of an entry that has a description (Markdown body). */
+import EntryView from '../../../views/Entry.astro';
+import { entryPaths } from '../../../lib/paths';
+import type { Entry } from '../../../lib/content';
+
+export const getStaticPaths = entryPaths;
+const { entry } = Astro.props as { entry: Entry };
+---
+
+<EntryView entry={entry} />

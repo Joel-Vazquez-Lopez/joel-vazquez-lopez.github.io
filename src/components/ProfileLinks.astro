@@ -1,6 +1,7 @@
 ---
 /** Professional links from profile.yaml. Only links that exist are rendered. */
 import type { Profile } from '../lib/content';
+import { getLang, useT } from '../i18n';
 
 interface Props {
   links: Profile['links'];
@@ -8,10 +9,11 @@ interface Props {
 }
 
 const { links, compact = false } = Astro.props;
+const t = useT(getLang(Astro.url));
 
 const ORDER: Array<[keyof Profile['links'], string]> = [
-  ['email', 'Email'],
-  ['cv', 'CV (PDF)'],
+  ['email', t('link.email')],
+  ['cv', t('link.cv')],
   ['scholar', 'Google Scholar'],
   ['semanticScholar', 'Semantic Scholar'],
   ['orcid', 'ORCID'],
@@ -35,7 +37,7 @@ const items = ORDER.filter(([key]) => links[key]).map(([key, label]) => {
 
 {
   items.length > 0 && (
-    <ul class:list={['profile-links', { compact }]} aria-label="Links">
+    <ul class:list={['profile-links', { compact }]} aria-label={t('links')}>
       {items.map((item) => (
         <li>
           <a href={item.href} rel={item.external ? 'me noopener' : undefined} data-link={item.key}>

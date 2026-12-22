@@ -1,0 +1,146 @@
+---
+/**
+ * /publications, /research and /projects (and their /es versions). A page is only generated when its
+ * section has something published (see src/lib/navigation.ts).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import NetworkIndex from '../components/NetworkIndex.astro';
+import EntryItem from '../components/entries/EntryItem.astro';
+import { localSection, sectionById } from '../config/sections';
+import { PUBLICATION_GROUPS, getEntries, statusLabel, type Entry, type EntryCollection } from '../lib/content';
+import { getLang, useT } from '../i18n';
+
+
+const collection = Astro.params.collection as EntryCollection;
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const section = localSection(sectionById(collection), lang);
+const entries: Entry[] = await getEntries(collection, lang);
+
+/** Groups shown as sub-sections; empty groups are dropped. */
+let groups: Array<{ key: string; title?: string; entries: Entry[] }>;
+if (collection === 'publications') {
+  groups = PUBLICATION_GROUPS.map((g) => ({
+    key: g.key,
+    title: t(g.title),
+    entries: entries.filter((e) => (g.statuses as readonly string[]).includes(e.data.status ?? '')),
+  }));
+} else if (collection === 'research') {
+  // Published papers come first, so the research page shows the finished work too.
+  const papers = (await getEntries('publications', lang)).filter((e) => e.data.status === 'published');
+  groups = [
+    { key: 'papers', title: t('group.papers'), entries: papers },
+    ...(['ongoing', 'planned', 'complete'] as const).map((status) => ({
+      key: status,
+      title: statusLabel(status, lang),
+      entries: entries.filter((e) => e.data.status === status),
+    })),
+  ];
+} else {
+  const PROJECT_GROUPS = [
+    { key: 'active', title: t('group.active'), statuses: ['active', 'maintained'] },
+    { key: 'prototypes', title: t('group.prototypes'), statuses: ['prototype'] },
+    { key: 'complete', title: t('group.complete'), statuses: ['complete', undefined] },
+    { key: 'coursework', title: t('group.coursework'), statuses: ['coursework', 'archived'] },
+  ];
+  groups = PROJECT_GROUPS.map((g) => ({
+    key: g.key,
+    title: g.title,
+    entries: entries.filter((e) => (g.statuses as Array<string | undefined>).includes(e.data.status)),
+  }));
+}
+groups = groups.filter((g) => g.entries.length > 0);
+// A single group needs no sub-heading.
+const titled = groups.length > 1;
+---
+
+<BaseLayout title={section.title} description={section.description} lens={{ section: collection }}>
+  <div class="container page">
+    <PageIntro title={section.title}>
+      <p>{section.description}</p>
+    </PageIntro>
+
+    {
+      titled && (
+        <nav class="jump" aria-label={t('nav.onThisPage')}>
+          <ul>
+            {groups.map((g) => (
+              <li>
+                <a href={`#${g.key}`}>
+                  {g.title} <span class="count">{g.entries.length}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    {
+      groups.map((group) => (
+        <section class="group" id={titled ? group.key : undefined} aria-labelledby={titled ? `${group.key}-title` : undefined}>
+          {titled && (
+            <h2 class="group-title label" id={`${group.key}-title`}>
+              {group.title}
+            </h2>
+          )}
+          <ol class="entries" reversed={collection === 'publications' ? true : undefined}>
+            {group.entries.map((entry) => (
+              <li>
+                <EntryItem entry={entry} level={titled ? 3 : 2} compact={group.key === 'coursework'} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+
+    <NetworkIndex section={collection} />
+  </div>
+</BaseLayout>
+
+<style>
+  .feed a {
+    text-decoration: none;
+  }
+
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-l);
+    list-style: none;
+    padding: 0 0 var(--space-m);
+  }
+
+  .jump a {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    color: var(--color-text);
+  }
+
+  .count {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-faint);
+    margin-left: 0.25em;
+  }
+
+  .group + .group {
+    margin-top: var(--space-l);
+  }
+
+  .group-title {
+    padding-bottom: var(--space-2xs);
+  }
+
+  .entries {
+    list-style: none;
+    padding: 0;
+    border-bottom: var(--hairline) solid var(--color-rule);
+  }
+</style>

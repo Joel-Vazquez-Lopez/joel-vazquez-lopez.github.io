@@ -1,12 +1,14 @@
 ---
 /** Author list with the site owner's name emphasised. */
 import { getProfile } from '../../lib/content';
+import { getLang, useT } from '../../i18n';
 
 interface Props {
   authors: string[];
 }
 
 const { authors } = Astro.props;
+const and = useT(getLang(Astro.url))('and');
 const profile = await getProfile();
 const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ*†‡]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const own = new Set([profile.name, ...profile.authorNames].map(norm));
@@ -17,7 +19,7 @@ const own = new Set([profile.name, ...profile.authorNames].map(norm));
     authors.map((author, i) => (
       <>
         {own.has(norm(author)) ? <strong>{author}</strong> : author}
-        {i < authors.length - 2 ? ', ' : i === authors.length - 2 ? (authors.length > 2 ? ', and ' : ' and ') : ''}
+        {i < authors.length - 2 ? ', ' : i === authors.length - 2 ? (authors.length > 2 && and === 'and' ? `, ${and} ` : ` ${and} `) : ''}
       </>
     ))
   }

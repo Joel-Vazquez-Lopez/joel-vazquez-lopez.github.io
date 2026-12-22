@@ -1,0 +1,9 @@
+---
+/** Section pages: /publications, /research and /projects (and their /es versions). */
+import Section from '../../../views/Section.astro';
+import { collectionPaths } from '../../../lib/paths';
+
+export const getStaticPaths = collectionPaths;
+---
+
+<Section />

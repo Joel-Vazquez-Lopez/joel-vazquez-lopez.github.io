@@ -5,45 +5,46 @@
  */
 import KnowledgeGraph from '../graph/KnowledgeGraph.astro';
 import { graph, hasExport, isIllustrative } from '../../data/graph';
+import { count, getLang, localize, useT } from '../../i18n';
+import { kindLabels } from '../../i18n/graph';
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const lang = getLang(Astro.url);
+const t = useT(lang);
 ---
 
 <div class="network">
-  <div class="canvas" data-network-preview>
+  <div class="canvas" data-network-preview data-kinds={JSON.stringify(kindLabels(lang))}>
     <KnowledgeGraph
       data={graph}
       variant="preview"
-      label="A small animated preview of the knowledge network. Open the explorer for an accessible, searchable version."
+      label={t('network.previewLabel')}
     />
     <p class="readout label" aria-hidden="true" data-readout></p>
   </div>
   <div class="text">
     <p>
       {
-        hasExport
-          ? 'The publications, research and projects on this site, together with selected notes approved for publication, form one connected network. Each link is a real relationship between ideas.'
-          : 'The publications, research and projects on this site form one connected network, linked through the topics they share.'
+        hasExport ? t('network.previewExport') : t('network.previewTopics')
       }
     </p>
-    <p class="label stats">{plural(graph.nodes.length, 'node')} · {plural(graph.edges.length, 'connection')}</p>
+    <p class="label stats">{count(lang, graph.nodes.length, 'network.node', 'network.nodes')} · {count(lang, graph.edges.length, 'network.connection', 'network.connections')}</p>
     {isIllustrative && <p class="notice label">Dev only · illustrative data, hidden in production</p>}
-    <a class="cta" href="/graph">Explore the network <span aria-hidden="true">→</span></a>
+    <a class="cta" href={localize('/graph', lang)}>{t('network.explore')} <span aria-hidden="true">→</span></a>
   </div>
 </div>
 
 <script>
-  import { NODE_KIND_LABELS } from '../../lib/graph/types';
   import type { GraphRenderer } from '../../lib/graph/renderer';
 
   const box = document.querySelector<HTMLElement>('[data-network-preview]');
+  const kinds: Record<string, string> = JSON.parse(box?.dataset.kinds ?? '{}');
   const readout = box?.querySelector<HTMLElement>('[data-readout]');
   const host = box?.querySelector<HTMLElement & { graph?: GraphRenderer }>('[data-knowledge-graph]');
   host?.addEventListener('graph:hover', (event) => {
     if (!readout) return;
     const id = (event as CustomEvent<string | null>).detail;
     const node = id ? host.graph?.getNode(id) : null;
-    readout.textContent = node ? `${NODE_KIND_LABELS[node.kind]} · ${node.label}` : '';
+    readout.textContent = node ? `${kinds[node.kind] ?? node.kind} · ${node.label}` : '';
   });
 </script>
 

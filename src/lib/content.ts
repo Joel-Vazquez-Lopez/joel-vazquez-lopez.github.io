@@ -5,6 +5,7 @@
  */
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import { DEFAULT_LANG, localize, useT, type Lang, type UiKey } from '../i18n';
 
 export type EntryCollection = 'publications' | 'research' | 'projects';
 export type Entry = CollectionEntry<EntryCollection>;
@@ -18,15 +19,74 @@ const byDate = (a: Entry, b: Entry) =>
   b.data.order - a.data.order ||
   a.data.title.localeCompare(b.data.title);
 
-export async function getEntries<C extends EntryCollection>(collection: C): Promise<CollectionEntry<C>[]> {
-  const entries = await getCollection(collection, ({ data }) => showDrafts || !data.draft);
-  return (entries as Entry[]).sort(byDate) as CollectionEntry<C>[];
+/** The translation file of an entry (src/content/i18n/<lang>/<collection>/<id>.md), if there is one. */
+export async function getTranslation(entry: Entry, lang: Lang) {
+  if (lang === DEFAULT_LANG) return undefined;
+  return getEntry('translations', `${lang}/${entry.collection}/${entry.id}`);
 }
 
-export async function getProfile(): Promise<Profile> {
+/** The entry with its title, summary, venue and image text in the given language (English when untranslated). */
+export async function localizeEntry<T extends Entry>(entry: T, lang: Lang): Promise<T> {
+  const tr = await getTranslation(entry, lang);
+  if (!tr) return entry;
+  const d = tr.data;
+  const image = entry.data.image && {
+    ...entry.data.image,
+    alt: d.imageAlt ?? entry.data.image.alt,
+    caption: d.imageCaption ?? entry.data.image.caption,
+  };
+  return {
+    ...entry,
+    data: { ...entry.data, title: d.title, summary: d.summary ?? entry.data.summary, venue: d.venue ?? entry.data.venue, image },
+  };
+}
+
+export async function getEntries<C extends EntryCollection>(collection: C, lang: Lang = DEFAULT_LANG): Promise<CollectionEntry<C>[]> {
+  const entries = (await getCollection(collection, ({ data }) => showDrafts || !data.draft)) as Entry[];
+  const local = await Promise.all(entries.map((e) => localizeEntry(e, lang)));
+  return local.sort(byDate) as CollectionEntry<C>[];
+}
+
+/** A book or story with the title, kind, language and summary shown in lists in the given language. */
+export async function localizeWork(work: CollectionEntry<'writing'>, lang: Lang): Promise<CollectionEntry<'writing'>['data']> {
+  if (lang === DEFAULT_LANG) return work.data;
+  const tr = await getEntry('translations', `${lang}/writing/${work.id}`);
+  if (!tr) return work.data;
+  const d = tr.data;
+  return {
+    ...work.data,
+    title: d.title,
+    kind: d.kind ?? work.data.kind,
+    language: d.language ?? work.data.language,
+    summary: d.summary ?? work.data.summary,
+  };
+}
+
+/** Fields that identify rather than describe: never replaced by a translation. */
+const FIXED_TOP = new Set(['name', 'authorNames', 'links']);
+const FIXED_ANY = new Set(['url', 'src', 'date', 'iso', 'email']);
+
+/** Applies translated strings onto the English value at the same place; anything else is kept. */
+function overlay(base: unknown, tr: unknown, top = false): unknown {
+  if (typeof base === 'string') return typeof tr === 'string' && tr.trim() ? tr : base;
+  if (Array.isArray(base)) return Array.isArray(tr) ? base.map((b, i) => overlay(b, tr[i])) : base;
+  if (base && typeof base === 'object' && tr && typeof tr === 'object' && !Array.isArray(tr)) {
+    const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+    for (const [k, v] of Object.entries(out)) {
+      if (FIXED_ANY.has(k) || (top && FIXED_TOP.has(k))) continue;
+      out[k] = overlay(v, (tr as Record<string, unknown>)[k]);
+    }
+    return out;
+  }
+  return base;
+}
+
+export async function getProfile(lang: Lang = DEFAULT_LANG): Promise<Profile> {
   const entry = await getEntry('profile', 'profile');
   if (!entry) throw new Error('[content] src/content/profile.yaml is missing.');
-  return entry.data;
+  if (lang === DEFAULT_LANG) return entry.data;
+  const tr = await getEntry('profileTranslations', `${lang}/profile`);
+  return tr ? (overlay(entry.data, tr.data, true) as Profile) : entry.data;
 }
 
 /** Featured entries for the homepage; falls back to the most recent ones. */
@@ -37,7 +97,7 @@ export function selected<T extends Entry>(entries: T[], count: number): T[] {
 
 /** Whether an entry has a detailed description, and therefore its own page. */
 export const hasPage = (entry: Entry) => Boolean(entry.body?.trim());
-export const entryHref = (entry: Entry) => `/${entry.collection}/${entry.id}`;
+export const entryHref = (entry: Entry, lang: Lang = DEFAULT_LANG) => localize(`/${entry.collection}/${entry.id}`, lang);
 
 // ── Status ───────────────────────────────────────────────────────────────────
 
@@ -57,48 +117,72 @@ export const STATUS: Record<string, { label: string; tone: 'done' | 'firm' | 'op
   archived: { label: 'Archived', tone: 'quiet' },
 };
 
+const STATUS_ES: Record<string, string> = {
+  published: 'Publicado',
+  accepted: 'Aceptado',
+  'under-review': 'En revisión',
+  preprint: 'Preprint',
+  'in-preparation': 'En preparación',
+  ongoing: 'En curso',
+  planned: 'Previsto',
+  complete: 'Terminado',
+  active: 'Activo',
+  maintained: 'Mantenido',
+  prototype: 'Prototipo',
+  coursework: 'Trabajo de curso',
+  archived: 'Archivado',
+};
+
+export const statusLabel = (status: string, lang: Lang = DEFAULT_LANG) =>
+  (lang === 'es' ? STATUS_ES[status] : undefined) ?? STATUS[status]?.label ?? status;
+
+
 /** Publication groups, in display order. */
-export const PUBLICATION_GROUPS = [
-  { key: 'published', title: 'Published', statuses: ['published'] },
-  { key: 'accepted', title: 'Accepted', statuses: ['accepted'] },
-  { key: 'preprints', title: 'Preprints and under review', statuses: ['preprint', 'under-review'] },
-  { key: 'in-preparation', title: 'In preparation', statuses: ['in-preparation'] },
-] as const;
+export const PUBLICATION_GROUPS: ReadonlyArray<{ key: string; title: UiKey; statuses: readonly string[] }> = [
+  { key: 'published', title: 'group.published', statuses: ['published'] },
+  { key: 'accepted', title: 'group.accepted', statuses: ['accepted'] },
+  { key: 'preprints', title: 'group.preprints', statuses: ['preprint', 'under-review'] },
+  { key: 'in-preparation', title: 'group.inPreparation', statuses: ['in-preparation'] },
+];
 
 // ── Links ────────────────────────────────────────────────────────────────────
 
 const LINK_LABELS = {
-  paper: 'Paper',
-  pdf: 'PDF',
-  repository: 'Code',
-  source: 'Source',
-  demo: 'Demo',
-  slides: 'Slides',
-  video: 'Video',
-} as const;
+  paper: 'link.paper',
+  pdf: 'link.pdf',
+  repository: 'link.repository',
+  source: 'link.source',
+  demo: 'link.demo',
+  slides: 'link.slides',
+  video: 'link.video',
+} as const satisfies Record<string, UiKey>;
 
 /** The entry's real links, in a stable order, labelled. Nothing is invented. */
-export function entryLinks(entry: Entry): Array<{ label: string; url: string; external: boolean }> {
+export function entryLinks(entry: Entry, lang: Lang = DEFAULT_LANG): Array<{ label: string; url: string; external: boolean }> {
+  const t = useT(lang);
   const links = entry.data.links;
   const out = (Object.keys(LINK_LABELS) as Array<keyof typeof LINK_LABELS>)
     .filter((key) => links[key])
-    .map((key): { label: string; url: string } => ({ label: LINK_LABELS[key], url: links[key]! }));
+    .map((key): { label: string; url: string } => ({ label: t(LINK_LABELS[key]), url: links[key]! }));
   for (const extra of links.other ?? []) out.push({ label: extra.label, url: extra.url });
   return out.map((l) => ({ ...l, external: /^https?:/.test(l.url) }));
 }
 
 /** The best single destination for an entry without its own page. */
-export function primaryUrl(entry: Entry): string | undefined {
-  if (hasPage(entry)) return entryHref(entry);
+export function primaryUrl(entry: Entry, lang: Lang = DEFAULT_LANG): string | undefined {
+  if (hasPage(entry)) return entryHref(entry, lang);
   const l = entry.data.links;
   return l.paper ?? l.pdf ?? l.demo ?? l.repository ?? l.source;
 }
 
 // ── Dates ────────────────────────────────────────────────────────────────────
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-export const formatDate = (d: { year: number; month?: number } | undefined, withMonth = false) =>
-  !d ? '' : withMonth && d.month ? `${MONTHS[d.month - 1]} ${d.year}` : String(d.year);
+const MONTHS: Record<Lang, string[]> = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+};
+export const formatDate = (d: { year: number; month?: number } | undefined, withMonth = false, lang: Lang = DEFAULT_LANG) =>
+  !d ? '' : withMonth && d.month ? `${MONTHS[lang][d.month - 1]} ${d.year}` : String(d.year);
 
 // ── Media ────────────────────────────────────────────────────────────────────
 

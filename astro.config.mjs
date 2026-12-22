@@ -10,7 +10,13 @@ export default defineConfig({
   trailingSlash: 'ignore',
 
   // sitemap-index.xml for search engines; the 404 page is never listed.
-  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })],
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/404\/?$/.test(page),
+      // English at the root, Spanish under /es: each URL lists its other-language version (hreflang).
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
+    }),
+  ],
 
   // Fonts are downloaded at build time and self-hosted from /_astro.
   // Visitors never make requests to third-party font services.

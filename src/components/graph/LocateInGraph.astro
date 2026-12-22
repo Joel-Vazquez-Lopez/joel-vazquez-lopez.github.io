@@ -7,6 +7,7 @@
  */
 import { graph, graphAvailable, isIllustrative } from '../../data/graph';
 import type { SectionKey } from '../../lib/graph/types';
+import { getLang, localize, useT } from '../../i18n';
 
 type Props = { node: string; section?: never; label?: string } | { section: SectionKey; node?: never; label?: string };
 
@@ -15,8 +16,10 @@ const exists =
   graphAvailable &&
   !isIllustrative &&
   (node ? graph.nodes.some((n) => n.id === node) : graph.nodes.some((n) => n.sections?.includes(section!)));
-const href = node ? `/graph#${node}` : `/graph?section=${section}`;
-const text = label ?? (node ? 'In the network' : 'See this section in the network');
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const href = localize(node ? `/graph#${node}` : `/graph?section=${section}`, lang);
+const text = label ?? (node ? t('network.inNetwork') : t('network.seeSection'));
 ---
 
 {

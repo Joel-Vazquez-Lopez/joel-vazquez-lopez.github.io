@@ -6,6 +6,7 @@ import KnowledgeGraph from '../components/graph/KnowledgeGraph.astro';
 import { site } from '../config/site';
 import { graph, graphAvailable } from '../data/graph';
 import { getProfile } from '../lib/content';
+import { LANG_META, LANGS, getLang, pathIn, useT } from '../i18n';
 import type { Lens } from '../lib/graph/renderer';
 import '../styles/global.css';
 
@@ -25,7 +26,9 @@ interface Props {
   ogType?: 'website' | 'profile' | 'article';
 }
 
-const profile = await getProfile();
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const profile = await getProfile(lang);
 const fallbackDescription =
   profile.tagline ??
   [profile.name, profile.role, profile.affiliations[0]?.name].filter(Boolean).join(', ') +
@@ -40,6 +43,7 @@ const {
 } = Astro.props;
 const pageTitle = title ? `${title} — ${profile.name}` : profile.name;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const alternates = LANGS.map((l) => ({ hreflang: LANG_META[l].hreflang, href: new URL(pathIn(Astro.url, l), Astro.site ?? site.url) }));
 const ogImage = new URL(site.ogImage, Astro.site ?? site.url);
 const showBackdrop = backdrop && graphAvailable;
 
@@ -50,7 +54,7 @@ const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  url: site.url,
+  url: new URL(pathIn(Astro.url, lang), site.url).toString(),
   ...(profile.role ? { jobTitle: profile.role } : {}),
   ...(profile.affiliations.length
     ? { affiliation: profile.affiliations.map((a) => ({ '@type': 'Organization', name: a.name, ...(a.url ? { url: a.url } : {}) })) }
@@ -60,13 +64,15 @@ const person = {
 ---
 
 <!doctype html>
-<html lang={site.locale} data-theme="dark">
+<html lang={LANG_META[lang].htmlLang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={alternates[0]!.href} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <meta name="theme-color" content="#0c0b0a" media="(prefers-color-scheme: dark)" />
@@ -82,13 +88,14 @@ const person = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name} — personal academic website`} />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image:alt" content={`${profile.name} — ${lang === 'es' ? 'sitio web académico personal' : 'personal academic website'}`} />
+    <meta property="og:locale" content={LANG_META[lang].ogLocale} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LANG_META[l].ogLocale} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    {/^\/(es\/?)?$/.test(Astro.url.pathname) && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
     <meta name="generator" content={Astro.generator} />
 
     <!-- Pre-paint theme resolution: stored choice → OS preference → dark. -->
@@ -120,7 +127,7 @@ const person = {
         </div>
       )
     }
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t('skip')}</a>
     <SiteHeader />
     <main id="main" tabindex="-1">
       <slot />

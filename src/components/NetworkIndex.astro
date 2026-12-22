@@ -8,13 +8,15 @@ import { graph, networkNodes } from '../data/graph';
 import { legendItems } from '../lib/graph/prepare';
 import type { SectionKey } from '../lib/graph/types';
 import LocateInGraph from './graph/LocateInGraph.astro';
+import { getLang, localize, useT } from '../i18n';
 
 interface Props {
   section: SectionKey;
   title?: string;
 }
 
-const { section, title = 'From the knowledge network' } = Astro.props;
+const lang = getLang(Astro.url);
+const { section, title = useT(lang)('network.fromNetwork') } = Astro.props;
 const members = networkNodes(section);
 const groups = legendItems(graph)
   .map((cat) => ({
@@ -46,7 +48,7 @@ const headingId = `network-${section}`;
             {group.nodes.map((node) => (
               <li>
                 <div class="entry">
-                  <p class="name">{node.url ? <a href={node.url}>{node.label}</a> : node.label}</p>
+                  <p class="name">{node.url ? <a href={localize(node.url, lang)}>{node.label}</a> : node.label}</p>
                   {node.summary && <p class="summary">{node.summary}</p>}
                 </div>
                 <LocateInGraph node={node.id} />

@@ -3,9 +3,19 @@
  * Light / dark toggle. The initial theme is resolved by the inline script in
  * BaseLayout before first paint; this button only flips and persists it.
  */
+import { getLang, useT } from '../i18n';
+
+const t = useT(getLang(Astro.url));
 ---
 
-<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  aria-label={t('theme.toLight')}
+  data-label-light={t('theme.toLight')}
+  data-label-dark={t('theme.toDark')}
+>
   <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
     <circle cx="10" cy="10" r="6.25" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
     <path class="fill" d="M10 3.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"></path>
@@ -18,7 +28,7 @@
 
   const label = () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    button?.setAttribute('aria-label', `Switch to ${next} theme`);
+    button?.setAttribute('aria-label', (next === 'light' ? button.dataset.labelLight : button.dataset.labelDark) ?? '');
   };
 
   label();

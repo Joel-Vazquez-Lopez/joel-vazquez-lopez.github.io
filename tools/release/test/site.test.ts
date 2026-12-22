@@ -67,7 +67,7 @@ before(() => {
     filter: (src) => !/(^|\/)(node_modules|dist|\.git|\.astro)(\/|$)/.test(path.relative(REPO, src)),
   });
   symlinkSync(path.join(REPO, 'node_modules'), path.join(dir, 'node_modules'), 'dir');
-  for (const c of ['publications', 'research', 'projects']) {
+  for (const c of ['publications', 'research', 'projects', 'i18n']) {
     rmSync(path.join(dir, 'src/content', c), { recursive: true, force: true });
   }
   write('src/content/profile.yaml', PROFILE);
@@ -107,6 +107,19 @@ featured: true`,
     'src/content/projects/tool.md',
     `---\ntitle: "Synthetic Tool"\nstatus: active\nsummary: "A tool."\nlinks: { repository: "https://github.com/example/tool", demo: "https://example.org/demo" }\ntopics: [Synthetic topic]\n---\n`,
   );
+  // A story, and Spanish: a translated profile (which tries, and must fail, to change the name and a link),
+  // one fully translated entry and one with only a translated title; everything else stays in English.
+  write('src/content/writing/story.md', `---\ntitle: "Synthetic Story"\nkind: Story\nlanguage: English\nsummary: "A short story."\n---\nOnce upon a synthetic time.\n`);
+  write('src/content/i18n/es/writing/story.md', `---\ntitle: "Relato sintético"\nkind: Relato\nlanguage: Inglés\n---\n`);
+  write(
+    'src/content/i18n/es/profile.yaml',
+    `name: Nombre Cambiado\nrole: Investigadora sintética\nbio:\n  - Primer párrafo sintético con un [enlace](/research/line-one).\nlinks:\n  github: https://evil.example\n`,
+  );
+  write(
+    'src/content/i18n/es/publications/paper-one.md',
+    `---\ntitle: "Artículo sintético uno"\nsummary: "Resumen del artículo uno."\n---\nDescripción detallada del **artículo uno**.\n`,
+  );
+  write('src/content/i18n/es/research/line-one.md', `---\ntitle: "Línea de investigación sintética"\n---\n`);
   write(
     'src/data/graph/public-graph.json',
     JSON.stringify({
@@ -206,6 +219,46 @@ describe('site build with complete content', () => {
   it('lists approved notes on section pages', () => {
     assert.ok(page('cv/index.html').includes('Approved Education Note'));
     assert.ok(page('cv/index.html').includes('Synthetic degree'));
+  });
+
+  it('publishes a Spanish version of every page under /es', () => {
+    for (const p of ['index.html', 'publications/index.html', 'research/index.html', 'projects/index.html', 'cv/index.html', 'graph/index.html', 'publications/paper-one/index.html', 'research/line-one/index.html', 'writing/story/index.html']) {
+      assert.ok(built(p), p);
+      assert.ok(built(`es/${p}`), `es/${p}`);
+    }
+    const home = page('es/index.html');
+    assert.match(home, /<html lang="es"/);
+    assert.match(page('index.html'), /<html lang="en"/);
+    assert.match(home, /hreflang="en" href="https:\/\/[^"]+\/"/);
+    assert.match(page('publications/index.html'), /hreflang="es" href="https:\/\/[^"]+\/es\/publications"/);
+    assert.match(home, />Publicaciones</, 'Spanish navigation');
+    assert.match(home, /href="\/es\/publications"/, 'links stay in Spanish');
+    assert.match(home, /class="lang" href="\/"/, 'language switch to the English page');
+    assert.match(page('publications/paper-one/index.html'), /class="lang" href="\/es\/publications\/paper-one"/);
+  });
+
+  it('applies translations without changing facts, and falls back to English', () => {
+    const home = page('es/index.html');
+    assert.match(home, /Investigadora sintética/);
+    assert.match(home, /Primer párrafo sintético con un <a href="\/es\/research\/line-one">/);
+    assert.ok(home.includes('Fixture Person') && !home.includes('Nombre Cambiado'), 'the name cannot be translated');
+    assert.ok(home.includes('https://github.com/example') && !home.includes('evil.example'), 'links cannot be translated');
+    assert.match(home, /href="\/es\/writing\/story"[^>]*>Relato sintético</);
+    const paper = page('es/publications/paper-one/index.html');
+    assert.match(paper, /Artículo sintético uno/);
+    assert.match(paper, /Descripción detallada/);
+    assert.ok(!paper.includes('solo está disponible en inglés'));
+    const line = page('es/research/line-one/index.html');
+    assert.match(line, /Línea de investigación sintética/);
+    assert.match(line, /solo está disponible en inglés/);
+    assert.match(line, /Longer research description/);
+    assert.match(page('es/projects/index.html'), /Synthetic Tool/, 'untranslated entries are listed in English');
+    assert.match(page('es/publications/index.html'), />Publicadas</);
+    const story = page('es/writing/story/index.html');
+    assert.match(story, /Relato sintético/);
+    assert.match(story, /su idioma original, el inglés/);
+    assert.match(story, /Once upon a synthetic time/);
+    assert.match(page('sitemap-0.xml'), /hreflang="es"/);
   });
 
   it('has no broken internal links or anchors', () => {
