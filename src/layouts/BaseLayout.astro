@@ -7,6 +7,7 @@ import { site } from '../config/site';
 import { graph, graphAvailable } from '../data/graph';
 import { getProfile } from '../lib/content';
 import { LANG_META, LANGS, getLang, pathIn, useT } from '../i18n';
+import { isAvailable } from '../lib/navigation';
 import type { Lens } from '../lib/graph/renderer';
 import '../styles/global.css';
 
@@ -79,6 +80,7 @@ const person = {
     <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {isAvailable('articles') && <link rel="alternate" type="application/rss+xml" title="Articles" href="/rss.xml" />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={pageTitle} />

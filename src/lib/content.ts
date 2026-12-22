@@ -7,7 +7,7 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { DEFAULT_LANG, localize, useT, type Lang, type UiKey } from '../i18n';
 
-export type EntryCollection = 'publications' | 'research' | 'projects';
+export type EntryCollection = 'publications' | 'research' | 'projects' | 'articles';
 export type Entry = CollectionEntry<EntryCollection>;
 export type Profile = CollectionEntry<'profile'>['data'];
 
@@ -115,6 +115,8 @@ export const STATUS: Record<string, { label: string; tone: 'done' | 'firm' | 'op
   prototype: { label: 'Prototype', tone: 'open' },
   coursework: { label: 'Coursework', tone: 'quiet' },
   archived: { label: 'Archived', tone: 'quiet' },
+  essay: { label: 'Essay', tone: 'quiet' },
+  note: { label: 'Note', tone: 'quiet' },
 };
 
 const STATUS_ES: Record<string, string> = {
@@ -131,11 +133,20 @@ const STATUS_ES: Record<string, string> = {
   prototype: 'Prototipo',
   coursework: 'Trabajo de curso',
   archived: 'Archivado',
+  essay: 'Ensayo',
+  note: 'Nota',
 };
 
 export const statusLabel = (status: string, lang: Lang = DEFAULT_LANG) =>
   (lang === 'es' ? STATUS_ES[status] : undefined) ?? STATUS[status]?.label ?? status;
 
+
+/** Estimated reading time of a text, in whole minutes (at least 1). */
+export const readingMinutes = (body: string | undefined) =>
+  Math.max(1, Math.round((body ?? '').split(/\s+/).filter(Boolean).length / 230));
+
+/** The language an entry was written in (articles may be in Spanish; everything else is English). */
+export const sourceLang = (entry: Entry): Lang => ('lang' in entry.data ? (entry.data.lang as Lang) : DEFAULT_LANG);
 
 /** Publication groups, in display order. */
 export const PUBLICATION_GROUPS: ReadonlyArray<{ key: string; title: UiKey; statuses: readonly string[] }> = [

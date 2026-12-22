@@ -122,7 +122,7 @@ const allowedEmails = new Set([profile.links?.email?.toLowerCase()].filter(Boole
 
 /** Titles of draft entries: they must not appear anywhere in the build. */
 const drafts: string[] = [];
-for (const dir of ['publications', 'research', 'projects']) {
+for (const dir of ['publications', 'research', 'projects', 'articles']) {
   for (const file of walk(join(repo, 'src/content', dir))) {
     if (!file.endsWith('.md') || basename(file).startsWith('_')) continue;
     const fm = /^---\n([\s\S]*?)\n---/.exec(readFileSync(file, 'utf8'));

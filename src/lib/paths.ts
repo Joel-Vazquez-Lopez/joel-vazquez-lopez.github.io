@@ -10,7 +10,7 @@ import { getEntries, hasPage, type Entry } from './content';
 import { isAvailable } from './navigation';
 
 export const collectionPaths = (() =>
-  (['publications', 'research', 'projects'] as const)
+  (['publications', 'research', 'projects', 'articles'] as const)
     .filter((collection) => isAvailable(collection))
     .map((collection) => ({ params: { collection } }))) satisfies GetStaticPaths;
 
@@ -19,6 +19,7 @@ export const entryPaths = (async () => {
     ...(await getEntries('publications')),
     ...(await getEntries('research')),
     ...(await getEntries('projects')),
+    ...(await getEntries('articles')),
   ];
   return all.filter(hasPage).map((entry) => ({ params: { collection: entry.collection, slug: entry.id }, props: { entry } }));
 }) satisfies GetStaticPaths;

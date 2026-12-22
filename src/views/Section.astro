@@ -1,6 +1,6 @@
 ---
 /**
- * /publications, /research and /projects (and their /es versions). A page is only generated when its
+ * /publications, /research, /projects and /articles (and their /es versions). A page is only generated when its
  * section has something published (see src/lib/navigation.ts).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -37,6 +37,14 @@ if (collection === 'publications') {
       entries: entries.filter((e) => e.data.status === status),
     })),
   ];
+} else if (collection === 'articles') {
+  // Articles by year, newest first.
+  const years = [...new Set(entries.map((e) => e.data.date?.year))].sort((a, b) => (b ?? 0) - (a ?? 0));
+  groups = years.map((year) => ({
+    key: `y${year}`,
+    title: String(year),
+    entries: entries.filter((e) => e.data.date?.year === year),
+  }));
 } else {
   const PROJECT_GROUPS = [
     { key: 'active', title: t('group.active'), statuses: ['active', 'maintained'] },
@@ -53,12 +61,18 @@ if (collection === 'publications') {
 groups = groups.filter((g) => g.entries.length > 0);
 // A single group needs no sub-heading.
 const titled = groups.length > 1;
+const lensSection = collection === 'articles' ? 'knowledge' : collection;
 ---
 
-<BaseLayout title={section.title} description={section.description} lens={{ section: collection }}>
+<BaseLayout title={section.title} description={section.description} lens={{ section: lensSection }}>
   <div class="container page">
     <PageIntro title={section.title}>
       <p>{section.description}</p>
+      {collection === 'articles' && (
+        <p class="feed label">
+          <a href="/rss.xml">{t('rss')}</a>
+        </p>
+      )}
     </PageIntro>
 
     {
@@ -96,7 +110,7 @@ const titled = groups.length > 1;
       ))
     }
 
-    <NetworkIndex section={collection} />
+    <NetworkIndex section={lensSection} />
   </div>
 </BaseLayout>
 

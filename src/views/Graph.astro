@@ -321,7 +321,7 @@ const connections = (id: string) =>
   const LANG = document.querySelector('[data-ui-lang]')?.textContent ?? 'en';
   /** Site pages in the page's language: /projects/x → /es/projects/x on the Spanish site. */
   const local = (url: string) =>
-    LANG !== 'en' && /^\/(?:research|publications|projects|writing|cv|graph)(?:[/?#]|$)/.test(url) ? `/${LANG}${url}` : url;
+    LANG !== 'en' && /^\/(?:research|publications|projects|articles|writing|cv|graph)(?:[/?#]|$)/.test(url) ? `/${LANG}${url}` : url;
 
   // ── Colour dots for category chips and the index (theme-aware via the renderer).
   const paintDots = () => {

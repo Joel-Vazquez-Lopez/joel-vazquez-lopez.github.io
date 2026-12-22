@@ -45,6 +45,7 @@ const ENTRY_NODE: Record<Entry['collection'], { prefix: string; kind: NodeKind; 
   publications: { prefix: 'publication', kind: 'publication', sections: ['publications', 'research'] },
   research: { prefix: 'research', kind: 'project', sections: ['research'] },
   projects: { prefix: 'software', kind: 'repository', sections: ['projects'] },
+  articles: { prefix: 'article', kind: 'note', sections: ['knowledge'] },
 };
 
 const STATUS_MAP: Record<string, NodeStatus | undefined> = {
@@ -69,6 +70,7 @@ const LISTING_LABEL: Record<Entry['collection'], string> = {
   publications: 'On the Publications page',
   research: 'On the Research page',
   projects: 'On the Projects page',
+  articles: 'On the Articles page',
 };
 
 /** Typed resource links of a content entry, internal page first. */
@@ -103,6 +105,7 @@ async function compose(): Promise<GraphDataset> {
     ...(await getEntries('publications')),
     ...(await getEntries('research')),
     ...(await getEntries('projects')),
+    ...(await getEntries('articles')),
   ];
 
   for (const entry of entries) {

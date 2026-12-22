@@ -21,7 +21,7 @@ export const getLang = (url: URL): Lang => (/^\/es(\/|$)/.test(url.pathname) ? '
 export const stripLang = (pathname: string): string => pathname.replace(/^\/es(?=\/|$)/, '') || '/';
 
 /** Site pages that exist in both languages (files, feeds and assets do not). */
-const PAGE = /^\/(?:$|research|publications|projects|writing|cv|graph)(?:[/?#]|$)/;
+const PAGE = /^\/(?:$|research|publications|projects|articles|writing|cv|graph)(?:[/?#]|$)/;
 
 /** A site-relative page path in the given language; anything else is returned unchanged. */
 export function localize(path: string, lang: Lang): string {
@@ -70,12 +70,17 @@ const en = {
   'writing.crumb': 'Writing',
   'writing.contents': 'Contents',
   'writing.originalLanguage': '',
-  'onlyEnglish': '',
   'home.now': 'Now',
   'home.heroGraph':
     'An animated map of the research, projects and ideas on this site. Open the network explorer for an accessible, searchable version.',
   'home.skills': 'Skills, courses and certificates',
   'home.skillsMore': 'Details in the CV',
+  'home.articles': 'Latest articles',
+  'home.allArticles': 'All articles',
+  'minRead': 'min read',
+  'rss': 'RSS feed',
+  'onlyIn.en': '',
+  'onlyIn.es': 'This article is only available in Spanish.',
   'home.interests': 'Research interests',
   'home.current': 'Current research',
   'home.allResearch': 'All research',
@@ -168,12 +173,17 @@ const es: Record<UiKey, string> = {
   'writing.crumb': 'Textos',
   'writing.contents': 'Índice',
   'writing.originalLanguage': 'Este texto se publica en su idioma original, el inglés.',
-  'onlyEnglish': 'Este texto solo está disponible en inglés.',
   'home.now': 'Ahora',
   'home.heroGraph':
     'Un mapa animado de la investigación, los proyectos y las ideas de este sitio. Abre el explorador de la red para una versión accesible y con búsqueda.',
   'home.skills': 'Competencias, asignaturas y certificados',
   'home.skillsMore': 'Más detalles en el CV',
+  'home.articles': 'Últimos artículos',
+  'home.allArticles': 'Todos los artículos',
+  'minRead': 'min de lectura',
+  'rss': 'Canal RSS',
+  'onlyIn.en': 'Este texto solo está disponible en inglés.',
+  'onlyIn.es': '',
   'home.interests': 'Intereses de investigación',
   'home.current': 'Investigación actual',
   'home.allResearch': 'Toda la investigación',

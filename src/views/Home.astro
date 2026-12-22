@@ -23,10 +23,11 @@ const t = useT(lang);
 /** Profile text: inline Markdown, with links to site pages kept in the page's language. */
 const md = (text: string) => localizeLinks(inline(text), lang);
 const profile = await getProfile(lang);
-const [publications, research, projects] = await Promise.all([
+const [publications, research, projects, articles] = await Promise.all([
   getEntries('publications', lang),
   getEntries('research', lang),
   getEntries('projects', lang),
+  getEntries('articles', lang),
 ]);
 
 const works = (await getCollection('writing')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
@@ -44,6 +45,7 @@ const shown = {
   interests: profile.interests.length > 0,
   current: ongoing.length > 0,
   news: profile.news.length > 0,
+  articles: articles.length > 0,
   publications: selectedPublications.length > 0,
   projects: selectedProjects.length > 0,
   teaching: profile.teaching.length > 0,
@@ -192,6 +194,25 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
               </li>
             ))}
           </ul>
+        </HomeSection>
+      )
+    }
+
+    {
+      shown.articles && (
+        <HomeSection
+          id="articles"
+          index={n('articles')}
+          title={t('home.articles')}
+          more={{ href: localize('/articles', lang), label: `${t('home.allArticles')} (${articles.length})` }}
+        >
+          <ol class="entries">
+            {articles.slice(0, 3).map((entry) => (
+              <li>
+                <EntryItem entry={entry} compact />
+              </li>
+            ))}
+          </ol>
         </HomeSection>
       )
     }

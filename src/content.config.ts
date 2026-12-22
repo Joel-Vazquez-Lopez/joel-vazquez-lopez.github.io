@@ -6,6 +6,7 @@
  *   src/content/research/*.md        ongoing and past research lines
  *   src/content/projects/*.md        software, code and tools
  *   src/content/writing/*.md         books and stories (full text), read at /writing/<name>
+ *   src/content/articles/*.md        your articles: opinion pieces, essays and notes, at /articles/<name>
  *   src/content/media/               portrait, figures and project images (referenced by file name)
  *   public/papers/, public/cv.pdf    PDFs, linked as /papers/name.pdf and /cv.pdf
  *
@@ -220,6 +221,20 @@ const writing = defineCollection({
   }),
 });
 
+/** Articles: opinion pieces, essays and shorter notes, written by you (template: articles/_template.md). */
+const articles = defineCollection({
+  loader: markdown('articles'),
+  schema: z.object({
+    ...entryFields,
+    /** Articles are dated: lists and the feed are ordered by it. */
+    date,
+    /** essay: a longer, finished piece; note: a short idea or observation. */
+    status: z.enum(['essay', 'note']).default('essay'),
+    /** The language you wrote it in. A translation can be added in src/content/i18n. */
+    lang: z.enum(['en', 'es']).default('en'),
+  }),
+});
+
 /**
  * Spanish translations (served under /es). Each file mirrors an English one:
  *   src/content/i18n/es/profile.yaml             the text fields of profile.yaml to translate
@@ -229,7 +244,7 @@ const writing = defineCollection({
  * kind, language and summary shown in lists are translated.
  */
 const translations = defineCollection({
-  loader: glob({ pattern: ['*/{publications,research,projects,writing}/*.md', '!**/_*.md'], base: './src/content/i18n' }),
+  loader: glob({ pattern: ['*/{publications,research,projects,articles,writing}/*.md', '!**/_*.md'], base: './src/content/i18n' }),
   schema: z.object({
     title: z.string().trim().min(1),
     summary: z.string().trim().optional(),
@@ -248,4 +263,4 @@ const profileTranslations = defineCollection({
   schema: z.record(z.string(), z.unknown()),
 });
 
-export const collections = { profile, publications, research, projects, writing, translations, profileTranslations };
+export const collections = { profile, publications, research, projects, articles, writing, translations, profileTranslations };

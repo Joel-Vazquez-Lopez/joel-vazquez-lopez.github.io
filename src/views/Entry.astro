@@ -7,7 +7,7 @@ import Authors from '../components/entries/Authors.astro';
 import EntryLinks from '../components/entries/EntryLinks.astro';
 import StatusBadge from '../components/entries/StatusBadge.astro';
 import { localSection, sectionById } from '../config/sections';
-import { formatDate, getTranslation, localizeEntry, resolveMedia, type Entry } from '../lib/content';
+import { formatDate, getTranslation, localizeEntry, readingMinutes, resolveMedia, sourceLang, type Entry } from '../lib/content';
 import { getLang, useT } from '../i18n';
 
 
@@ -24,12 +24,18 @@ const section = localSection(sectionById(entry.collection), lang);
 const translation = await getTranslation(source, lang);
 const translatedBody = Boolean(translation?.body?.trim());
 const { Content } = await render(translatedBody ? translation! : source);
-const untranslated = lang !== 'en' && !translatedBody;
+const written = sourceLang(source);
+const untranslated = lang !== written && !translatedBody;
+const isArticle = entry.collection === 'articles';
 const image = data.image ? { ...data.image, meta: resolveMedia(data.image.src) } : undefined;
-const meta = [data.venue, formatDate(data.date, true, lang)]
+const meta = [
+  data.venue,
+  formatDate(data.date, true, lang),
+  isArticle && `${readingMinutes(translatedBody ? translation!.body : source.body)} ${t('minRead')}`,
+]
   .filter(Boolean)
   .join(' · ');
-const lens = { section: entry.collection } as const;
+const lens = { section: isArticle ? 'knowledge' : entry.collection } as const;
 ---
 
 <BaseLayout title={data.title} description={data.summary} lens={lens} ogType="article">
@@ -59,8 +65,8 @@ const lens = { section: entry.collection } as const;
       )
     }
 
-    <div class="prose" lang={untranslated ? 'en' : undefined}>
-      {untranslated && <p class="untranslated label" lang={lang}>{t('onlyEnglish')}</p>}
+    <div class="prose" lang={untranslated ? written : undefined}>
+      {untranslated && <p class="untranslated label" lang={lang}>{t(written === 'es' ? 'onlyIn.es' : 'onlyIn.en')}</p>}
       <Content />
     </div>
 

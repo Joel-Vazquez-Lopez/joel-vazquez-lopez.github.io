@@ -6,7 +6,7 @@
 import type { SectionKey } from '../lib/graph/types';
 import { DEFAULT_LANG, localize, type Lang } from '../i18n';
 
-export type SectionId = 'research' | 'publications' | 'projects' | 'graph' | 'cv';
+export type SectionId = 'research' | 'publications' | 'projects' | 'articles' | 'graph' | 'cv';
 
 export interface SectionDef {
   id: SectionId;
@@ -48,6 +48,19 @@ export const sections: SectionDef[] = [
     title: 'Projects & code',
     description: 'Software, tools and repositories.',
     es: { label: 'Proyectos', title: 'Proyectos y código', description: 'Software, herramientas y repositorios.' },
+  },
+  {
+    id: 'articles',
+    label: 'Articles',
+    href: '/articles',
+    lens: { section: 'knowledge' },
+    title: 'Articles',
+    description: 'My own views on AI, language, research and other things: essays and shorter notes.',
+    es: {
+      label: 'Artículos',
+      title: 'Artículos',
+      description: 'Mis opiniones sobre la IA, el lenguaje, la investigación y otras cosas: ensayos y notas más breves.',
+    },
   },
   {
     id: 'cv',

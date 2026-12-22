@@ -67,7 +67,7 @@ before(() => {
     filter: (src) => !/(^|\/)(node_modules|dist|\.git|\.astro)(\/|$)/.test(path.relative(REPO, src)),
   });
   symlinkSync(path.join(REPO, 'node_modules'), path.join(dir, 'node_modules'), 'dir');
-  for (const c of ['publications', 'research', 'projects', 'i18n']) {
+  for (const c of ['publications', 'research', 'projects', 'articles', 'i18n']) {
     rmSync(path.join(dir, 'src/content', c), { recursive: true, force: true });
   }
   write('src/content/profile.yaml', PROFILE);
@@ -107,6 +107,13 @@ featured: true`,
     'src/content/projects/tool.md',
     `---\ntitle: "Synthetic Tool"\nstatus: active\nsummary: "A tool."\nlinks: { repository: "https://github.com/example/tool", demo: "https://example.org/demo" }\ntopics: [Synthetic topic]\n---\n`,
   );
+  // Articles: one English essay, one note written in Spanish, and a draft that must never appear.
+  write(
+    'src/content/articles/essay-one.md',
+    `---\ntitle: "Synthetic Essay"\ndate: 2026-11-03\nsummary: "An essay & its summary."\ntopics: [Shared idea]\n---\n${'word '.repeat(700)}\n`,
+  );
+  write('src/content/articles/nota-uno.md', `---\ntitle: "Nota sintética"\ndate: 2025-02-01\nstatus: note\nlang: es\n---\nUna nota breve.\n`);
+  write('src/content/articles/draft-essay.md', `---\ntitle: "Unfinished Draft Essay"\ndate: 2026-12-01\ndraft: true\n---\nSecret.\n`);
   // A story, and Spanish: a translated profile (which tries, and must fail, to change the name and a link),
   // one fully translated entry and one with only a translated title; everything else stays in English.
   write('src/content/writing/story.md', `---\ntitle: "Synthetic Story"\nkind: Story\nlanguage: English\nsummary: "A short story."\n---\nOnce upon a synthetic time.\n`);
@@ -219,6 +226,29 @@ describe('site build with complete content', () => {
   it('lists approved notes on section pages', () => {
     assert.ok(page('cv/index.html').includes('Approved Education Note'));
     assert.ok(page('cv/index.html').includes('Synthetic degree'));
+  });
+
+  it('publishes articles by year, with reading time and a feed, never drafts', () => {
+    const list = page('articles/index.html');
+    assert.match(list, /id="y2026"/);
+    assert.match(list, /id="y2025"/);
+    assert.ok(list.indexOf('>Synthetic Essay<') < list.indexOf('>Nota sintética<'), 'newest first');
+    assert.match(list, />Note</);
+    assert.match(page('articles/essay-one/index.html'), /3 min read/);
+    assert.match(page('index.html'), /id="articles"/);
+    assert.match(page('index.html'), /href="\/articles"/, 'in the navigation');
+    const rss = page('rss.xml');
+    assert.match(rss, /<link>https:\/\/[^<]+\/articles\/essay-one<\/link>/);
+    assert.match(rss, /<link>https:\/\/[^<]+\/es\/articles\/nota-uno<\/link>/, 'Spanish articles link to the Spanish page');
+    assert.ok(rss.includes('An essay &amp; its summary.'));
+    for (const p of ['articles/index.html', 'es/articles/index.html', 'index.html', 'rss.xml']) {
+      assert.ok(!page(p).includes('Unfinished Draft Essay'), `draft article leaked into ${p}`);
+    }
+    assert.ok(!built('articles/draft-essay/index.html'));
+    // An article written in Spanish: no note on the Spanish page, a note on the English one.
+    assert.match(page('articles/nota-uno/index.html'), /only available in Spanish/);
+    assert.ok(!page('es/articles/nota-uno/index.html').includes('only available'));
+    assert.match(page('es/articles/index.html'), />Artículos</);
   });
 
   it('publishes a Spanish version of every page under /es', () => {
