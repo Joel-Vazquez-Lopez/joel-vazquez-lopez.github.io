@@ -11,6 +11,7 @@ links:
   paper: https://aclanthology.org/2026.groundlm-1.33/
   pdf: https://aclanthology.org/2026.groundlm-1.33.pdf
   repository: https://github.com/Joel-Vazquez-Lopez/TACER-Adaptive-RAG
+  video: https://www.youtube.com/watch?v=qQWO5Ujnj2g
   other:
     - label: DOI
       url: https://doi.org/10.18653/2026.groundlm-1.33

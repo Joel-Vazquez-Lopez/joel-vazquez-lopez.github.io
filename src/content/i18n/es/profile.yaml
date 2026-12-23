@@ -52,12 +52,23 @@ currentWork:
       de lenguaje abierto.
   - text: >-
       Publicando en YouTube explicaciones breves y visuales de aprendizaje automático. Ya están disponibles los
-      tres primeros episodios, sobre git, GitHub y los cuadernos de Jupyter.
+      episodios de preparación, sobre git, GitHub y los cuadernos, *What Is Machine Learning* y cuatro vídeos
+      sobre tareas de aprendizaje automático.
   - text: >-
       Preparando mi trabajo de fin de máster sobre el post-entrenamiento de grandes modelos de lenguaje, que
       empieza en 2027.
 
 news:
+  - text: >-
+      Ya está en YouTube un [vídeo de diez minutos](https://www.youtube.com/watch?v=qQWO5Ujnj2g) que explica
+      mi artículo *Safe Adaptive Context and TACER*.
+  - text: >-
+      Ya están disponibles cinco episodios nuevos de la serie:
+      [What Is Machine Learning](https://www.youtube.com/watch?v=WUfawH9kCbQ) y, después,
+      [clasificación](https://www.youtube.com/watch?v=XCQvBIcIdCc),
+      [regresión](https://www.youtube.com/watch?v=cfn1jjn93-s),
+      [similitud y agrupamiento](https://www.youtube.com/watch?v=c9lyFpAPwWw) y
+      [árboles de decisión](https://www.youtube.com/watch?v=3HFrdh1TbEs).
   - text: >-
       Ya están disponibles los episodios 0.5 y 0.9 de la serie:
       [Everyday Git Commands](https://www.youtube.com/watch?v=32Ctzy1inVU) y

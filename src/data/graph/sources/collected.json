@@ -245,6 +245,42 @@
     },
     "videos": [
       {
+        "id": "qQWO5Ujnj2g",
+        "title": "How Much Evidence Does RAG Really Need? Safe Adaptive Context and TACER (GroundLM 2026)",
+        "published": "2026-12-23",
+        "url": "https://www.youtube.com/watch?v=qQWO5Ujnj2g"
+      },
+      {
+        "id": "3HFrdh1TbEs",
+        "title": "How a Decision Tree Picks Its First Question | Episode 2.4",
+        "published": "2026-12-23",
+        "url": "https://www.youtube.com/watch?v=3HFrdh1TbEs"
+      },
+      {
+        "id": "c9lyFpAPwWw",
+        "title": "Why a Computer Thinks Harry Potter Is Like The Martian | Episode 2.3",
+        "published": "2026-12-23",
+        "url": "https://www.youtube.com/watch?v=c9lyFpAPwWw"
+      },
+      {
+        "id": "cfn1jjn93-s",
+        "title": "Predicting a Number: Regression Explained | Episode 2.2",
+        "published": "2026-12-23",
+        "url": "https://www.youtube.com/watch?v=cfn1jjn93-s"
+      },
+      {
+        "id": "XCQvBIcIdCc",
+        "title": "Your First Classifier: How a Computer Sorts Messages | Episode 2.1",
+        "published": "2026-12-23",
+        "url": "https://www.youtube.com/watch?v=XCQvBIcIdCc"
+      },
+      {
+        "id": "WUfawH9kCbQ",
+        "title": "What Is Machine Learning | Episode 1",
+        "published": "2026-12-23",
+        "url": "https://www.youtube.com/watch?v=WUfawH9kCbQ"
+      },
+      {
         "id": "y9YDu2IWlXc",
         "title": "Jupyter Notebooks | Episode 0.9",
         "published": "2026-12-19",

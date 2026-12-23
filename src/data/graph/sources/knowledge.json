@@ -498,7 +498,8 @@
    "description": "Methods, models and benchmarks used by the TACER paper and AuditGate, as stated in their public repositories.",
    "basis": [
     "https://github.com/Joel-Vazquez-Lopez/TACER-Adaptive-RAG",
-    "https://github.com/Joel-Vazquez-Lopez/auditgate"
+    "https://github.com/Joel-Vazquez-Lopez/auditgate",
+    "https://www.youtube.com/watch?v=qQWO5Ujnj2g"
    ],
    "nodes": [
     {
@@ -788,6 +789,12 @@
      "source": "bench-scifact",
      "target": "topic-claim-verification",
      "relation": "related-to"
+    },
+    {
+     "source": "publication-tacer-groundlm-2026",
+     "target": "video-qqwo5ujnj2g",
+     "relation": "published-as",
+     "label": "video explainer"
     }
    ]
   },
@@ -1861,7 +1868,12 @@
     "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology",
     "https://www.youtube.com/watch?v=OGY4ru4S_bE",
     "https://www.youtube.com/watch?v=32Ctzy1inVU",
-    "https://www.youtube.com/watch?v=y9YDu2IWlXc"
+    "https://www.youtube.com/watch?v=y9YDu2IWlXc",
+    "https://www.youtube.com/watch?v=3HFrdh1TbEs",
+    "https://www.youtube.com/watch?v=c9lyFpAPwWw",
+    "https://www.youtube.com/watch?v=cfn1jjn93-s",
+    "https://www.youtube.com/watch?v=XCQvBIcIdCc",
+    "https://www.youtube.com/watch?v=WUfawH9kCbQ"
    ],
    "nodes": [
     {
@@ -1994,12 +2006,17 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=WUfawH9kCbQ",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
        "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/01_what_is_machine_learning/video_1_what_is_machine_learning.md",
        "label": "Topics"
       }
      ],
-     "statusLabel": "Topics"
+     "statusLabel": "Video and topics"
     },
     {
      "id": "lesson-classification",
@@ -2014,6 +2031,11 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=XCQvBIcIdCc",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
        "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_1_classification.md",
        "label": "Topics"
@@ -2024,7 +2046,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Topics and notebook"
+     "statusLabel": "Video, topics and notebook"
     },
     {
      "id": "lesson-regression",
@@ -2039,6 +2061,11 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=cfn1jjn93-s",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
        "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_2_regression.md",
        "label": "Topics"
@@ -2049,7 +2076,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Topics and notebook"
+     "statusLabel": "Video, topics and notebook"
     },
     {
      "id": "lesson-similarity-clustering",
@@ -2064,6 +2091,11 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=c9lyFpAPwWw",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
        "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_3_similarity_and_clustering.md",
        "label": "Topics"
@@ -2074,7 +2106,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Topics and notebook"
+     "statusLabel": "Video, topics and notebook"
     },
     {
      "id": "lesson-decision-trees",
@@ -2089,6 +2121,11 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=3HFrdh1TbEs",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
        "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_4_decision_trees.md",
        "label": "Topics"
@@ -2099,7 +2136,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Topics and notebook"
+     "statusLabel": "Video, topics and notebook"
     },
     {
      "id": "lesson-generation",
@@ -2537,6 +2574,66 @@
     },
     {
      "source": "video-y9ydu2iwlxc",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-decision-trees",
+     "target": "video-3hfrdh1tbes",
+     "relation": "published-as",
+     "label": "episode 2.4"
+    },
+    {
+     "source": "video-3hfrdh1tbes",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-similarity-clustering",
+     "target": "video-c9lyfpapwww",
+     "relation": "published-as",
+     "label": "episode 2.3"
+    },
+    {
+     "source": "video-c9lyfpapwww",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-regression",
+     "target": "video-cfn1jjn93-s",
+     "relation": "published-as",
+     "label": "episode 2.2"
+    },
+    {
+     "source": "video-cfn1jjn93-s",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-classification",
+     "target": "video-xcqvbicidcc",
+     "relation": "published-as",
+     "label": "episode 2.1"
+    },
+    {
+     "source": "video-xcqvbicidcc",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-what-is-ml",
+     "target": "video-wufawh9kcbq",
+     "relation": "published-as",
+     "label": "episode 1"
+    },
+    {
+     "source": "video-wufawh9kcbq",
      "target": "resource-ml-for-language-technology",
      "relation": "related-to",
      "label": "part of"

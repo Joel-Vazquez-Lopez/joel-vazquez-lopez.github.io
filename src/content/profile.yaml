@@ -63,14 +63,26 @@ currentWork:
       on it.
     url: /research/galician-retranca-benchmark
   - text: >-
-      Publishing short, visual machine-learning explainers on YouTube. The first three episodes, on git, GitHub
-      and Jupyter notebooks, are out.
+      Publishing short, visual machine-learning explainers on YouTube. Out so far: the setup episodes on git,
+      GitHub and notebooks, then *What Is Machine Learning* and four videos on ML tasks.
     url: https://www.youtube.com/@joelvazquez-AI
   - text: >-
       Preparing my master's thesis on LLM post-training, starting in 2027.
     url: /research
 
 news:
+  - date: 2026-12
+    text: >-
+      A ten-minute [video explainer](https://www.youtube.com/watch?v=qQWO5Ujnj2g) of my paper
+      *Safe Adaptive Context and TACER* is out on YouTube.
+  - date: 2026-12
+    text: >-
+      Five new episodes of the series are out:
+      [What Is Machine Learning](https://www.youtube.com/watch?v=WUfawH9kCbQ), then
+      [classification](https://www.youtube.com/watch?v=XCQvBIcIdCc),
+      [regression](https://www.youtube.com/watch?v=cfn1jjn93-s),
+      [similarity and clustering](https://www.youtube.com/watch?v=c9lyFpAPwWw) and
+      [decision trees](https://www.youtube.com/watch?v=3HFrdh1TbEs).
   - date: 2026-12
     text: >-
       Episodes 0.5 and 0.9 of the series are out:
