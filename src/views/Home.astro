@@ -306,7 +306,11 @@ const n = (key: keyof typeof shown) => order.indexOf(key) + 1;
               <ul>
                 {profile.certificates.map((c) => (
                   <li>
-                    <span class="cert-title">{c.title}</span>
+                    {c.links?.[0]?.url ? (
+                      <a class="cert-title" href={c.links[0].url} rel="noopener">{c.title}</a>
+                    ) : (
+                      <span class="cert-title">{c.title}</span>
+                    )}
                     <span class="cert-meta">{[c.organisation, c.start].filter(Boolean).join(' · ')}</span>
                   </li>
                 ))}
