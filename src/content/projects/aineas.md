@@ -10,7 +10,7 @@ links:
   demo: /aineas/
   other:
     - label: "Release notes"
-      url: https://github.com/Joel-Vazquez-Lopez/aineas/releases/tag/v1.0.0-beta.1
+      url: https://github.com/Joel-Vazquez-Lopez/aineas/releases/tag/v1.0.0-beta.2
     - label: "Literature notebook"
       url: https://github.com/Joel-Vazquez-Lopez/aineas/blob/main/aineas_prototype.ipynb
 topics: ["Recommender systems", "Semantic search"]
