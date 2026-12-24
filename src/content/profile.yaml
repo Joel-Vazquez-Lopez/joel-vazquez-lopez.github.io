@@ -166,10 +166,33 @@ coursework:
 
 # Sources: Coursera completion e-mails; Erasmus+ BIP certificate (University of Vigo).
 certificates:
+  - title: "MLOps Platforms: Amazon SageMaker and Azure ML"
+    organisation: Duke University · Coursera
+    links:
+      - label: View certificate
+        url: https://www.coursera.org/account/accomplishments/records/OKJ42VF41STW
+  - title: "DevOps, DataOps, MLOps"
+    organisation: Duke University · Coursera
+    links:
+      - label: View certificate
+        url: https://www.coursera.org/account/accomplishments/records/E20F7WNB5TPZ
+  - title: "Python Essentials for MLOps"
+    organisation: Duke University · Coursera
+    links:
+      - label: View certificate
+        url: https://www.coursera.org/account/accomplishments/records/FOZOZRDKXG9I
+  - title: "SQL for Data Science"
+    organisation: University of California, Davis · Coursera
+    links:
+      - label: View certificate
+        url: https://www.coursera.org/account/accomplishments/records/SHA8BA4ZSW4B
   - title: "Develop Generative AI Applications: Get Started"
     organisation: IBM · Coursera
     start: May 2026
     details: Course certificate and IBM digital badge.
+    links:
+      - label: View certificate
+        url: https://www.coursera.org/account/accomplishments/records/SWYXLV87E3BZ
   - title: "Multilingualism: An Integrative Approach (Erasmus+ BIP)"
     organisation: University of Vigo, Leiden University and University of Minho
     start: Jun 2025
@@ -178,12 +201,21 @@ certificates:
     organisation: IBM · Coursera
     start: Feb 2025
     details: Course certificate and IBM digital badge (Data Analytics Essentials).
+    links:
+      - label: View certificate
+        url: https://www.coursera.org/account/accomplishments/records/ADV2TX3YRUXW
   - title: Using Python to Access Web Data
     organisation: University of Michigan · Coursera
     start: Dec 2024
+    links:
+      - label: View certificate
+        url: https://www.coursera.org/account/accomplishments/records/I8MSMGPBDT9Q
   - title: Machine Learning for All
     organisation: University of London · Coursera
     start: Nov 2024
+    links:
+      - label: View certificate
+        url: https://www.coursera.org/account/accomplishments/records/SB0CDNDY5T25
   - title: Python Data Structures
     organisation: University of Michigan · Coursera
     start: Oct 2024
