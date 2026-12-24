@@ -27,8 +27,8 @@
       "name": "aineas",
       "url": "https://github.com/Joel-Vazquez-Lopez/aineas",
       "created": "2026-04-04",
-      "pushed": "2026-04-09",
-      "description": "AIneas — a multilingual semantic recommender system for discovering literature across cultures using transformer embeddings.",
+      "pushed": "2026-12-24",
+      "description": "Context-aware recommendations for music, books and films. Browser-local feedback, explainable rankings and optional neural narration.",
       "language": "Jupyter Notebook"
     },
     {

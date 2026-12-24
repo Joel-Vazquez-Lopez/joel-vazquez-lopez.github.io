@@ -896,7 +896,7 @@
      "categories": [
       "concept"
      ],
-     "summary": "Suggesting items from similarity to what a user likes.",
+     "summary": "Ranking suggestions using item similarity, personal feedback and the context of a request.",
      "sections": [
       "knowledge",
       "research"
@@ -1124,6 +1124,26 @@
      "source": "software-aineas",
      "target": "concept-recommender-systems",
      "relation": "explores"
+    },
+    {
+     "source": "software-aineas",
+     "target": "concept-speech-recognition",
+     "relation": "related-to"
+    },
+    {
+     "source": "software-aineas",
+     "target": "concept-machine-learning",
+     "relation": "explores"
+    },
+    {
+     "source": "software-aineas",
+     "target": "method-gradient-descent",
+     "relation": "uses-method"
+    },
+    {
+     "source": "software-aineas",
+     "target": "method-tf-idf",
+     "relation": "uses-method"
     },
     {
      "source": "software-identity-mapper",
@@ -2741,7 +2761,7 @@
      "categories": [
       "interest"
      ],
-     "summary": "A personal interest, also behind AIneas, a recommender for discovering literature across cultures.",
+     "summary": "An interest in literature across cultures inspired the first version of AIneas, now a recommender for music, books and films.",
      "sections": [
       "personal"
      ]

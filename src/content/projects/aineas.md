@@ -11,7 +11,10 @@ links:
   other:
     - label: "Release notes"
       url: https://github.com/Joel-Vazquez-Lopez/aineas/releases/tag/v1.0.0-beta.1
+    - label: "Literature notebook"
+      url: https://github.com/Joel-Vazquez-Lopez/aineas/blob/main/aineas_prototype.ipynb
 topics: ["Recommender systems", "Semantic search"]
+related: ["software-identity-mapper"]
 featured: true
 order: 5
 ---

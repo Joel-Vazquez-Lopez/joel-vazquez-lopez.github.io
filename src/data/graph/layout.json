@@ -201,14 +201,6 @@
    "community": 4,
    "weight": 2
   },
-  "concept-recommender-systems": {
-   "position": [
-    610.7,
-    -115
-   ],
-   "community": 6,
-   "weight": 3
-  },
   "concept-regression": {
    "position": [
     -218.9,
@@ -715,8 +707,8 @@
   },
   "software-aineas": {
    "position": [
-    486.6,
-    -90.8
+    335.1,
+    -18.1
    ],
    "community": 6,
    "weight": 1
