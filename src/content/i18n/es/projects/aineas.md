@@ -3,6 +3,18 @@ title: "AIneas"
 summary: "Un recomendador de música, libros y cine que funciona en el navegador. Elige un estado de ánimo o un título y ajusta las sugerencias con tus valoraciones. La beta pública no requiere una cuenta."
 ---
 
+<h2 id="demo-video">Tres peticiones, una sesión</h2>
+
+Primero, jazz tranquilo. Después, más energía sin dejar el jazz. Al final, solo piano, sin batería. Michael ajusta la selección con cada petición.
+
+<video controls playsinline preload="none" width="100%" poster="/video/aineas-dj.jpg" aria-labelledby="demo-video">
+  <source src="/video/aineas-dj.mp4" type="video/mp4">
+  <track kind="captions" src="/video/aineas-dj.vtt" srclang="en" label="English">
+  <a href="/video/aineas-dj.mp4">AIneas DJ (MP4)</a>
+</video>
+
+Esta recreación de una prueba local conserva los tiempos de respuesta del prototipo. La voz del oyente es sintética y la música es original. La beta pública usa otro catálogo y otra interfaz.
+
 ## ¿Qué cambia cuando cambia tu estado de ánimo?
 
 A alguien que disfruta del rock puede apetecerle algo tranquilo de camino a casa. Creé AIneas para explorar cómo respetar esa petición sin perder de vista lo que ha gustado en otras ocasiones.

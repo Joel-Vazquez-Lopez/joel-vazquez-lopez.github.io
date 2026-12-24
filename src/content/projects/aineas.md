@@ -8,6 +8,7 @@ summary: >-
 links:
   repository: https://github.com/Joel-Vazquez-Lopez/aineas
   demo: /aineas/
+  video: /video/aineas-dj.mp4
   other:
     - label: "Release notes"
       url: https://github.com/Joel-Vazquez-Lopez/aineas/releases/tag/v1.0.0-beta.2
@@ -18,6 +19,18 @@ related: ["software-identity-mapper"]
 featured: true
 order: 5
 ---
+
+<h2 id="demo-video">Three requests, one DJ session</h2>
+
+Start with mellow jazz. Keep the jazz, but pick up the pace. Then switch to piano without drums. Watch Michael narrow the choices as each request comes in.
+
+<video controls playsinline preload="none" width="100%" poster="/video/aineas-dj.jpg" aria-labelledby="demo-video">
+  <source src="/video/aineas-dj.mp4" type="video/mp4">
+  <track kind="captions" src="/video/aineas-dj.vtt" srclang="en" label="English">
+  <a href="/video/aineas-dj.mp4">AIneas DJ (MP4)</a>
+</video>
+
+This replay preserves the response times of a local prototype tested with a synthetic listener and original music. The public beta uses a different catalog and interface.
 
 ## What should change when your mood changes?
 
