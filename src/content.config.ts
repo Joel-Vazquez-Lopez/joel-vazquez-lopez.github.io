@@ -174,7 +174,7 @@ const profile = defineCollection({
       )
       .default([]),
     /** Online course certificates (e.g. Coursera): title, issuer in `organisation`, date in `start`. */
-    certificates: z.array(dated).default([]),
+    certificates: z.array(dated.extend({ links: z.array(z.object({ label: z.string().trim().min(1), url: link })).optional() })).default([]),
     /** Technical skills, as plain groups of names (never rated or drawn as bars). */
     skills: z.array(z.object({ group: z.string().trim().min(1), items: z.array(z.string().trim().min(1)).min(1) })).default([]),
     personal: z
