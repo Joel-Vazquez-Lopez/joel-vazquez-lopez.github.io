@@ -2663,12 +2663,13 @@
   {
    "id": "background",
    "title": "Education, events and interests",
-   "description": "Degrees, the thesis context, hackathons, the publication venue and personal interests from the profile and approved CV.",
+   "description": "Degrees, the thesis context, hackathons and competitions, the publication venue and personal interests from the profile and approved CV.",
    "basis": [
     "Profile: education, service, personal",
     "Approved CV (December 2026)",
     "Erasmus+ BIP certificate (University of Vigo, July 2025)",
-    "Uppsala University transcript (November 2026): course names"
+    "Uppsala University transcript (November 2026): course names",
+    "https://www.kaggle.com/competitions/name-that-llm"
    ],
    "nodes": [
     {
@@ -2734,6 +2735,31 @@
      "sections": [
       "projects"
      ]
+    },
+    {
+     "id": "event-kaggle-name-that-llm",
+     "label": "Name That LLM (Kaggle)",
+     "kind": "note",
+     "categories": [
+      "event"
+     ],
+     "summary": "Kaggle competition on identifying which of 18 language models wrote a short passage. Entered independently, November 2026 to January 2027.",
+     "sections": [
+      "projects"
+     ]
+    },
+    {
+     "id": "concept-hackathons",
+     "label": "Hackathons and competitions",
+     "kind": "concept",
+     "categories": [
+      "event"
+     ],
+     "summary": "Events where Joel built and tested work against a deadline: the PayPal AI Hackathon, the EDGE CASE Hackathon and the Name That LLM Kaggle competition.",
+     "sections": [
+      "projects"
+     ],
+     "prominence": 1
     },
     {
      "id": "venue-groundlm",
@@ -2825,6 +2851,30 @@
      "target": "event-edge-case-hackathon",
      "relation": "related-to",
      "label": "built at"
+    },
+    {
+     "source": "software-name-that-llm",
+     "target": "event-kaggle-name-that-llm",
+     "relation": "related-to",
+     "label": "entered in"
+    },
+    {
+     "source": "event-paypal-ai-hackathon",
+     "target": "concept-hackathons",
+     "relation": "related-to",
+     "label": "one of"
+    },
+    {
+     "source": "event-edge-case-hackathon",
+     "target": "concept-hackathons",
+     "relation": "related-to",
+     "label": "one of"
+    },
+    {
+     "source": "event-kaggle-name-that-llm",
+     "target": "concept-hackathons",
+     "relation": "related-to",
+     "label": "one of"
     },
     {
      "source": "publication-tacer-groundlm-2026",
