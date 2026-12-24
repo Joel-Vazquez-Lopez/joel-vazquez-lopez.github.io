@@ -1105,6 +1105,14 @@
    "community": 1,
    "weight": 2
   },
+  "topic-recommender-systems": {
+   "position": [
+    608.2,
+    -102.9
+   ],
+   "community": 6,
+   "weight": 3
+  },
   "topic-relational-learning": {
    "position": [
     367.3,

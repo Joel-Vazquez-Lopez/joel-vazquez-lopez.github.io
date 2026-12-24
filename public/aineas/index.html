@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIneas · Personal recommendations</title>
+    <meta
+      name="description"
+      content="Find music, books and films by mood, style or a favourite title. Shape future picks with private, on-device feedback."
+    />
+    <link rel="icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="./" class="brand"><b>a.</b> aineas</a>
+      <nav aria-label="Collection">
+        <button aria-pressed="true">Music</button><button aria-pressed="false">Books</button
+        ><button aria-pressed="false">Movies</button>
+      </nav>
+      <button id="taste">My taste <span>0</span></button>
+    </header>
+    <main>
+      <section class="studio">
+        <button id="orb" aria-label="Speak a music request">
+          <svg viewBox="-170 -114 340 228" aria-hidden="true"></svg><strong>a.</strong>
+        </button>
+        <small id="mode">Tap to talk</small>
+        <h1>What fits right now?</h1>
+        <p id="guide">Try a genre, a feeling or a song you love.</p>
+        <form>
+          <input
+            aria-label="Describe what you want"
+            placeholder="Jazz for the drive home"
+            maxlength="180"
+            autocomplete="off"
+          /><button aria-label="Find recommendations">↑</button>
+        </form>
+        <div id="chips"></div>
+        <details>
+          <summary>Play my own files</summary>
+          <p>
+            Voice requests may be processed by your browser provider. Choose audio from this device.
+            Use “Artist - Title” filenames for catalog matching. Files stay here until you close the
+            page.
+          </p>
+          <input
+            id="files"
+            type="file"
+            accept="audio/*"
+            multiple
+            aria-label="Add local audio files"
+          />
+          <select id="tracks" aria-label="Local track" hidden></select>
+          <audio controls hidden></audio>
+          <label id="host" hidden
+            ><input type="checkbox" /> Michael · neural introductions (downloads a model on first
+            use)</label
+          >
+          <p id="voiceInfo"></p>
+        </details>
+      </section>
+      <section class="results" aria-label="Suggestions">
+        <div class="top">
+          <small id="kind">MUSIC / 01</small><button id="shuffle">↻ &nbsp; Refresh</button>
+        </div>
+        <h2>For you</h2>
+        <p id="status" role="status"></p>
+        <ol></ol>
+      </section>
+    </main>
+    <footer>
+      <span>AIneas · Public beta</span
+      ><a href="https://github.com/Joel-Vazquez-Lopez/aineas">How it works ↗</a>
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <h2>My taste</h2>
+      <p>Likes and passes stay in this browser. Select any entry to undo its rating.</p>
+      <div id="history"></div>
+      <button id="clear">Clear feedback</button>
+    </dialog>
+  </body>
+</html>
