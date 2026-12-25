@@ -51,14 +51,20 @@ currentWork:
       Construyendo *Retranca*, un benchmark de cultura gallega y de retranca, y post-entrenando con él un modelo
       de lenguaje abierto.
   - text: >-
-      Publicando en YouTube explicaciones breves y visuales de aprendizaje automático. Ya están disponibles los
-      episodios de preparación, sobre git, GitHub y los cuadernos, *What Is Machine Learning* y cuatro vídeos
-      sobre tareas de aprendizaje automático.
+      Publicando en YouTube explicaciones breves y visuales de aprendizaje automático. Ya está disponible la
+      primera parte del curso: los episodios de preparación sobre git, GitHub y los cuadernos,
+      *What Is Machine Learning*, seis vídeos sobre tareas de aprendizaje automático y un primer proyecto
+      completo de aprendizaje automático.
   - text: >-
       Preparando mi trabajo de fin de máster sobre el post-entrenamiento de grandes modelos de lenguaje, que
       empieza en 2027.
 
 news:
+  - text: >-
+      Ya está completa en YouTube la primera parte de mi curso de aprendizaje automático:
+      [generación](https://www.youtube.com/watch?v=Mh2IE2Z7cq0), de contar palabras a los transformers,
+      [cómo encajan las tareas](https://www.youtube.com/watch?v=qlt9yTIPsYs) y
+      [un primer proyecto completo](https://www.youtube.com/watch?v=c2_Cr1MjzAI), de los datos a una decisión.
   - text: >-
       Ya está en YouTube un [vídeo de diez minutos](https://www.youtube.com/watch?v=qQWO5Ujnj2g) que explica
       mi artículo *Safe Adaptive Context and TACER*.

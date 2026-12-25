@@ -1893,7 +1893,10 @@
     "https://www.youtube.com/watch?v=c9lyFpAPwWw",
     "https://www.youtube.com/watch?v=cfn1jjn93-s",
     "https://www.youtube.com/watch?v=XCQvBIcIdCc",
-    "https://www.youtube.com/watch?v=WUfawH9kCbQ"
+    "https://www.youtube.com/watch?v=WUfawH9kCbQ",
+    "https://www.youtube.com/watch?v=c2_Cr1MjzAI",
+    "https://www.youtube.com/watch?v=qlt9yTIPsYs",
+    "https://www.youtube.com/watch?v=Mh2IE2Z7cq0"
    ],
    "nodes": [
     {
@@ -2171,6 +2174,11 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=Mh2IE2Z7cq0",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
        "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_5_generation.md",
        "label": "Topics"
@@ -2181,7 +2189,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Topics and notebook"
+     "statusLabel": "Video, topics and notebook"
     },
     {
      "id": "lesson-pieces-together",
@@ -2196,12 +2204,17 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=qlt9yTIPsYs",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
        "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/02_ml_tasks/video_2_6_putting_the_pieces_together.md",
        "label": "Topics"
       }
      ],
-     "statusLabel": "Topics"
+     "statusLabel": "Video and topics"
     },
     {
      "id": "lesson-first-ml-pipeline",
@@ -2216,8 +2229,13 @@
      ],
      "links": [
       {
+       "type": "youtube",
+       "url": "https://www.youtube.com/watch?v=c2_Cr1MjzAI",
+       "label": "Video"
+      },
+      {
        "type": "documentation",
-       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/03_full_pipeline/video_3_1_problem_and_data.md",
+       "url": "https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/videos/03_full_pipeline/video_3_first_ml_pipeline.md",
        "label": "Topics (episode 3.1)"
       },
       {
@@ -2226,7 +2244,7 @@
        "label": "Notebook (Colab)"
       }
      ],
-     "statusLabel": "Topics and notebook"
+     "statusLabel": "Video, topics and notebook"
     },
     {
      "id": "concept-classification",
@@ -2654,6 +2672,42 @@
     },
     {
      "source": "video-wufawh9kcbq",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-first-ml-pipeline",
+     "target": "video-c2-cr1mjzai",
+     "relation": "published-as",
+     "label": "episode 3"
+    },
+    {
+     "source": "video-c2-cr1mjzai",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-pieces-together",
+     "target": "video-qlt9ytipsys",
+     "relation": "published-as",
+     "label": "episode 2.6"
+    },
+    {
+     "source": "video-qlt9ytipsys",
+     "target": "resource-ml-for-language-technology",
+     "relation": "related-to",
+     "label": "part of"
+    },
+    {
+     "source": "lesson-generation",
+     "target": "video-mh2ie2z7cq0",
+     "relation": "published-as",
+     "label": "episode 2.5"
+    },
+    {
+     "source": "video-mh2ie2z7cq0",
      "target": "resource-ml-for-language-technology",
      "relation": "related-to",
      "label": "part of"

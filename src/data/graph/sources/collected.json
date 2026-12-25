@@ -245,6 +245,24 @@
     },
     "videos": [
       {
+        "id": "c2_Cr1MjzAI",
+        "title": "Your First Machine Learning Pipeline: Edible or Deadly? | Episode 3",
+        "published": "2026-12-25",
+        "url": "https://www.youtube.com/watch?v=c2_Cr1MjzAI"
+      },
+      {
+        "id": "qlt9yTIPsYs",
+        "title": "Six Ideas, One Map: How the ML Tasks Fit Together | Episode 2.6",
+        "published": "2026-12-24",
+        "url": "https://www.youtube.com/watch?v=qlt9yTIPsYs"
+      },
+      {
+        "id": "Mh2IE2Z7cq0",
+        "title": "What Comes Next? From Counting Words to Transformers | Episode 2.5",
+        "published": "2026-12-24",
+        "url": "https://www.youtube.com/watch?v=Mh2IE2Z7cq0"
+      },
+      {
         "id": "qQWO5Ujnj2g",
         "title": "How Much Evidence Does RAG Really Need? Safe Adaptive Context and TACER (GroundLM 2026)",
         "published": "2026-12-23",
